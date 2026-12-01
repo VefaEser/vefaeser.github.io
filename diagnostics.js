@@ -55,6 +55,10 @@
     runtimeBtn.textContent = "Gerçek Arama Kayıtları";
     runtimeBtn.style.cssText = "flex:1;min-width:130px;padding:5px 8px;border:1px solid #f59e0b;background:#78350f;color:#fff;border-radius:4px;cursor:pointer;font-size:11px;font-weight:600;";
     runtimeBtn.addEventListener("click", () => runLlmRuntimeLog(runtimeBtn));
+    const cacheBtn = document.createElement("button");
+    cacheBtn.textContent = "Filtre Önbelleği";
+    cacheBtn.style.cssText = "flex:1;min-width:130px;padding:5px 8px;border:1px solid #a78bfa;background:#5b21b6;color:#fff;border-radius:4px;cursor:pointer;font-size:11px;font-weight:600;";
+    cacheBtn.addEventListener("click", () => runFilterCacheDiagnostics(cacheBtn));
     const hideBtn = document.createElement("button");
     hideBtn.textContent = "Kapat";
     hideBtn.style.cssText = "padding:5px 8px;border:1px solid #374151;background:transparent;color:#9ca3af;border-radius:4px;cursor:pointer;font-size:11px;";
@@ -63,6 +67,7 @@
     btnRow.appendChild(filterBtn);
     btnRow.appendChild(llmBtn);
     btnRow.appendChild(runtimeBtn);
+    btnRow.appendChild(cacheBtn);
     btnRow.appendChild(hideBtn);
     panel.appendChild(header);
     panel.appendChild(logEl);
@@ -95,6 +100,36 @@
     }
     if (!mounted) { buildLauncher(); buildPanel(); mounted = true; }
     else { if (launcher) launcher.style.display = isOpen ? "none" : "inline-block"; }
+  }
+
+  async function runFilterCacheDiagnostics(button) {
+    if (!logEl) return;
+    logEl.innerHTML = "";
+    log("=== FİLTRE ÖNBELLEĞİ TEŞHİSİ ===", "#c4b5fd");
+    if (button) { button.disabled = true; button.textContent = "Yükleniyor…"; }
+    try {
+      const response = await fetch(`${API_BASE}/admin/filter-cache-diag`, { credentials: "include", cache: "no-store" });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.ok) {
+        log(`Teşhis alınamadı: HTTP ${response.status} — ${data.error || "Migration 0051 veya DB bağlantısını kontrol edin."}`, "#f87171");
+        if (data.active) log(`Aktif sürümler: şema ${data.active.schemaVersion}, taksonomi ${data.active.taxonomyVersion}`, "#fbbf24");
+        return;
+      }
+      log(`Aktif sürümler: şema ${data.active.schemaVersion} · taksonomi ${data.active.taxonomyVersion}`, "#34d399");
+      log(`Toplam: ${data.counts.total} · TTL içinde: ${data.counts.fresh} · Süresi geçmiş: ${data.counts.expired} · Sürümü bilinmeyen: ${data.counts.unknownVersion}`, "#f3f4f6");
+      log(`Son kayıt: ${data.latestAt ? new Date(data.latestAt * 1000).toLocaleString("tr-TR") : "yok"} · TTL: ${Math.round(data.ttlSeconds / 3600)} saat`, "#9ca3af");
+      const a = data.activity24h || {};
+      const hitRate = (Number(a.cacheHits || 0) + Number(a.cacheMisses || 0))
+        ? (100 * Number(a.cacheHits || 0) / (Number(a.cacheHits || 0) + Number(a.cacheMisses || 0))).toFixed(1) + "%"
+        : "veri yok";
+      log(`Son 24 saat: ${a.requests || 0} arama · ${a.inputMovies || 0} film · isabet ${a.cacheHits || 0} · kaçırma ${a.cacheMisses || 0} · isabet oranı ${hitRate}`, "#34d399");
+      log(`Süresi geçmiş/bilinmeyen karar: ${a.expiredOrUnknown || 0} · Zorunlu yenileme araması: ${a.forceRefreshRequests || 0}`, "#fbbf24");
+      for (const row of (data.versions || [])) {
+        log(`Şema ${row.schema_version ?? "?"} · Taksonomi ${row.taxonomy_version ?? "?"}: ${row.count} kayıt`, "#c4b5fd");
+      }
+      log("İsabet/kaçırma istatistikleri son 24 saatlik arama telemetrisinden hesaplanır.", "#9ca3af");
+    } catch (error) { log(`Bağlantı hatası: ${error.message}`, "#f87171"); }
+    finally { if (button) { button.disabled = false; button.textContent = "Filtre Önbelleği"; } }
   }
 
   async function runLlmRuntimeLog(button) {
