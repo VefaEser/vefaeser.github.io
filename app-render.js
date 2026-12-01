@@ -5,12 +5,53 @@ function langLabel(code) {
   const opt = (STATIC_OPTIONS.original_language || []).find(o => String(o.id) === String(code));
   return opt?.label || code;
 }
+const STORY_DIMENSION_LABELS = {
+  has_sequel: "Devam filmi var",
+  is_sequel: "Devam filmi (önceki filmin doğrudan devamı)",
+  series_sequel: "Bir dizideki hikâyenin devamı",
+  series_prequel: "Bir dizideki hikâyenin öncesi",
+  series_spinoff: "Bir dizideki karakterlerin farklı hikâyesi",
+  reboot: "Yeniden başlatma",
+  film_franchise: "Film serisi / ortak evren",
+  remake: "Yeniden çevrim",
+  similar_script_version: "Benzer senaryoyla anlatılan aynı hikâye",
+  same_plot_diff_script: "Farklı senaryoyla anlatılan aynı hikâye",
+  same_plot_diff_angle: "Aynı hikâyenin farklı açıdan anlatımı"
+};
 function enumLabel(field, value) {
   if (value == null) return null;
   const opts = STATIC_OPTIONS[field] || [];
   const arr = Array.isArray(value) ? value : [value];
-  const labels = arr.map(v => { const o = opts.find(x => String(x.id) === String(v)); return o ? o.label : String(v); }).filter(Boolean);
+  const labels = arr.map(v => {
+    const o = opts.find(x => String(x.id) === String(v));
+    if (o) return o.label;
+    if (field === "story_dimensions" && STORY_DIMENSION_LABELS[String(v)]) return STORY_DIMENSION_LABELS[String(v)];
+    return String(v);
+  }).filter(Boolean);
   return labels.length ? labels.join(", ") : null;
+}
+function relatedFilmEntries(movie) {
+  const detailed = Array.isArray(movie?.related_films_detail) ? movie.related_films_detail : [];
+  const basic = Array.isArray(movie?.related_films) ? movie.related_films : (typeof movie?.related_films === "string" ? [movie.related_films] : []);
+  const knownRelationSlugs = new Set(Object.keys(STORY_DIMENSION_LABELS));
+  const byKey = new Map();
+  for (const raw of [...detailed, ...basic]) {
+    const item = typeof raw === "string" ? { title: raw } : (raw && typeof raw === "object" ? raw : null);
+    if (!item) continue;
+    const title = String(item.title || item.original_title || item.name || item.film_title || "").trim();
+    if (!title || knownRelationSlugs.has(title.toLowerCase())) continue;
+    // Filtre slug'larını film adı gibi aratıp Google'a yönlendirmeyi önle.
+    if (/^[a-z][a-z0-9_]{2,}$/.test(title) && title.includes("_")) continue;
+    const year = item.year == null ? "" : String(item.year).slice(0, 4);
+    const titleKey = title.toLocaleLowerCase("tr-TR");
+    const prev = [...byKey.values()].find(x => x.title.toLocaleLowerCase("tr-TR") === titleKey && (!year || !x.year || x.year === year));
+    if (!prev) byKey.set(`${titleKey}::${year}`, { title, year, reason: item.reason || item.relation || item.description || "" });
+    else {
+      if (!prev.year && year) prev.year = year;
+      if (!prev.reason && (item.reason || item.relation || item.description)) prev.reason = item.reason || item.relation || item.description;
+    }
+  }
+  return [...byKey.values()].slice(0, 20);
 }
 function formatFamilyContent(fc, adult) {
   if (!fc || typeof fc !== "object") return null;
@@ -149,12 +190,12 @@ function renderFilmCard(m, filters = {}) {
     ["Teknik Stil", enumLabel("technical_style", m.technical_style)],
     ["Ses", enumLabel("sound", m.sound)],
     ["Gerçeklik", enumLabel("reality", m.reality)],
-    ["Filmin diğer filmlerle ilgisi", (() => { const dims = enumLabel("story_dimensions", m.story_dimensions); const rf = m.related_films_detail || m.related_films; const links = Array.isArray(rf) ? rf.map(r => { const title = typeof r === "string" ? r : (r.title || ""); const yr = typeof r === "object" ? r.year : null; const reason = typeof r === "object" && r.reason ? ` — ${esc(r.reason)}` : ""; return title ? `<button type="button" class="related-film-link" data-related-title="${esc(title)}" data-related-year="${esc(yr || "")}">${esc(title)}${yr ? ` (${esc(yr)})` : ""}</button>${reason}` : ""; }).filter(Boolean).join(" · ") : ""; return `${dims ? `<div>${esc(dims)}</div>` : ""}${links ? `<div class="detail-subheading">İlişkili filmler</div><div>${links}</div>` : ""}` || null; })(), true],
+    ["Filmin diğer filmlerle ilgisi", (() => { const dims = enumLabel("story_dimensions", m.story_dimensions); const entries = relatedFilmEntries(m); const links = entries.map(r => { const reason = r.reason ? ` — ${esc(r.reason)}` : ""; return `<button type="button" class="related-film-link" data-related-title="${esc(r.title)}" data-related-year="${esc(r.year)}">${esc(r.title)}${r.year ? ` (${esc(r.year)})` : ""}</button>${reason}`; }).join(" · "); return `${dims ? `<div class="relation-types">${esc(dims)}</div>` : ""}${links ? `<div class="detail-subheading">İlişkili filmler</div><div class="related-film-list">${links}</div>` : ""}` || null; })(), true],
     ["Renk Stili", enumLabel("color_style", m.color_style)],
     ["En-Boy Oranı", enumLabel("aspect_ratio", m.aspect_ratio)],
     ["Gece/Gündüz", m.day_ratio != null ? `${100 - m.day_ratio}% gece / ${m.day_ratio}% gündüz` : null],
     ["İç/Dış Mekân", m.indoor_ratio != null ? `${m.indoor_ratio}% iç / ${100 - m.indoor_ratio}% dış` : null],
-    ["Diyalog Yoğunluğu", m.dialogue_density != null ? `${m.dialogue_density}%` : (m.dialogue_density_subtitle != null ? `${m.dialogue_density_subtitle}% (altyazı)` : null)],
+    ["Diyalog Yoğunluğu", (() => { const ai = m.dialogue_density != null ? `YZ analizi: ${m.dialogue_density}%` : null; const sub = m.dialogue_density_subtitle != null ? `Altyazı kapsama: ${m.dialogue_density_subtitle}%` : null; return [ai, sub].filter(Boolean).join(" · ") || null; })()],
     ["Mekân Sayısı", m.location_count != null ? `${m.location_count}${m.location_count_source === "ai" || m.location_count_source === "ai-mode" ? " (YZ)" : m.location_count_source ? " (tahmini)" : ""}` : null],
     ["Aile Rehberi", formatFamilyContent(m.family_content, m.adult), true],
     ["Özgün Eser", m.original_work ?? null],
@@ -294,7 +335,10 @@ async function doRefresh(card, btn, forceAll) {
   finally { btn.classList.remove("spinning"); }
 }
 
+const FILM_EVENT_CONTAINERS = new WeakSet();
 function bindFilmCardEvents(container) {
+  if (!container || FILM_EVENT_CONTAINERS.has(container)) return;
+  FILM_EVENT_CONTAINERS.add(container);
   const lightboxApi = ensureLightbox();
   container.addEventListener("pointerdown", (e) => {
     const btn = e.target.closest(".film-refresh");
@@ -339,13 +383,15 @@ function bindFilmCardEvents(container) {
     const galleryImg = e.target.closest(".film-gallery img"); if (galleryImg) { const galleryItems = [...galleryImg.closest(".film-gallery").querySelectorAll("img")].map(image => ({ src: image.dataset.fullSrc || image.src, alt: image.alt || "" })); const currentIndex = [...galleryImg.closest(".film-gallery").querySelectorAll("img")].indexOf(galleryImg); lightboxApi.open(galleryItems, currentIndex); return; }
     const btn = e.target.closest("button"); if (!btn) return;
     if (btn.dataset.toggle === "details") {
-      const card = btn.closest(".film-card"); const detEl = document.getElementById(btn.dataset.target); if (!detEl || !card) return;
+      const card = btn.closest(".film-card"); const detEl = card?.querySelector(".film-details"); if (!detEl || !card) return;
       const isOpen = detEl.classList.contains("open");
-      if (isOpen) { detEl.classList.remove("open"); btn.textContent = "Daha fazla"; return; }
-      detEl.classList.add("open"); btn.textContent = "Daha az";
-      const movieId = card.dataset.movieId; const movie = ARTICLE_MOVIE.get(card); if (!movie) return;
       const previousDetailState = DETAILS_FETCHED.get(card);
+      if (isOpen && previousDetailState?.status !== "error") { detEl.classList.remove("open"); btn.textContent = "Daha fazla"; return; }
+      detEl.classList.add("open"); btn.textContent = "Daha az";
+      const movieId = card.dataset.movieId; const movie = ARTICLE_MOVIE.get(card);
+      if (!movie) { detEl.insertAdjacentHTML("beforeend", `<p class="detail-error">Film verisi bulunamadı; kartı yenileyin.</p>`); return; }
       if (previousDetailState?.status === "loading" || previousDetailState?.status === "loaded") return;
+      detEl.querySelectorAll(".detail-error").forEach(el => el.remove());
       const detailRequest = Symbol(`details:${movieId}`);
       DETAILS_FETCHED.set(card, { status: "loading", request: detailRequest });
       const loadingEl = document.createElement("p"); loadingEl.className = "detail-loading"; loadingEl.textContent = "Ek detaylar yükleniyor..."; detEl.appendChild(loadingEl);
@@ -354,7 +400,12 @@ function bindFilmCardEvents(container) {
         const currentState = DETAILS_FETCHED.get(card);
         if (currentState?.request !== detailRequest) return;
         if (!card.isConnected) { DETAILS_FETCHED.delete(card); return; }
-        if (!updated || typeof updated !== "object") { DETAILS_FETCHED.delete(card); return; }
+        if (!updated || typeof updated !== "object") {
+          DETAILS_FETCHED.set(card, { status: "error" });
+          const errorEl = document.createElement("p"); errorEl.className = "detail-error";
+          errorEl.textContent = "Ek detay servisi boş yanıt verdi. Yeniden denemek için buraya dokunun.";
+          detEl.appendChild(errorEl); btn.textContent = "Tekrar yükle"; return;
+        }
         const merged = { ...movie, ...updated }; ARTICLE_MOVIE.set(card, merged);
         const idx = searchState.lastMovies.findIndex(x => String(x.id) === String(movie.id)); if (idx >= 0) searchState.lastMovies[idx] = { ...searchState.lastMovies[idx], ...updated };
         const wrapper = document.createElement("div"); wrapper.innerHTML = renderFilmCard(merged, window.__lastFilters || {});
@@ -365,7 +416,11 @@ function bindFilmCardEvents(container) {
         DETAILS_FETCHED.set(card, { status: "loaded" });
       }).catch(err => {
         loadingEl.remove();
-        if (DETAILS_FETCHED.get(card)?.request === detailRequest) DETAILS_FETCHED.delete(card);
+        if (DETAILS_FETCHED.get(card)?.request === detailRequest) DETAILS_FETCHED.set(card, { status: "error" });
+        const errorEl = document.createElement("p"); errorEl.className = "detail-error";
+        errorEl.textContent = `Ek detaylar yüklenemedi: ${err.message || "Bilinmeyen hata"}. Yeniden denemek için buraya dokunun.`;
+        detEl.appendChild(errorEl);
+        btn.textContent = "Tekrar yükle";
         console.warn("details:", err.message);
       });
       return;
@@ -507,7 +562,7 @@ if (typeof document !== "undefined" && !window.__relatedFilmModalBound) {
     const title = btn.dataset.relatedTitle || ""; const year = btn.dataset.relatedYear || "";
     if (!title) return;
     let modal = document.getElementById("relatedFilmModal");
-    if (!modal) { modal = document.createElement("div"); modal.id = "relatedFilmModal"; modal.className = "modal-overlay"; modal.innerHTML = `<div class="modal-content"><button type="button" class="modal-close" aria-label="Kapat">×</button><div class="related-film-content"><p>Film aranıyor…</p></div></div>`; document.body.appendChild(modal); }
+    if (!modal) { modal = document.createElement("div"); modal.id = "relatedFilmModal"; modal.className = "modal-overlay"; modal.innerHTML = `<div class="modal-content"><button type="button" class="modal-close" aria-label="Kapat">×</button><div class="related-film-content"><p>Film aranıyor…</p></div></div>`; modal.addEventListener("click", e => { if (e.target === modal) modal.style.display = "none"; }); document.body.appendChild(modal); }
     modal.style.display = "flex"; modal.querySelector(".related-film-content").innerHTML = `<p>${esc(title)} aranıyor…</p>`;
     modal.querySelector(".modal-close").onclick = () => { modal.style.display = "none"; };
     try {
@@ -516,10 +571,16 @@ if (typeof document !== "undefined" && !window.__relatedFilmModalBound) {
       if (!res.ok) throw new Error(`TMDB HTTP ${res.status}`);
       const data = await res.json(); const found = (data.results || []).find(x => !year || String(x.release_date || "").startsWith(year)) || data.results?.[0];
       if (!found) throw new Error("Film bulunamadı");
-      const detailRes = await fetch(`${API_BASE}/movie/details`, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ movie: found, forceAll: false }) });
-      let movie = found;
-      if (detailRes.ok) { const d = await detailRes.json(); movie = d.movie || d.profile || found; }
-      modal.querySelector(".related-film-content").innerHTML = typeof renderFilmCard === "function" ? renderFilmCard(movie) : `<p>${esc(movie.title || title)}</p>`;
-    } catch (err) { modal.querySelector(".related-film-content").innerHTML = `<p>${esc(err.message || "Film kartı açılamadı")}</p><a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(title+" "+year)}">Google'da ara</a>`; }
+      const content = modal.querySelector(".related-film-content");
+      content.innerHTML = typeof renderFilmCard === "function" ? renderFilmCard(found, window.__lastFilters || {}) : `<p>${esc(found.title || title)}</p>`;
+      const relatedCard = content.querySelector(".film-card");
+      if (relatedCard) {
+        ARTICLE_MOVIE.set(relatedCard, found);
+        bindFilmCardEvents(content);
+        // İlişkili film kartı açılır açılmaz ek detayları da yükle.
+        const moreButton = relatedCard.querySelector('[data-toggle="details"]');
+        if (moreButton) moreButton.click();
+      }
+    } catch (err) { modal.querySelector(".related-film-content").innerHTML = `<p class="detail-error">${esc(err.message || "Film kartı açılamadı")}</p>`; }
   });
 }
