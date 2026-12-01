@@ -192,6 +192,11 @@ function renderFamilyGuide() {
 }
 function syncSexDetails() { document.querySelectorAll('[data-family-key="sex_nudity"]').forEach(el => { const noneRadio = el.querySelector('input[name="int_sex_nudity"][value="none"]'); const ms = el.querySelector('[data-ms][data-name="sex_details"]'); const disabled = !!noneRadio?.checked; if (ms) { ms.style.pointerEvents = disabled ? "none" : ""; ms.style.opacity = disabled ? "0.45" : ""; if (disabled) { const panel = ms.querySelector(".ms-panel"); if (panel) panel.classList.remove("open"); } } }); }
 
+// Aile Rehberi DOM'u HTML ayrıştırması tamamlandığında hazırdır. İçeriği boot'a
+// bırakmak yerine burada da oluştur; böylece boot sırasındaki başka bir hata
+// Aile Rehberi'ni boş bırakmaz. boot() içindeki çağrı güvenli yeniden çizimdir.
+try { renderFamilyGuide(); } catch (e) { console.error("[family-guide-init]", e); }
+
 function initLanguageOnlyCheckbox() {
   const root = document.querySelector('[data-ms][data-name="original_language"]');
   if (!root) return;

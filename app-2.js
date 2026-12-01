@@ -188,7 +188,14 @@ async function fetchBothPools({ query, filters, page, signal }) {
     ]);
     if (results[0].status === "fulfilled") poolA = results[0].value;
     if (results[1].status === "fulfilled") poolB = results[1].value;
-  } catch (e) { console.warn("[fetchBothPools] paralel hata:", e.message); }
+    // İki TMDB havuzu da başarısızsa bunu boş sonuç gibi göstermeyin.
+    if (results.every(r => r.status === "rejected")) {
+      throw results[0].reason || results[1].reason || new Error("TMDB havuz istekleri başarısız oldu.");
+    }
+  } catch (e) {
+    console.error("[fetchBothPools] TMDB havuz hatası:", e);
+    throw e;
+  }
   const byId = new Map();
   for (const m of poolA.results) byId.set(String(m.id), { ...m, _pool: "A" });
   for (const m of poolB.results) if (!byId.has(String(m.id))) byId.set(String(m.id), { ...m, _pool: "B" });
@@ -378,7 +385,13 @@ async function loadNextPage(signal) {
           batch = batch.concat(filtered);
           researchText = "";
           updateProgress();
-        } catch (e) { if (e.name === "AbortError") throw e; console.warn("[fetch page]", e.message); searchState.page = maxPages + 1; continue; }
+        } catch (e) {
+          if (e.name === "AbortError") throw e;
+          // TMDB/API hatasını "eşleşme bulunamadı" sonucuna dönüştürme.
+          // Dış catch hatayı kullanıcıya görünür biçimde yazacak.
+          console.error("[fetch page] TMDB aday isteği başarısız:", e);
+          throw e;
+        }
       }
       if (batch.length === 0) break;
       const toResearch = batch.slice(0, TARGET_COUNT);
