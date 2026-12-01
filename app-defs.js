@@ -135,6 +135,7 @@ const STATIC_OPTIONS = {
   ],
   sex_details: [{ id: "sexual_touch", label: "Cinsel temas var" }, { id: "kissing", label: "Öpüşme var" }, { id: "sex", label: "Sevişme var" }, { id: "penetration", label: "Penatrasyon var" }, { id: "male_genital", label: "Erkek cinsel organı gözüküyor" }, { id: "female_genital", label: "Kadın cinsel organı gözüküyor" }, { id: "female_breast", label: "Kadın emzirme organı gözüküyor" }, { id: "male_butt", label: "Erkek kaba eti gözüküyor" }, { id: "female_butt", label: "Kadın kaba eti gözüküyor" }, { id: "extreme_nudity", label: "Teşhircilik yok ama aşırı çıplaklık var" }, { id: "mild_nudity", label: "Çıplaklık az" }],
   color_style: [{ id: "black_white", label: "Siyah beyaz" }, { id: "color", label: "Renkli" }, { id: "mostly_color", label: "Çoğunlukla renkli" }, { id: "mostly_bw", label: "Çoğunlukla siyah beyaz" }, { id: "blue_filter", label: "Mavi filtre" }, { id: "yellow_filter", label: "Sarı filtre" }, { id: "selective_color", label: "Bazı nesnelerin renkli olduğu siyah beyaz" }, { id: "colorized", label: "Sonradan renklendirilmiş" }, { id: "limited_palette", label: "Sınırlı renkler kullanılmış" }, { id: "sepia", label: "Sepya tonu" }, { id: "mono_tint", label: "Tek renk tonu (monokrom)" }, { id: "bw_red_accent", label: "Siyah beyaz + kırmızı vurgu" }, { id: "mixed_bw_color", label: "Renkli ve siyah beyaz sahneler karışık" }],
+  watch_providers: [],
   rated: [{ id: "G", label: "G — Genel izleyici" }, { id: "PG", label: "PG — Ebeveyn gözetimi" }, { id: "PG-13", label: "PG-13 — 13 yaş altı ebeveyn" }, { id: "R", label: "R — 17 yaş altı ebeveyn" }, { id: "NC-17", label: "NC-17 — 17 yaş ve üstü" }, { id: "NR", label: "NR — Sınıflandırılmamış" }],
   subgenres: [],
   tropes: [],
@@ -180,9 +181,10 @@ function renderFamilyGuide() {
     const isPropaganda = t.key === "propaganda";
     const isSex = t.key === "sex_nudity";
     const baseFields = `<fieldset class="family-levels-group"><legend class="family-subtitle">İçerik</legend><div class="family-levels">${INTENSITY.map(([v, l]) => `<label><input type="radio" name="int_${esc(t.key)}" value="${v}" data-radio="1"> ${esc(l)}</label>`).join("")}</div></fieldset><fieldset class="family-levels-group"><legend class="family-subtitle">Yaklaşım</legend><div class="family-levels">${APPROACH.map(([v, l]) => `<label><input type="radio" name="app_${esc(t.key)}" value="${v}" data-radio="1"> ${esc(l)}</label>`).join("")}</div></fieldset>`;
+    const adultExtras = isSex ? `<fieldset class="family-levels-group"><legend class="family-subtitle">Yetişkin içerik</legend><div class="family-levels"><label><input type="radio" name="adult_filter" value="true"> Var</label><label><input type="radio" name="adult_filter" value="false"> Yok</label></div></fieldset>` : "";
     const sexDetails = isSex ? `<div class="ms" data-ms data-name="sex_details"><span class="ms-label">Cinsellik ve çıplaklık düzeyi</span><div class="ms-box"><div class="ms-chips"></div><input class="ms-input" type="text" placeholder="Ayrıntı ara veya yaz..." aria-label="Cinsel içerik ayrıntısı"><button type="button" class="ms-arrow" aria-label="Seçenekleri aç/kapat" aria-expanded="false">▼</button></div><div class="ms-panel"><div class="ms-panel-head"><button type="button" class="ms-select-all" data-state="">Tümünü seç</button></div><div class="ms-options"></div><div class="ms-suggestions"></div></div><div class="ms-extra"><label><input type="checkbox" class="ms-conflict"> Çakışan filmleri dahil et</label></div></div>` : "";
     const propagandaExtras = isPropaganda ? `<fieldset class="family-levels-group"><legend class="family-subtitle">Propaganda Türü (çok seçim)</legend><div class="family-levels">${PROPAGANDA_TYPES.map(o => `<label><input type="checkbox" data-propaganda-type="${esc(o.id)}" value="${esc(o.id)}"> ${esc(o.label)}</label>`).join("")}</div></fieldset><div class="family-propaganda-freetext" style="margin-top:8px;"><label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:4px;">Ek açıklama (isteğe bağlı)</label><textarea data-propaganda-freetext maxlength="100" placeholder="Propaganda türü veya açıklama (isteğe bağlı)" rows="2" style="width:100%;padding:6px 8px;border:1px solid var(--card-border);border-radius:6px;background:var(--card-bg);color:var(--text-main);font-size:0.8rem;resize:vertical;"></textarea></div>` : "";
-    return `<div class="family-item" data-family-key="${esc(t.key)}"><p class="family-title">${esc(t.label)}<button type="button" class="info-btn" data-info="filter_info.family_${esc(t.key)}" aria-label="Bilgi">ℹ️</button></p>${baseFields}${sexDetails}${propagandaExtras}<label class="family-invisible"><input type="checkbox" class="family-invisible-check"> Gösterilmeyen içeriği değerlendirme</label></div>`;
+    return `<div class="family-item" data-family-key="${esc(t.key)}"><p class="family-title">${esc(t.label)}<button type="button" class="info-btn" data-info="filter_info.family_${esc(t.key)}" aria-label="Bilgi">ℹ️</button></p>${adultExtras}${baseFields}${sexDetails}${propagandaExtras}<label class="family-invisible"><input type="checkbox" class="family-invisible-check"> Gösterilmeyen içeriği değerlendirme</label></div>`;
   }).join("");
   list.querySelectorAll("[data-ms]").forEach(root => { if (typeof msInit === "function" && !MS_STATE.get(root)) msInit(root); });
   list.querySelectorAll('input[type="radio"][data-radio="1"]').forEach(r => { r.addEventListener("click", () => { if (r.dataset.wasChecked === "1") { r.checked = false; r.dataset.wasChecked = ""; } else r.dataset.wasChecked = "1"; const name = r.name; list.querySelectorAll(`input[name="${name}"]`).forEach(o => { if (o !== r) o.dataset.wasChecked = ""; }); syncSexDetails(); }); });
@@ -268,6 +270,15 @@ function collectFilters() {
     }
   });
   if (Object.keys(family).length) filters.family_content = family;
+  const adultChoice = document.querySelector('input[name="adult_filter"]:checked')?.value;
+  if (adultChoice != null) filters.adult = adultChoice === "true";
+  const customPlatforms = (document.getElementById("streamingCustom")?.value || "").split(/[;,\n]/).map(x => x.trim()).filter(Boolean);
+  if (customPlatforms.length) filters.streamingCustom = [...new Set(customPlatforms)];
+  for (const [field, ids] of Object.entries({ metascore: ["metascoreMin","metascoreMax"], revenue: ["revenueMin","revenueMax"], budget: ["budgetMin","budgetMax"] })) {
+    const lo = num(ids[0], null), hi = num(ids[1], null);
+    if (lo != null) filters[`${field}Min`] = lo;
+    if (hi != null) filters[`${field}Max`] = hi;
+  }
   if (languageOnlyOriginal) filters.languageOnlyOriginal = true;
   const includeUnknownEl = document.getElementById("includeUnknown");
   if (includeUnknownEl?.checked === true) filters.includeUnknown = true;
@@ -536,6 +547,13 @@ async function fetchStaticOptions() {
       }
       STATIC_OPTIONS[field] = list;
     }
+    try {
+      const providerRes = await fetch(`${API_BASE}/tmdb/watch/providers/movie?watch_region=TR&language=tr-TR`, { credentials: "include" });
+      if (providerRes.ok) {
+        const providerData = await providerRes.json();
+        STATIC_OPTIONS.watch_providers = (providerData.results || []).map(x => ({ id: x.provider_id, label: x.provider_name }));
+      }
+    } catch (e) { console.warn("watch providers:", e.message); }
     if (Array.isArray(STATIC_OPTIONS.award) && STATIC_OPTIONS.award.length) {
       STATIC_OPTIONS.award_nom = STATIC_OPTIONS.award.map(o => ({ ...o }));
     }

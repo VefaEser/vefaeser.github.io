@@ -28,6 +28,12 @@
     <div class="score-field"><label for="yearMax">Film yılı (en geç)</label><input type="number" id="yearMax" min="1870" max="2070" step="1" placeholder="2070"></div>
     <div class="score-field"><label for="runtimeMin">Film süresi (en düşük dk)</label><input type="number" id="runtimeMin" min="0" step="1" placeholder="0"></div>
     <div class="score-field"><label for="runtimeMax">Film süresi (en yüksek dk)</label><input type="number" id="runtimeMax" min="0" step="1" placeholder="—"></div>
+    <div class="score-field"><label for="metascoreMin">Metascore (en az)</label><input type="number" id="metascoreMin" min="0" max="100" step="1" placeholder="0"></div>
+    <div class="score-field"><label for="metascoreMax">Metascore (en çok)</label><input type="number" id="metascoreMax" min="0" max="100" step="1" placeholder="100"></div>
+    <div class="score-field"><label for="revenueMin">Hasılat (USD, en az)</label><input type="number" id="revenueMin" min="0" step="100000" placeholder="0"></div>
+    <div class="score-field"><label for="revenueMax">Hasılat (USD, en çok)</label><input type="number" id="revenueMax" min="0" step="100000" placeholder="—"></div>
+    <div class="score-field"><label for="budgetMin">Bütçe (USD, en az)</label><input type="number" id="budgetMin" min="0" step="100000" placeholder="0"></div>
+    <div class="score-field"><label for="budgetMax">Bütçe (USD, en çok)</label><input type="number" id="budgetMax" min="0" step="100000" placeholder="—"></div>
   </div>
   <div class="ms" data-ms data-name="genres">
     <span class="ms-label">Film türü</span>
@@ -124,6 +130,13 @@
     <div class="ms-panel"><div class="ms-panel-head"><button type="button" class="ms-select-all" data-state="">Tümünü seç</button></div><div class="ms-options"></div><div class="ms-suggestions"></div></div>
     <div class="ms-extra"><label><input type="checkbox" class="ms-conflict"> Çakışan filmleri dahil et</label></div>
   </div>
+  <div class="ms" data-ms data-name="watch_providers">
+    <span class="ms-label">İzleme kaynağı (sabit platformlar)</span>
+    <div class="ms-box"><div class="ms-chips"></div><input class="ms-input" type="text" maxlength="100" placeholder="Platform ara..." aria-label="İzleme platformu ara"><button type="button" class="ms-arrow" aria-label="Seçenekleri aç/kapat" aria-expanded="false">▼</button></div>
+    <div class="ms-panel"><div class="ms-panel-head"><button type="button" class="ms-select-all" data-state="">Tümünü seç</button></div><div class="ms-options"></div><div class="ms-suggestions"></div></div>
+    <div class="ms-extra"><label><input type="checkbox" class="ms-conflict"> Çakışan filmleri dahil et</label></div>
+  </div>
+  <div class="score-field"><label for="streamingCustom">İzleme kaynağı (serbest değer; virgül veya satırla ayırın)</label><textarea id="streamingCustom" rows="2" maxlength="500" placeholder="Örn. MUBI, BluTV, yerel platform adı"></textarea></div>
 </div>
 </details>
 

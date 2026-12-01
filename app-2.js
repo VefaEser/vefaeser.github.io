@@ -393,7 +393,7 @@ function clearAllFilters() {
   for (const id of ["imdbMin","tmdbMin","tmdbVotesMin","imdbVotesMin"]) { const el = document.getElementById(id); if (el) el.value = "0"; }
   for (const id of ["imdbMax","tmdbMax"]) { const el = document.getElementById(id); if (el) el.value = "10"; }
   const ivEl = document.getElementById("imdbVotesMin"); if (ivEl) ivEl.value = "";
-  for (const id of ["yearMin","yearMax","runtimeMin","runtimeMax","locationMin","locationMax","charMainMin","charMainMax","charSuppMin","charSuppMax","charExtraMin","charExtraMax"]) { const el = document.getElementById(id); if (el) el.value = ""; }
+  for (const id of ["yearMin","yearMax","runtimeMin","runtimeMax","locationMin","locationMax","charMainMin","charMainMax","charSuppMin","charSuppMax","charExtraMin","charExtraMax","metascoreMin","metascoreMax","revenueMin","revenueMax","budgetMin","budgetMax"]) { const el = document.getElementById(id); if (el) el.value = ""; }
   for (const id of ["dayRatio","outdoorRatio","dialogueDensity"]) { const el = document.getElementById(id); if (el) { el.value = "50"; el.disabled = true; } }
   for (const id of ["enableLight","enablePlace","enableDialogue"]) { const el = document.getElementById(id); if (el) el.checked = false; }
   const includeUnknownEl = document.getElementById("includeUnknown"); if (includeUnknownEl) includeUnknownEl.checked = false;
@@ -408,6 +408,8 @@ function clearAllFilters() {
   const aiBox = document.getElementById("aiInstruction"); if (aiBox) aiBox.value = "";
   const aiCount = document.getElementById("aiInstructionCount"); if (aiCount) aiCount.textContent = "0/300";
   searchState.aiInstruction = "";
+  const customPlatformEl = document.getElementById("streamingCustom"); if (customPlatformEl) customPlatformEl.value = "";
+  document.querySelectorAll('input[name="adult_filter"]').forEach(r => { r.checked = false; r.dataset.wasChecked = ""; });
   const q = document.getElementById("searchQuery"); if (q) q.value = "";
   const r = document.getElementById("results"); if (r) r.innerHTML = "";
   searchState.lastMovies = []; searchState.page = 1; searchState.totalPages = 1; searchState.sortIndex = 0; searchState.cycles = 0; searchState.expandLevel = 0; searchState.processedIds = new Set(); searchState.queue = []; searchState.poolStats = null;
