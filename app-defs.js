@@ -354,7 +354,7 @@ function resolveFreeTextToKeywordIds(freeText) {
 // ✅ FAZ E + FAZ H: poolMode desteği + serbest keyword çözümü
 function buildDiscoverParams(filters, page, poolMode = "auto") {
   const params = new URLSearchParams();
-  params.set("language", "tr-TR"); params.set("page", String(page || 1)); params.set("include_adult", "false"); params.set("sort_by", filters.__sortBy || "vote_average.desc"); params.set("vote_count.gte", String(Math.max(20, filters.tmdbVotesMin || 0)));
+  params.set("language", "tr-TR"); params.set("page", String(page || 1)); params.set("include_adult", filters.adult === true ? "true" : "false"); params.set("sort_by", filters.__sortBy || "vote_average.desc"); if (Number(filters.tmdbVotesMin) > 0) params.set("vote_count.gte", String(Number(filters.tmdbVotesMin)));
   const validId = (id) => id != null && id !== "" && id !== "__space__" && id !== "__studio__";
 
   if (filters.genres?.include?.length) {
@@ -411,7 +411,7 @@ function buildDiscoverParams(filters, page, poolMode = "auto") {
 // ✅ FAZ E: runResearch — iki havuz bilgisini backend'e taşır
 // SSE okuyucusu: parçalı yanıtları, CRLF satır sonlarını ve EOF'daki son olayı işler.
 async function runResearch(movies, filters, options = {}) {
-  const batchSize = 1;
+  const batchSize = TARGET_COUNT;
   const chunks = [];
   for (let i = 0; i < movies.length; i += batchSize) chunks.push(movies.slice(i, i + batchSize));
   const combined = [];
@@ -529,7 +529,7 @@ async function runResearchSingle(movies, filters, { refresh = false, forceAll = 
   if (!sawDone) throw new Error("Araştırma tamamlanmadı.");
   return finalMovies.map(m => ({ ...m, ai_requested: useAI, web_requested: useWebResearch }));
 }
-async function fetchMovieDetails(movie, forceAll = false, signal) { const res = await fetch(`${API_BASE}/movie/details`, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ movie, forceAll }), signal }); if (!res.ok) { const err = await res.json().catch(() => ({})); throw new Error(err.error || `Detay hatası: ${res.status}`); } const data = await res.json(); return data.movie || null; }
+async function fetchMovieDetails(movie, forceAll = false, signal, aiInstruction = "") { const res = await fetch(`${API_BASE}/movie/details`, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ movie, forceAll, aiInstruction: String(aiInstruction || "").slice(0, 300) }), signal }); if (!res.ok) { const err = await res.json().catch(() => ({})); throw new Error(err.error || `Detay hatası: ${res.status}`); } const data = await res.json(); return data.movie || null; }
 async function fetchStaticOptions() {
   try {
     const res = await fetch(`${API_BASE}/static/options`, { credentials: "include" });

@@ -33,7 +33,7 @@ function renderTransparencyReport(stats) {
   if (stats.poolB > 0) parts.push(`<span>Havuz B (keyword'süz): <strong>${stats.poolB}</strong> film</span>`);
   if (stats.candidatesSeen > 0) parts.push(`<span><strong>${stats.candidatesSeen}</strong> aday görüldü</span>`);
   if (stats.candidatesPassed > 0) parts.push(`<span><strong>${stats.candidatesPassed}</strong> aday yerel ön elemeden geçti</span>`);
-  if (stats.aiEvaluated > 0) parts.push(`<span><strong>${stats.aiEvaluated}</strong> film araştırma servisine gönderildi</span>`);
+  if (stats.researchSubmitted > 0) parts.push(`<span><strong>${stats.researchSubmitted}</strong> film araştırma servisine gönderildi</span>`);
   if (stats.researchRejected > 0) parts.push(`<span><strong>${stats.researchRejected}</strong> film araştırma sonrası filtrelerden geçemedi</span>`);
   if (stats.matched > 0) parts.push(`<span style="color:#34d399;"><strong>${stats.matched}</strong> film eşleşti</span>`);
   if (stats.noMatch) parts.push(`<span style="color:#fbbf24;">Eşleşen film bulunamadı</span>`);
@@ -61,7 +61,49 @@ function describeActiveFilters(filters) {
     const onlyOrig = filters.languageOnlyOriginal === true;
     parts.push(`Dil:${langPart}${onlyOrig ? " (sadece ana dil)" : " (ana+konuşulan)"}`);
   }
-  if (filters.includeUnknown === true) parts.push("Bilinmeyen: dahil");
+  if (filters.adult != null) parts.push(filters.adult ? "Yetişkin: var" : "Yetişkin: yok");
+  if (filters.streamingCustom?.length) parts.push(`Özel platform:${filters.streamingCustom.join(", ")}`);
+  // Dahil/hariç seçimlerinin ikisini de raporla; yalnızca dahil edilenleri
+  // göstermek, aktif filtrelerin bir bölümünü kullanıcıdan saklıyordu.
+  const triStateLabels = {
+    director: "Yönetmen", writers: "Senarist", cast: "Oyuncu", company: "Şirket",
+    genres: "Tür", keywords: "Anahtar kelime", award: "Ödül", award_nom: "Ödül adaylığı",
+    rated: "Yaş sınırı", original_language: "Dil",
+    season: "Mevsim", reality: "Gerçeklik", narrative_style: "Anlatım", production_category: "Yapım kategorisi",
+    sound: "Ses/müzik", story_geography: "Coğrafya", story_period: "Dönem",
+    character_traits: "Karakter", story_dimensions: "Film ilişkisi", aspect_ratio: "En-boy oranı",
+    color_style: "Renk", story_locations: "Hikâye yeri", original_work: "Uyarlama kaynağı",
+    subgenres: "Alt tür", tropes: "Motif", themes: "Tema", watch_providers: "İzleme platformu",
+    narrative_pace: "Anlatım temposu", cinema_approach: "Sinemasal yaklaşım",
+    technical_style: "Teknik stil", production_countries: "Ülke", filming_locations: "Çekim yeri"
+  };
+  const alreadyReported = new Set(["director","writers","cast","company","genres","keywords","award","award_nom","rated","original_language","season","reality","narrative_style","production_category","sound","story_geography","story_period","character_traits","story_dimensions","aspect_ratio","color_style","story_locations","subgenres","tropes","themes"]);
+  for (const [key, label] of Object.entries(triStateLabels)) {
+    const value = filters[key];
+    if (!value) continue;
+    if (!alreadyReported.has(key) && Array.isArray(value.include) && value.include.length) {
+      const names = value.include.map(x => x?.label || x?.name || x?.id || x).filter(Boolean);
+      if (names.length) parts.push(`${label}: ${names.join(", ")}`);
+    }
+    if (Array.isArray(value.exclude) && value.exclude.length) {
+      const names = value.exclude.map(x => x?.label || x?.name || x?.id || x).filter(Boolean);
+      if (names.length) parts.push(`${label} hariç: ${names.join(", ")}`);
+    }
+  }
+  const ranges = [
+    ["yearMin","yearMax","Yıl",null,null], ["imdbMin","imdbMax","IMDb puanı",0,10],
+    ["tmdbMin","tmdbMax","TMDB puanı",0,10], ["runtimeMin","runtimeMax","Süre (dk)",null,null],
+    ["metascoreMin","metascoreMax","Metascore",null,null], ["revenueMin","revenueMax","Hasılat",null,null],
+    ["budgetMin","budgetMax","Bütçe",null,null], ["locationMin","locationMax","Çekim yeri sayısı",null,null]
+  ];
+  for (const [lo, hi, label, defaultLo, defaultHi] of ranges) {
+    const low = filters[lo] ?? null, high = filters[hi] ?? null;
+    if (low === defaultLo && high === defaultHi) continue;
+    if (low != null || high != null) parts.push(`${label}: ${low ?? "alt sınır yok"}–${high ?? "üst sınır yok"}`);
+  }
+  if (Number(filters.tmdbVotesMin) > 0) parts.push(`TMDB oy sayısı ≥ ${filters.tmdbVotesMin}`);
+  if (Number(filters.imdbVotesMin) > 0) parts.push(`IMDb oy sayısı ≥ ${filters.imdbVotesMin}`);
+  if (filters.includeUnknown === true) parts.push("Bilinmeyen veriler: dahil");
   if (filters.family_content && Object.keys(filters.family_content).length) {
     const fams = Object.entries(filters.family_content).map(([k, v]) => {
       const label = (typeof TRAIT_TR !== "undefined" && TRAIT_TR[k]) || k;
@@ -106,10 +148,10 @@ function describeActiveFilters(filters) {
 }
 
 async function fetchMoviesPage({ query, filters, page, signal, poolMode = "auto" }) {
-  if (query) { const params = new URLSearchParams(); params.set("query", query); params.set("language", "tr-TR"); params.set("page", String(page)); const res = await fetch(`${API_BASE}/tmdb/search/movie?${params.toString()}`, { signal, credentials: "include" }); if (!res.ok) throw new Error(`TMDB arama hatası: ${res.status}`); const data = await res.json(); return { results: data.results || [], totalPages: data.total_pages || 1 }; }
+  if (query) { const params = new URLSearchParams(); params.set("query", query); params.set("language", "tr-TR"); params.set("page", String(page)); params.set("include_adult", filters?.adult === true ? "true" : "false"); const res = await fetch(`${API_BASE}/tmdb/search/movie?${params.toString()}`, { signal, credentials: "include" }); if (!res.ok) throw new Error(`TMDB arama hatası: ${res.status}`); const data = await res.json(); return { results: data.results || [], totalPages: data.total_pages || 1 }; }
   const params = buildDiscoverParams(filters, page, poolMode);
   const expandLevel = searchState.expandLevel || 0;
-  if (expandLevel > 0) { const baseVc = filters.tmdbVotesMin > 0 ? filters.tmdbVotesMin : 20; const newVc = expandLevel >= 2 ? 1 : Math.max(5, Math.floor(baseVc / 4)); params.set("vote_count.gte", String(newVc)); }
+  if (expandLevel > 0 && Number(filters.tmdbVotesMin) > 0) { const baseVc = Number(filters.tmdbVotesMin); const newVc = expandLevel >= 2 ? 0 : Math.floor(baseVc / 4); if (newVc > 0) params.set("vote_count.gte", String(newVc)); else params.delete("vote_count.gte"); }
   const url = `${API_BASE}/tmdb/discover/movie?${params.toString()}`;
   const res = await fetch(url, { signal, credentials: "include" });
   if (!res.ok) throw new Error(`TMDB discover hatası: ${res.status}`);
@@ -262,7 +304,7 @@ async function loadNextPage(signal) {
   const batchStartedAt = Date.now(); const initialResultsCount = searchState.lastMovies.length; const targetNewFilms = Math.min(100, Math.max(10, parseInt(document.getElementById("pageSize")?.value || "10")));
   const box = ensureProgressBox();
   const setProgress = (percent, text) => { const fill = document.getElementById("progressFill"); const txt = document.getElementById("progressText"); if (fill) fill.style.width = `${Math.min(100, Math.max(0, percent))}%`; if (txt) txt.textContent = text; };
-  const stats = { pagesScanned: 0, candidatesSeen: 0, candidatesPassed: 0, poolA: 0, poolB: 0, aiEvaluated: 0, researchRejected: 0 };
+  const stats = { pagesScanned: 0, candidatesSeen: 0, candidatesPassed: 0, poolA: 0, poolB: 0, aiEvaluated: 0, researchSubmitted: 0, researchRejected: 0 };
   let researchText = "";
   let globalSearchTried = false;
   const updateProgress = () => {
@@ -314,8 +356,8 @@ async function loadNextPage(signal) {
         } catch (e) { console.warn("[global-search]", e.message); researchText = ""; }
       }
       let exhaustedAllSorts = false;
-      // İlk bulunan aday hemen araştırmaya alınır; 10 adaylık grubun dolması beklenmez.
-      while (batch.length < 1 && (Date.now() - batchStartedAt) < BATCH_TIMEOUT_MS) {
+      // Araştırma servisine tek istekte en fazla 10 aday göndermek için grup doldurulur.
+      while (batch.length < TARGET_COUNT && (Date.now() - batchStartedAt) < BATCH_TIMEOUT_MS) {
         if ((searchState.sortIndex || 0) >= totalSorts) { exhaustedAllSorts = true; break; }
         const maxPages = Math.min(searchState.totalPages || 1, MAX_PAGE);
         if (searchState.page > maxPages) { if (isQuery) { exhaustedAllSorts = true; break; } searchState.sortIndex = (searchState.sortIndex || 0) + 1; searchState.page = 1; searchState.totalPages = 1; continue; }
@@ -339,10 +381,13 @@ async function loadNextPage(signal) {
         } catch (e) { if (e.name === "AbortError") throw e; console.warn("[fetch page]", e.message); searchState.page = maxPages + 1; continue; }
       }
       if (batch.length === 0) break;
-      const toResearch = batch.slice(0, 1);
-      if (batch.length > TARGET_COUNT) searchState.queue = batch.slice(TARGET_COUNT).concat(searchState.queue);
+      const toResearch = batch.slice(0, TARGET_COUNT);
+      if (batch.length > toResearch.length) {
+        searchState.queue = batch.slice(toResearch.length).concat(searchState.queue);
+      }
       researchText = `${toResearch.length} film araştırılıyor...`;
       updateProgress();
+      stats.researchSubmitted += toResearch.length;
       let researched;
       try { researched = await runResearch(toResearch, searchState.filters, { refresh: false, signal, aiInstruction: searchState.aiInstruction, onProgress: ({ percent, text }) => { researchText = text; updateProgress(); } }); }
       catch (e) {
@@ -414,8 +459,8 @@ function clearAllFilters() {
   const r = document.getElementById("results"); if (r) r.innerHTML = "";
   searchState.lastMovies = []; searchState.page = 1; searchState.totalPages = 1; searchState.sortIndex = 0; searchState.cycles = 0; searchState.expandLevel = 0; searchState.processedIds = new Set(); searchState.queue = []; searchState.poolStats = null;
 }
-function buildFilterSentenceClient(filters) { const f = filters || {}; const parts = []; if (f.genres?.include?.length) { const n = f.genres.include.map(x => x.label || x).filter(Boolean); if (n.length) parts.push(`türü ${n.join(" veya ")} olan`); } return parts.length ? parts.join(". ") + "." : "(semantik filtre seçili değil)"; }
-function buildFilterContextClient(filters) { return "(bağlam yok)"; }
+function buildFilterSentenceClient(filters) { return describeActiveFilters(filters || {}); }
+function buildFilterContextClient(filters) { return describeActiveFilters(filters || {}); }
 
 async function boot() {
   window.addEventListener("error", (e) => console.error("[global]", e.message, "@", e.filename, ":", e.lineno));
