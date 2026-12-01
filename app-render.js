@@ -471,7 +471,24 @@ async function refreshMovie(cardEl, forceAll = true) {
   const data = await runResearch([movie], filters, { refresh: true, forceAll: true });
   const updated = data[0];
   if (!updated || !cardEl) { alert("Yenileme sonuç döndürmedi."); return; }
-  const merged = { ...movie, ...updated };
+  const mergeRefreshEvidence = (oldValue, newValue, path = "") => {
+    if (newValue === null || newValue === undefined || newValue === "") return oldValue;
+    if (Array.isArray(newValue)) return newValue.length ? newValue : (oldValue ?? newValue);
+    if (newValue && typeof newValue === "object") {
+      const out = { ...(oldValue && typeof oldValue === "object" && !Array.isArray(oldValue) ? oldValue : {}) };
+      for (const [key, value] of Object.entries(newValue)) {
+        const childPath = path ? `${path}.${key}` : key;
+        // Hassas cinsel içerik sınıflandırmasında çelişkili intensity yeni araştırmayla
+        // tek seferde ezilmez; kaynak/kanıt incelemesi gerektirir.
+        if (childPath === "family_content.sex_nudity.intensity" && out[key] != null && value != null && out[key] !== value) continue;
+        out[key] = mergeRefreshEvidence(out[key], value, childPath);
+      }
+      return out;
+    }
+    return newValue;
+  };
+  const merged = mergeRefreshEvidence(movie, updated);
+  // Kartın mevcut içeriği, yeni kart başarıyla hazırlanıp DOM'a eklenecek ana kadar korunur.
   const wrapper = document.createElement("div");
   wrapper.innerHTML = renderFilmCard(merged, filters);
   const newEl = wrapper.firstElementChild;
