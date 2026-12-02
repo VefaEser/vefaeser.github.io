@@ -395,7 +395,9 @@ function bindFilmCardEvents(container) {
       const detailRequest = Symbol(`details:${movieId}`);
       DETAILS_FETCHED.set(card, { status: "loading", request: detailRequest });
       const loadingEl = document.createElement("p"); loadingEl.className = "detail-loading"; loadingEl.textContent = "Ek detaylar yükleniyor..."; detEl.appendChild(loadingEl);
-      fetchMovieDetails(movie, true, undefined, searchState.aiInstruction || "").then(updated => {
+      // forceAll=false: yalnızca eksik alanlar çekilir; timeout ve AI kotası
+      // tüketimi azalır, "Daha fazla" tıklaması gerçekten yanıt verir.
+      fetchMovieDetails(movie, false, undefined, searchState.aiInstruction || "").then(updated => {
         loadingEl.remove();
         const currentState = DETAILS_FETCHED.get(card);
         if (currentState?.request !== detailRequest) return;
