@@ -277,7 +277,10 @@ function collectFilters() {
     }
   });
   if (Object.keys(family).length) filters.family_content = family;
+  // Yalnızca açıkça "true" veya "false" seçildiğinde filtre uygula.
+  // Boş seçim "filtre yok" sayılır, yanlışlıkla tüm sonuçları filtrelemez.
   const adultChoice = document.querySelector('input[name="adult_filter"]:checked')?.value;
+  if (adultChoice === "true" || adultChoice === "false") filters.adult = adultChoice === "true";
   if (adultChoice != null) filters.adult = adultChoice === "true";
   const customPlatforms = (document.getElementById("streamingCustom")?.value || "").split(/[;,\n]/).map(x => x.trim()).filter(x => x.length >= 2);
   if (customPlatforms.length) {
