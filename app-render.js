@@ -502,22 +502,45 @@ function buildSourceHtml(movie) {
   lines.push("", "▸ Alan → Kaynak Dökümü");
   for (const [src, fields] of Object.entries(grouped)) { lines.push(`  [${SOURCE_LABEL[src] || src}]`); lines.push(...fields); }
   if (movie.site_rating != null && movie.site_rating_count > 0) { lines.push("", "▸ Site Puanı"); lines.push(`  Ortalama: ${movie.site_rating} (${movie.site_rating_count} oy)`); lines.push(`  Not: Tüm kullanıcıların puanları dahil edilir; isimler sadece puanını public yapanlar için gösterilir.`); }
-  if (movie._source_errors?.length) { lines.push("", "▸ Kaynak Hataları"); for (const e of movie._source_errors) lines.push(`  ✗ ${e.source}: ${e.error}`); }
-  return lines.join("\n");
+  return { text: lines.join("\n"), errors: Array.isArray(movie._source_errors) ? movie._source_errors : [] };
 }
 async function showSourceInfo(movie) {
-  const html = buildSourceHtml(movie);
+  const sourceInfo = buildSourceHtml(movie);
   let modal = document.getElementById("sourceInfoModal");
   if (!modal) {
     modal = document.createElement("div");
     modal.id = "sourceInfoModal";
     modal.className = "lightbox";
     modal.style.zIndex = "100000";
-    modal.innerHTML = `<div style="background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;max-width:720px;width:100%;padding:16px;max-height:85vh;display:flex;flex-direction:column;"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><strong>Kaynak Bilgileri</strong><button type="button" class="lightbox-close" style="position:static;width:32px;height:32px;">✕</button></div><div id="sourceInfoText" style="background:#0b1220;border-radius:8px;padding:10px;font-family:monospace;font-size:0.75rem;white-space:pre-wrap;overflow-y:auto;flex:1;min-height:0;"></div></div>`;
+    modal.innerHTML = `<div class="source-info-modal"><div class="source-info-header"><strong>Kaynak Bilgileri</strong><button type="button" class="lightbox-close" aria-label="Kapat">✕</button></div><pre id="sourceInfoText" class="source-info-text"></pre><section id="sourceInfoErrors" class="source-info-errors" aria-live="polite"></section></div>`;
     document.body.appendChild(modal);
     modal.addEventListener("click", (e) => { if (e.target === modal || e.target.classList.contains("lightbox-close")) modal.classList.remove("open"); });
   }
-  modal.querySelector("#sourceInfoText").textContent = html;
+  modal.querySelector("#sourceInfoText").textContent = sourceInfo.text;
+  const errorPanel = modal.querySelector("#sourceInfoErrors");
+  errorPanel.replaceChildren();
+  if (sourceInfo.errors.length) {
+    const heading = document.createElement("h3");
+    heading.className = "source-info-errors-title";
+    heading.textContent = `Kaynak Hataları (${sourceInfo.errors.length})`;
+    errorPanel.appendChild(heading);
+
+    for (const item of sourceInfo.errors) {
+      const row = document.createElement("div");
+      row.className = "source-info-error";
+      const source = document.createElement("strong");
+      source.className = "source-info-error-source";
+      source.textContent = String(item?.source || "Bilinmeyen kaynak");
+      const message = document.createElement("span");
+      message.className = "source-info-error-message";
+      message.textContent = String(item?.error || "Ayrıntı verilmedi");
+      row.append(source, message);
+      errorPanel.appendChild(row);
+    }
+    errorPanel.hidden = false;
+  } else {
+    errorPanel.hidden = true;
+  }
   modal.classList.add("open");
 }
 
