@@ -7,13 +7,24 @@
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Film keşif motoru — gelişmiş filtrelerle film arayın.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'unsafe-hashes' 'sha256-kujQV68mP6+g1TkjOnVvO1f95g6Xpo4xB5WzC9bqrxE=' 'sha256-pwQduWxX3Cm7lLbQmAos7n73RLP4QrsCDFejmsBdZ78='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: https://image.tmdb.org https://upload.wikimedia.org https://m.media-amazon.com https://ia.media-imdb.com https://flagcdn.com data:; connect-src 'self' https://*.vercel.app https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; font-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Film Keşif Motoru</title>
+
+<title>disfilm</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <noscript><p style="padding:20px;color:#f87171;font-family:system-ui,sans-serif;">Film Keşif Motoru için JavaScript gereklidir.</p></noscript>
-<header><h1>Film Keşif Motoru</h1><div class="top-search"><input type="text" id="searchQuery" maxlength="100" placeholder="Film adı girin" aria-label="Film adı girin"><button type="button" id="topSearchBtn">Ara</button></div></header>
+<header>
+  <div class="brand">
+    <div class="brand-name">disfilm</div>
+    <div class="brand-tagline">discover films with advanced filters and ai</div>
+  </div>
+  <div class="top-search">
+    <input type="text" id="searchQuery" maxlength="100" placeholder="Film adı girin" aria-label="Film adı girin">
+    <button type="button" id="topSearchBtn">Ara</button>
+  </div>
+</header>
 <main>
+
 
 <section>
   <h2>Temel Filtreler</h2>
