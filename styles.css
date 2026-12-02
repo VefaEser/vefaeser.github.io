@@ -1,13 +1,132 @@
 :root { --card-bg:#1f2937; --card-border:#374151; --text-main:#f3f4f6; --text-muted:#9ca3af; --year-color:#60a5fa; --imdb-color:#fbbf24; --genre-color:#c084fc; --country-color:#34d399; --bg:#111827; --panel-bg:#243244; }
+
+:root {
+  --card-bg:#1f2937;
+  --card-border:#374151;
+  --text-main:#f3f4f6;
+  --text-muted:#9ca3af;
+  --year-color:#60a5fa;
+  --imdb-color:#fbbf24;
+  --genre-color:#c084fc;
+  --country-color:#34d399;
+  --bg:#111827;
+  --panel-bg:#243244;
+}
+
 * { box-sizing: border-box; }
-html, body { max-width: 100%; overflow-x: hidden; }
-body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text-main); line-height:1.5; color-scheme: dark; }
-input[type="radio"], input[type="checkbox"] { accent-color: var(--year-color); }
-header { padding: 16px 16px 4px; max-width: 960px; margin: 0 auto; position: relative; }
-header h1 { margin: 0 0 8px; font-size: 1.35rem; }
-main { max-width: 960px; margin: 0 auto; padding: 0 12px 48px; }
-section { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 14px; margin-bottom: 14px; max-width: 100%; }
-section h2 { font-size: 1rem; margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--card-border); }
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin:0;
+  font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background:var(--bg);
+  color:var(--text-main);
+  line-height:1.5;
+  color-scheme:dark;
+}
+
+input[type="radio"], input[type="checkbox"] {
+  accent-color:var(--year-color);
+}
+
+header {
+  padding:16px 16px 4px;
+  max-width:960px;
+  margin:0 auto;
+  position:relative;
+}
+
+.brand {
+  width:100%;
+  margin-bottom:14px;
+}
+
+.brand-name {
+  color:#F4EFE6;
+  font-size:1.5rem;
+  font-weight:600;
+  letter-spacing:0.04em;
+  line-height:1.2;
+}
+
+.brand-tagline {
+  color:#E6A817;
+  font-size:0.82rem;
+  font-weight:500;
+  letter-spacing:0.015em;
+  white-space:nowrap;
+  width:100%;
+  line-height:1.5;
+}
+
+.top-search {
+  width:100%;
+}
+
+header h1 {
+  margin:0 0 8px;
+  font-size:1.35rem;
+}
+
+main {
+  max-width:960px;
+  margin:0 auto;
+  padding:0 12px 48px;
+}
+
+section {
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:12px;
+  padding:14px;
+  margin-bottom:14px;
+  max-width:100%;
+}
+
+section h2 {
+  font-size:1rem;
+  margin:0 0 10px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--card-border);
+}
+
+/* MOBİL UYUMLULUK */
+@media (max-width: 600px) {
+  header {
+    padding: 14px 12px 4px;
+  }
+
+  .brand {
+    margin-bottom: 12px;
+    width: 100%;
+  }
+
+  .brand-name {
+    font-size: 1.35rem;
+  }
+
+  .brand-tagline {
+    font-size: clamp(0.55rem, 2.8vw, 0.82rem);
+    letter-spacing: 0;
+    white-space: nowrap;
+    width: 100%;
+  }
+
+  .top-search {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand-tagline {
+    font-size: 0.52rem;
+    letter-spacing: -0.02em;
+  }
+}
 .range-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
 .range-row label { font-size: 0.85rem; color: var(--text-muted); }
 .range-row input[type="number"], .range-row input[type="text"] { padding: 6px 8px; font-size: 0.85rem; border: 1px solid var(--card-border); border-radius: 6px; background: var(--card-bg); color: var(--text-main); }
