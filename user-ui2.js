@@ -2,7 +2,7 @@
 // Faz 2: user-ui3.js ve user-ui4.js için ortak _internal expose edilir
 (function () {
   "use strict";
-  const API_BASE = "https://film-proxy-test.vercel.app";
+  const API_BASE = window.FILM_OPTIONS.api.baseUrl;
   const ARTICLE_MOVIE = window.ARTICLE_MOVIE || new WeakMap();
   window.ARTICLE_MOVIE = ARTICLE_MOVIE;
 
