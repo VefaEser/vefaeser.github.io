@@ -21,7 +21,6 @@
       credentials: "include",
       environmentBaseUrls: {
         test: "https://film-proxy-test.vercel.app",
-        production: "https://film-proxy.vercel.app",
       },
     },
 
