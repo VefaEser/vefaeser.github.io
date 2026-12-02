@@ -148,7 +148,18 @@ function describeActiveFilters(filters) {
 }
 
 async function fetchMoviesPage({ query, filters, page, signal, poolMode = "auto" }) {
-  if (query) { const params = new URLSearchParams(); params.set("query", query); params.set("language", "tr-TR"); params.set("page", String(page)); params.set("include_adult", filters?.adult === true ? "true" : "false"); const res = await fetch(`${API_BASE}/tmdb/search/movie?${params.toString()}`, { signal, credentials: "include" }); if (!res.ok) throw new Error(`TMDB arama hatası: ${res.status}`); const data = await res.json(); return { results: data.results || [], totalPages: data.total_pages || 1 }; }
+  if (query) {
+    const params = new URLSearchParams();
+    params.set("query", query);
+    params.set("language", "tr-TR");
+    params.set("page", String(page));
+    // Arama havuzunda iki tür de bulunmalı; kesin filtre backend'de uygulanır.
+    params.set("include_adult", "true");
+    const res = await fetch(`${API_BASE}/tmdb/search/movie?${params.toString()}`, { signal, credentials: "include" });
+    if (!res.ok) throw new Error(`TMDB arama hatası: ${res.status}`);
+    const data = await res.json();
+    return { results: data.results || [], totalPages: data.total_pages || 1 };
+  }
   const params = buildDiscoverParams(filters, page, poolMode);
   const expandLevel = searchState.expandLevel || 0;
   if (expandLevel > 0 && Number(filters.tmdbVotesMin) > 0) { const baseVc = Number(filters.tmdbVotesMin); const newVc = expandLevel >= 2 ? 0 : Math.floor(baseVc / 4); if (newVc > 0) params.set("vote_count.gte", String(newVc)); else params.delete("vote_count.gte"); }
@@ -257,9 +268,14 @@ async function performSearch() {
   const container = document.getElementById("results"); const query = document.getElementById("searchQuery")?.value.trim() || ""; if (!container) return;
   const filters = collectFilters();
   const aiInstructionEl = document.getElementById("aiInstruction");
-  const aiInstruction = String(aiInstructionEl?.value || "").slice(0, 300);
+  const aiInstruction = String(aiInstructionEl?.value || "").trim().slice(0, 300);
   if (aiInstructionEl && aiInstructionEl.value !== aiInstruction) aiInstructionEl.value = aiInstruction;
   searchState.aiInstruction = aiInstruction;
+  const aiEnabled = document.getElementById("useAI")?.checked === true;
+  if (aiInstruction && !aiEnabled) {
+    alert("Yapay zekaya özel talimatın uygulanması için 'Yapay zekayı kullan' seçeneğini etkinleştirin.");
+    return;
+  }
   let accountExcluded = { imdbs: [], tmdbIds: [] };
   let accountExcludedError = null;
   if (typeof fetchAccountExcludedImdbs === "function") {
@@ -272,8 +288,16 @@ async function performSearch() {
   filters.__accountExcludedImdbs = accountExcluded.imdbs || [];
   filters.__accountExcludedTmdbIds = accountExcluded.tmdbIds || [];
   const hasQuery = query.length > 0;
-  const hasFilters = Object.keys(filters).some(k => { if (k.startsWith("__")) return false; const v = filters[k]; if (v == null) return false; if (typeof v === "object") return true; if (typeof v === "boolean") return v; if (typeof v === "number") return v > 0 && v !== 10; return false; });
-  if (!hasQuery && !hasFilters) { container.innerHTML = `<p class="error">Film adı veya en az bir filtre girin.</p>`; return; }
+  const hasFilters = Object.keys(filters).some(k => {
+    if (k.startsWith("__")) return false;
+    const v = filters[k];
+    if (v == null) return false;
+    if (typeof v === "object") return true;
+    if (typeof v === "boolean") return k === "adult" || v;
+    if (typeof v === "number") return v > 0 && v !== 10;
+    return false;
+  });
+  if (!hasQuery && !hasFilters && !aiInstruction) { container.innerHTML = `<p class="error">Film adı, filtre veya yapay zekaya özel talimat girin.</p>`; return; }
   searchAbort?.abort(); searchAbort = new AbortController(); const signal = searchAbort.signal;
   searchState.query = query; searchState.page = 1; searchState.totalPages = 1; searchState.sortIndex = 0; searchState.cycles = 0; searchState.expandLevel = 0;
   searchState.filters = filters; searchState.lastMovies = []; searchState.processedIds = new Set(); searchState.queue = []; searchState.poolStats = null;

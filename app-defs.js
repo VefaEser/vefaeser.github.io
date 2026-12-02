@@ -181,7 +181,7 @@ function renderFamilyGuide() {
     const isPropaganda = t.key === "propaganda";
     const isSex = t.key === "sex_nudity";
     const baseFields = `<fieldset class="family-levels-group"><legend class="family-subtitle">İçerik</legend><div class="family-levels">${INTENSITY.map(([v, l]) => `<label><input type="radio" name="int_${esc(t.key)}" value="${v}" data-radio="1"> ${esc(l)}</label>`).join("")}</div></fieldset><fieldset class="family-levels-group"><legend class="family-subtitle">Yaklaşım</legend><div class="family-levels">${APPROACH.map(([v, l]) => `<label><input type="radio" name="app_${esc(t.key)}" value="${v}" data-radio="1"> ${esc(l)}</label>`).join("")}</div></fieldset>`;
-    const adultExtras = isSex ? `<fieldset class="family-levels-group"><legend class="family-subtitle">Yetişkin içerik</legend><div class="family-levels"><label><input type="radio" name="adult_filter" value="true"> Var</label><label><input type="radio" name="adult_filter" value="false"> Yok</label></div></fieldset>` : "";
+    const adultExtras = isSex ? `<fieldset class="family-levels-group"><legend class="family-subtitle">Yetişkin içerik</legend><div class="family-levels"><label><input type="radio" name="adult_filter" value="true" data-radio="1"> Var</label><label><input type="radio" name="adult_filter" value="false" data-radio="1"> Yok</label></div></fieldset>` : "";
     const sexDetails = isSex ? `<div class="ms" data-ms data-name="sex_details"><span class="ms-label">Cinsellik ve çıplaklık düzeyi</span><div class="ms-box"><div class="ms-chips"></div><input class="ms-input" type="text" placeholder="Ayrıntı ara veya yaz..." aria-label="Cinsel içerik ayrıntısı"><button type="button" class="ms-arrow" aria-label="Seçenekleri aç/kapat" aria-expanded="false">▼</button></div><div class="ms-panel"><div class="ms-panel-head"><button type="button" class="ms-select-all" data-state="">Tümünü seç</button></div><div class="ms-options"></div><div class="ms-suggestions"></div></div><div class="ms-extra"><label><input type="checkbox" class="ms-conflict"> Çakışan filmleri dahil et</label></div></div>` : "";
     const propagandaExtras = isPropaganda ? `<fieldset class="family-levels-group"><legend class="family-subtitle">Propaganda Türü (çok seçim)</legend><div class="family-levels">${PROPAGANDA_TYPES.map(o => `<label><input type="checkbox" data-propaganda-type="${esc(o.id)}" value="${esc(o.id)}"> ${esc(o.label)}</label>`).join("")}</div></fieldset><div class="family-propaganda-freetext" style="margin-top:8px;"><label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:4px;">Ek açıklama (isteğe bağlı)</label><textarea data-propaganda-freetext maxlength="100" placeholder="Propaganda türü veya açıklama (isteğe bağlı)" rows="2" style="width:100%;padding:6px 8px;border:1px solid var(--card-border);border-radius:6px;background:var(--card-bg);color:var(--text-main);font-size:0.8rem;resize:vertical;"></textarea></div>` : "";
     return `<div class="family-item" data-family-key="${esc(t.key)}"><p class="family-title">${esc(t.label)}<button type="button" class="info-btn" data-info="filter_info.family_${esc(t.key)}" aria-label="Bilgi">ℹ️</button></p>${adultExtras}${baseFields}${sexDetails}${propagandaExtras}<label class="family-invisible"><input type="checkbox" class="family-invisible-check"> Gösterilmeyen içeriği değerlendirme</label></div>`;
@@ -277,8 +277,12 @@ function collectFilters() {
   if (Object.keys(family).length) filters.family_content = family;
   const adultChoice = document.querySelector('input[name="adult_filter"]:checked')?.value;
   if (adultChoice != null) filters.adult = adultChoice === "true";
-  const customPlatforms = (document.getElementById("streamingCustom")?.value || "").split(/[;,\n]/).map(x => x.trim()).filter(Boolean);
-  if (customPlatforms.length) filters.streamingCustom = [...new Set(customPlatforms)];
+  const customPlatforms = (document.getElementById("streamingCustom")?.value || "").split(/[;,\n]/).map(x => x.trim()).filter(x => x.length >= 2);
+  if (customPlatforms.length) {
+    const uniquePlatforms = new Map();
+    for (const name of customPlatforms) if (!uniquePlatforms.has(name.toLocaleLowerCase("tr"))) uniquePlatforms.set(name.toLocaleLowerCase("tr"), name);
+    filters.streamingCustom = [...uniquePlatforms.values()];
+  }
   for (const [field, ids] of Object.entries({ metascore: ["metascoreMin","metascoreMax"], revenue: ["revenueMin","revenueMax"], budget: ["budgetMin","budgetMax"] })) {
     const lo = num(ids[0], null), hi = num(ids[1], null);
     if (lo != null) filters[`${field}Min`] = lo;
@@ -359,7 +363,12 @@ function resolveFreeTextToKeywordIds(freeText) {
 // ✅ FAZ E + FAZ H: poolMode desteği + serbest keyword çözümü
 function buildDiscoverParams(filters, page, poolMode = "auto") {
   const params = new URLSearchParams();
-  params.set("language", "tr-TR"); params.set("page", String(page || 1)); params.set("include_adult", filters.adult === true ? "true" : "false"); params.set("sort_by", filters.__sortBy || "vote_average.desc"); if (Number(filters.tmdbVotesMin) > 0) params.set("vote_count.gte", String(Number(filters.tmdbVotesMin)));
+  params.set("language", "tr-TR");
+  params.set("page", String(page || 1));
+  // TMDB yalnızca aday havuzunu genişletir; Var/Yok ayrımı backend'de yapılır.
+  params.set("include_adult", "true");
+  params.set("sort_by", filters.__sortBy || "vote_average.desc");
+  if (Number(filters.tmdbVotesMin) > 0) params.set("vote_count.gte", String(Number(filters.tmdbVotesMin)));
   const validId = (id) => id != null && id !== "" && id !== "__space__" && id !== "__studio__";
 
   if (filters.genres?.include?.length) {
