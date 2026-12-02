@@ -196,4 +196,33 @@
   }
 
   global.FILM_OPTIONS = deepFreeze(OPTIONS);
+
+  // HTML input sınırları ve varsayılanları tek kaynaktan uygulanır.
+  function applyNumericControls() {
+    Object.entries(OPTIONS.filters.numeric).forEach(function ([id, config]) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (config.min != null) el.min = String(config.min);
+      if (config.max != null) el.max = String(config.max);
+      if (config.step != null) el.step = String(config.step);
+      if (config.placeholder != null) el.placeholder = String(config.placeholder);
+      if (config.value != null && el.value === "") el.value = String(config.value);
+    });
+    Object.entries(OPTIONS.filters.ratios).forEach(function ([id, config]) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (config.min != null) el.min = String(config.min);
+      if (config.max != null) el.max = String(config.max);
+      if (config.step != null) el.step = String(config.step);
+    });
+    const query = document.getElementById("searchQuery");
+    if (query) query.maxLength = OPTIONS.controls.searchQuery.maxLength;
+    const ai = document.getElementById("aiInstruction");
+    if (ai) ai.maxLength = OPTIONS.controls.aiInstruction.maxLength;
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyNumericControls, { once: true });
+  } else {
+    applyNumericControls();
+  }
 })(window);

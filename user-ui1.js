@@ -3,7 +3,7 @@
 //           friendlyD1Error() helper'ı eklendi (login/recover için de kullanılabilir).
 (function () {
   "use strict";
-  const API_BASE = "https://film-proxy-test.vercel.app";
+  const API_BASE = window.FILM_OPTIONS.api.baseUrl;
   const TURNSTILE_SITE_KEY = "0x4AAAAAAF2yx_z1fnYziJro";
   let currentUser = null;
   let turnstileScriptPromise = null;
@@ -62,7 +62,7 @@
     document.body.appendChild(root);
     const close = () => root.remove();
     root.querySelector("button").addEventListener("click", close);
-    if (opts.autoClose !== false) setTimeout(close, 8000);
+    if (opts.autoClose !== false) setTimeout(close, window.FILM_OPTIONS.ui.notification.autoCloseMs);
   }
   function maybeShowEmailVerificationNotice(user) { if (!user || !user.isApproved || user.isEmailVerified) return; try { if (sessionStorage.getItem("emailVerifyNoticeShown") === "1") return; sessionStorage.setItem("emailVerifyNoticeShown", "1"); } catch {} showNotice("Üyeliğiniz aktifleşti. E-posta doğrulaması gerekebileceğinden gerçek e-posta adresinizi kullandığınızdan emin olun."); }
   function ensureTurnstileScript() { if (typeof window.turnstile !== "undefined") return Promise.resolve(); if (turnstileScriptPromise) return turnstileScriptPromise; turnstileScriptPromise = new Promise((resolve) => { const s = document.createElement("script"); s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; s.async = true; s.defer = true; s.onload = () => resolve(); s.onerror = () => resolve(); document.head.appendChild(s); }); return turnstileScriptPromise; }

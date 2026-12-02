@@ -53,7 +53,7 @@ function debounce(fn, ms) {
 async function dynamicSearch(field, query, signal) {
   const q = norm(query);
 
-  if (!q || q.length < 1) return [];
+  if (!q || q.length < window.FILM_OPTIONS.filters.multiselect.dynamicSearchMinChars) return [];
 
   const cacheKey = `${field}|${q}`;
 
@@ -80,7 +80,7 @@ async function dynamicSearch(field, query, signal) {
     const data = await res.json();
 
     const results = (data.results || [])
-      .slice(0, 12)
+      .slice(0, window.FILM_OPTIONS.filters.multiselect.dynamicSearchResultLimit)
       .map(r => ({
         id: r.id,
         label: r.name || r.title || "",
@@ -124,7 +124,7 @@ function msInit(root) {
   const box = root.querySelector(".ms-box");
   const chips = root.querySelector(".ms-chips");
   const input = root.querySelector(".ms-input");
-  if (input) input.maxLength = 100;
+  if (input) input.maxLength = window.FILM_OPTIONS.filters.multiselect.searchInputMaxLength;
   const arrow = root.querySelector(".ms-arrow");
   const panel = root.querySelector(".ms-panel");
   const optionsEl = root.querySelector(".ms-options");
@@ -332,7 +332,7 @@ function msInit(root) {
 
     const timeoutId = setTimeout(
       () => controller.abort(),
-      8000
+      window.FILM_OPTIONS.filters.multiselect.dynamicSearchTimeoutMs
     );
 
     searching = true;
@@ -377,7 +377,7 @@ function msInit(root) {
         renderChips();
       }
     }
-  }, 300);
+  }, window.FILM_OPTIONS.filters.multiselect.dynamicSearchDebounceMs);
 
   // Her yeni sorguda önceki sorgunun geçerliliğini anında bitir.
   const scheduleDynamicSearch = () => {

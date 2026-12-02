@@ -223,7 +223,7 @@
     else pill.textContent = `✗ ${val || "Kaydedilemedi"}`;
     const anchor = cardEl.querySelector(".film-meta-line");
     if (anchor) anchor.appendChild(pill);
-    setTimeout(() => { if (pill.isConnected) pill.remove(); }, type === "error" ? 4000 : 1800);
+    setTimeout(() => { if (pill.isConnected) pill.remove(); }, type === "error" ? window.FILM_OPTIONS.ui.notification.errorMs : window.FILM_OPTIONS.ui.notification.successMs);
   }
 
   function updateDetailUserRating(cardEl, val) {

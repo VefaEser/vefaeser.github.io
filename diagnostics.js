@@ -1,7 +1,7 @@
 // diagnostics.js — Sadece admin için görünen teşhis paneli (kapsamlı).
 // Yönetici teşhis işlemleri HttpOnly oturum çereziyle yürütülür.
 (function () {
-  const API_BASE = "https://film-proxy-test.vercel.app";
+  const API_BASE = window.FILM_OPTIONS.api.baseUrl;
   let logEl = null;
   let panel = null;
   let launcher = null;

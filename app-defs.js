@@ -1,17 +1,18 @@
 // app-defs.js — Faz E: iki havuz desteği (keyword + no-keyword)
 // ✅ FAZ H: Keywords serbest değer (label→TMDB ID çözümleme) + Propaganda/Reklam filtresi.
-const API_BASE = "https://film-proxy-test.vercel.app";
-const TARGET_COUNT = 10;
-const MAX_PAGE = 500;
-const MAX_ITER = 5;
+const FILM_OPTIONS = window.FILM_OPTIONS;
+const API_BASE = FILM_OPTIONS.api.baseUrl;
+const TARGET_COUNT = FILM_OPTIONS.search.targetCount;
+const MAX_PAGE = FILM_OPTIONS.search.maxPage;
+const MAX_ITER = FILM_OPTIONS.search.maxIterations;
 
 function esc(s) { return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
 function norm(s) { return String(s || "").trim().toLowerCase().replace(/İ/g, "i").replace(/I/g, "ı").replace(/Ş/g, "ş").replace(/Ğ/g, "ğ").replace(/Ü/g, "ü").replace(/Ö/g, "ö").replace(/Ç/g, "ç").replace(/Â/g, "a").replace(/Î/g, "i").replace(/Û/g, "u").replace(/\s+/g, " "); }
 function yearOf(m) { return Number(String(m.release_date || "").slice(0, 4)) || Number(m.year) || null; }
 function formatVotes(v) { if (v == null) return ""; const n = Number(String(v).replace(/[^\d]/g, "")); if (!n) return ""; return n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}B` : String(n); }
-function posterUrl(m, size = "w342") { const omdb = m.omdb_poster; if (omdb && /^https?:\/\//i.test(String(omdb))) return String(omdb); const p = m.original_poster_path || (m.poster_path === null ? "" : m.poster_path) || m.poster || ""; if (!p) return ""; if (p.startsWith("http")) return p; return `https://image.tmdb.org/t/p/${size}${p}`; }
+function posterUrl(m, size = FILM_OPTIONS.media.posterImageSize) { const omdb = m.omdb_poster; if (omdb && /^https?:\/\//i.test(String(omdb))) return String(omdb); const p = m.original_poster_path || (m.poster_path === null ? "" : m.poster_path) || m.poster || ""; if (!p) return ""; if (p.startsWith("http")) return p; return `https://image.tmdb.org/t/p/${size}${p}`; }
 function googleUrl(title, year) { const q = `${title || ""} ${year || ""}`.trim(); return `https://www.google.com/search?q=${encodeURIComponent(q)}`; }
-function profileUrl(path, size = "w185") { if (!path) return ""; const p = String(path); if (p.startsWith("http")) return p; return `https://image.tmdb.org/t/p/${size}${p}`; }
+function profileUrl(path, size = FILM_OPTIONS.media.profileImageSize) { if (!path) return ""; const p = String(path); if (p.startsWith("http")) return p; return `https://image.tmdb.org/t/p/${size}${p}`; }
 
 const COUNTRY_ABBR = {
   "united states of america": "ABD", "amerika birleşik devletleri": "ABD", "united states": "ABD", "usa": "ABD", "us": "ABD", "abd": "ABD",
@@ -471,7 +472,7 @@ async function runResearch(movies, filters, options = {}) {
 
 async function runResearchSingle(movies, filters, { refresh = false, forceAll = false, onProgress, signal, poolInfo = null, aiInstruction = "" } = {}) {
   const { useWebResearch, useAI } = currentMode();
-  const payload = { movies: movies.slice(0, TARGET_COUNT), filters, useWebResearch, useAI, refresh, forceAll, aiInstruction: String(aiInstruction || "").slice(0, 300) };
+  const payload = { movies: movies.slice(0, TARGET_COUNT), filters, useWebResearch, useAI, refresh, forceAll, aiInstruction: String(aiInstruction || "").slice(0, FILM_OPTIONS.ai.instructionMaxChars) };
   if (poolInfo) payload.poolInfo = poolInfo;
 
   const res = await fetch(`${API_BASE}/research`, {
@@ -567,7 +568,7 @@ async function runResearchSingle(movies, filters, { refresh = false, forceAll = 
   if (!sawDone) throw new Error("Araştırma tamamlanmadı.");
   return finalMovies.map(m => ({ ...m, ai_requested: useAI, web_requested: useWebResearch }));
 }
-async function fetchMovieDetails(movie, forceAll = false, signal, aiInstruction = "") { const res = await fetch(`${API_BASE}/movie/details`, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ movie, forceAll, aiInstruction: String(aiInstruction || "").slice(0, 300) }), signal }); if (!res.ok) { const err = await res.json().catch(() => ({})); throw new Error(err.error || `Detay hatası: ${res.status}`); } const data = await res.json(); return data.movie || null; }
+async function fetchMovieDetails(movie, forceAll = false, signal, aiInstruction = "") { const res = await fetch(`${API_BASE}/movie/details`, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ movie, forceAll, aiInstruction: String(aiInstruction || "").slice(0, FILM_OPTIONS.ai.instructionMaxChars) }), signal }); if (!res.ok) { const err = await res.json().catch(() => ({})); throw new Error(err.error || `Detay hatası: ${res.status}`); } const data = await res.json(); return data.movie || null; }
 async function fetchStaticOptions() {
   try {
     const res = await fetch(`${API_BASE}/static/options`, { credentials: "include" });

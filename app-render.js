@@ -51,7 +51,7 @@ function relatedFilmEntries(movie) {
       if (!prev.reason && (item.reason || item.relation || item.description)) prev.reason = item.reason || item.relation || item.description;
     }
   }
-  return [...byKey.values()].slice(0, 20);
+  return [...byKey.values()].slice(0, window.FILM_OPTIONS.ui.resultGalleryMaxImages);
 }
 function formatFamilyContent(fc, adult) {
   if (!fc || typeof fc !== "object") return null;
@@ -265,7 +265,7 @@ const DETAILS_FETCHED = new WeakMap();
 const ARTICLE_MOVIE = new WeakMap();
 window.ARTICLE_MOVIE = ARTICLE_MOVIE;
 const REFRESH_STATE = new WeakMap();
-const BATCH_TIMEOUT_MS = 30000;
+const BATCH_TIMEOUT_MS = window.FILM_OPTIONS.search.batchTimeoutMs;
 const SORT_STRATEGIES = ["vote_average.desc", "popularity.desc", "primary_release_date.desc", "revenue.desc", "vote_count.desc"];
 let LIGHTBOX_ITEMS = [];
 let LIGHTBOX_INDEX = -1;
@@ -431,7 +431,7 @@ function bindFilmCardEvents(container) {
       const card = btn.closest(".film-card"); const gallery = card.querySelector(".film-gallery"); if (!gallery) return;
       if (gallery.classList.contains("open")) { gallery.classList.remove("open"); btn.textContent = "Görseller"; return; }
       btn.disabled = true; btn.textContent = "Yükleniyor...";
-      try { const params = new URLSearchParams({ id: btn.dataset.imagesId, title: btn.dataset.imagesTitle || "", original_title: btn.dataset.imagesOriginal || "", imdb_id: btn.dataset.imagesImdb || "" }); const res = await fetch(`${API_BASE}/images?${params.toString()}`, { credentials: "include" }); if (!res.ok) throw new Error(`Görseller: ${res.status}`); const data = await res.json(); const images = Array.isArray(data.images) ? data.images.slice(0, 20) : []; if (!images.length) gallery.innerHTML = ""; else gallery.innerHTML = images.map(img => { const thumb = `${API_BASE}${img.thumbnailPath || `/image/thumbnail?src=${encodeURIComponent(img.url)}`}`; const sourceKey = String(img.source || "").toLowerCase(); const sourceLabels = { crawlora: ["Cl", "Crawlora"], tmdb: ["Tm", "TMDB"], commons: ["Cm", "Wikimedia Commons"], wikidata: ["Wd", "Wikidata"] }; const sourceInfo = sourceLabels[sourceKey] || ["?", "Bilinmeyen kaynak"]; const sourceLabel = sourceInfo[0]; return `<div class="gallery-item"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="${esc(img.title || "")}" title="${esc(img.title || sourceInfo[1])}" loading="lazy" data-source="${esc(img.source || "")}" data-thumb-url="${esc(thumb)}"><span class="gallery-source" title="${esc(sourceInfo[1])}">${sourceLabel}</span></div>`; }).join("");
+      try { const params = new URLSearchParams({ id: btn.dataset.imagesId, title: btn.dataset.imagesTitle || "", original_title: btn.dataset.imagesOriginal || "", imdb_id: btn.dataset.imagesImdb || "" }); const res = await fetch(`${API_BASE}/images?${params.toString()}`, { credentials: "include" }); if (!res.ok) throw new Error(`Görseller: ${res.status}`); const data = await res.json(); const images = Array.isArray(data.images) ? data.images.slice(0, window.FILM_OPTIONS.ui.resultGalleryMaxImages) : []; if (!images.length) gallery.innerHTML = ""; else gallery.innerHTML = images.map(img => { const thumb = `${API_BASE}${img.thumbnailPath || `/image/thumbnail?src=${encodeURIComponent(img.url)}`}`; const sourceKey = String(img.source || "").toLowerCase(); const sourceLabels = { crawlora: ["Cl", "Crawlora"], tmdb: ["Tm", "TMDB"], commons: ["Cm", "Wikimedia Commons"], wikidata: ["Wd", "Wikidata"] }; const sourceInfo = sourceLabels[sourceKey] || ["?", "Bilinmeyen kaynak"]; const sourceLabel = sourceInfo[0]; return `<div class="gallery-item"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="${esc(img.title || "")}" title="${esc(img.title || sourceInfo[1])}" loading="lazy" data-source="${esc(img.source || "")}" data-thumb-url="${esc(thumb)}"><span class="gallery-source" title="${esc(sourceInfo[1])}">${sourceLabel}</span></div>`; }).join("");
       const thumbnailResults = await Promise.all([...gallery.querySelectorAll("img[data-thumb-url]")].map(async image => {
         try {
           const response = await fetch(image.dataset.thumbUrl, { credentials: "include", cache: "no-store" });
