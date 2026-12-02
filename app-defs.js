@@ -282,6 +282,17 @@ function collectFilters() {
     const uniquePlatforms = new Map();
     for (const name of customPlatforms) if (!uniquePlatforms.has(name.toLocaleLowerCase("tr"))) uniquePlatforms.set(name.toLocaleLowerCase("tr"), name);
     filters.streamingCustom = [...uniquePlatforms.values()];
+    // Özel platformları watch_providers multi-select'ine "custom:" prefix ile ekle.
+    // Böylece ön tanımlı platformlarla OR mantığında çalışır.
+    if (!filters.watch_providers) filters.watch_providers = { include: [], exclude: [], conflict: false };
+    const customIds = new Set((filters.watch_providers.include || []).map(x => String(x.id)));
+    for (const name of filters.streamingCustom) {
+      const customId = `custom:${name.toLocaleLowerCase("tr")}`;
+      if (!customIds.has(customId)) {
+        filters.watch_providers.include.push({ id: customId, label: name });
+        customIds.add(customId);
+      }
+    }
   }
   for (const [field, ids] of Object.entries({ metascore: ["metascoreMin","metascoreMax"], revenue: ["revenueMin","revenueMax"], budget: ["budgetMin","budgetMax"] })) {
     const lo = num(ids[0], null), hi = num(ids[1], null);
