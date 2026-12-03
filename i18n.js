@@ -514,9 +514,110 @@
     "Tüm sıralamalar ve genişletilmiş arama denendi.": "تمت تجربة جميع ترتيبات الفرز والبحث الموسّع.", "Bu turda yeni film bulunamadı.": "لم يتم العثور على أفلام جديدة في هذه الجولة."
   });
 
+
+  const EXTRA_TRANSLATIONS = {
+    "Yapım Ülkeleri":"Production Countries", "Yapım ülkeleri":"Production countries",
+    "Bilim-Kurgu":"Science Fiction", "Bilim-Kurgu Filmi":"Science Fiction Film", "Bilim Kurgu":"Science Fiction", "Bilim kurgu":"Science Fiction",
+    "Kayıt":"Register", "Herkese açık":"Public", "herkese açık":"public", "gizli":"private",
+    "Toplam":"Total", "film":"films", "Yıla göre":"By year", "Puana göre":"By rating", "IMDb'ye göre":"By IMDb rating", "Kendi puanıma göre":"By my rating",
+    "CSV aktar":"Import CSV", "CSV aktar (aynı dosya yeniden seçilirse kaldığı yerden devam eder)":"Import CSV (selecting the same file again resumes where it left off)",
+    "Bu listeyi sıfırla":"Reset this list", "Liste görünürlüğü":"List visibility", "Puan görünürlüğü":"Rating visibility",
+    "Puanlarım ismimle herkese açık görünsün (site puanına her durumda katılır)":"Show my ratings publicly under my name (they always count toward the site rating)",
+    "Kullanıcı:":"User:", "Kayıt #":"Registration #", "açık":"public", "gizli":"private", "Sayfa boyutu":"Page size", "Sayfa başına":"Per page",
+    "Önceki":"Previous", "Sonraki":"Next", "Tüm Kartları Oluştur":"Generate All Cards", "Tümünü seç":"Select all", "Seçilenleri listeden kaldır":"Remove selected from list", "Tüm veri kümesini sil":"Delete entire dataset",
+    "Aramak için yazın":"Type to search", "Aramak için yazın...":"Type to search...", "Anahtar kelime aramak için yazın":"Type to search keywords", "Anahtar kelimelerde aramak için yazın":"Type to search keywords",
+    "Serbest metin değeri için birebir eşleşme aranır.":"An exact match is required for a free-text value.",
+    "Aktif filtreler:":"Active filters:", "Aktif filtreler":"Active filters", "Filtreleri gevşetmeyi deneyin veya":"Try relaxing the filters or", "Aramayı sürdür":"Continue search",
+    "Hazırlanıyor...":"Preparing...", "Arama başlatılıyor...":"Starting search...", "Arama tamamlandı":"Search complete", "Arama sürüyor":"Search in progress",
+    "Film aranıyor...":"Searching for films...", "Filmler aranıyor...":"Searching for films...", "Kaynaklar araştırılıyor...":"Researching sources...", "Sonuçlar hazırlanıyor...":"Preparing results...",
+    "Başlıyor":"Starting", "işleniyor":"processing", "tamamlandı":"completed", "kaynaklar çekiliyor":"fetching sources", "sınıflandırılıyor":"classifying", "önbellekten":"from cache", "okunuyor":"reading", "aday":"candidates", "film bulundu":"films found",
+    "Milattan önce":"Before Common Era", "Gelecek":"Future", "Şehir":"City", "Kasaba":"Town", "Köy":"Village", "Dağlık ve yüksek kesimler":"Mountains and highlands", "Çöl":"Desert", "Bozkır":"Steppe", "Orman":"Forest", "Deniz kenarı":"Seaside", "Nehir kenarı":"Riverside", "Açık deniz":"Open sea", "Hava":"Air",
+    "İlkbahar":"Spring", "Yaz":"Summer", "Sonbahar":"Autumn", "Kış":"Winter", "Gündüz":"Day", "Gece":"Night", "İç mekân":"Interior", "Dış mekân":"Exterior", "İç/Dış Mekân":"Interior/Exterior",
+    "Ödül":"Award", "Ödüller":"Awards", "Ödül adayları":"Award nominees", "Ödül adaylığı":"Award nomination", "Kazanan":"Winner", "Aday":"Nominee", "Kazanılan":"Won", "Aday gösterilen":"Nominated",
+    "Hikâyenin geçtiği yerler":"Story locations", "Hikâyenin geçtiği dönem":"Story period", "Filmin çekildiği yerler":"Filming locations", "Hikâye Dönemi":"Story period",
+    "Kişiler":"People", "Şirketler":"Companies", "Kişi":"Person", "Yapım şirketi":"Production company", "Oyuncular":"Cast", "Yönetmen":"Director", "Senarist":"Writer", "Yapımcı":"Producer",
+    "Yetişkin içerik":"Adult content", "Var":"Yes", "Yok":"No", "İçerik":"Content", "Yaklaşım":"Approach", "Gösterilmeyen içeriği değerlendirme":"Do not assess content that is not shown", "Bir veya daha fazla sahne":"One or more scenes", "Cinsellik ve çıplaklık düzeyi":"Sexuality and nudity level", "Ayrıntılar":"Details", "Yaz":"Write", "Propaganda türü":"Propaganda type", "İsteğe bağlı tür/açıklama":"Optional type/description", "Açıklama":"Description", "LGBT+":"LGBT+",
+    "Dosya seç":"Choose file", "Dosya seçilmedi":"No file selected"
+  };
+  Object.assign(DICT.en, EXTRA_TRANSLATIONS);
+  Object.assign(DICT.ar, {
+    "Yapım Ülkeleri":"بلدان الإنتاج", "Yapım ülkeleri":"بلدان الإنتاج",
+    "Bilim-Kurgu":"خيال علمي", "Bilim-Kurgu Filmi":"فيلم خيال علمي", "Bilim Kurgu":"خيال علمي", "Bilim kurgu":"خيال علمي",
+    "Kayıt":"إنشاء حساب", "Herkese açık":"عام", "herkese açık":"عام", "gizli":"خاص",
+    "Toplam":"الإجمالي", "film":"أفلام", "Yıla göre":"حسب السنة", "Puana göre":"حسب التقييم", "IMDb'ye göre":"حسب تقييم IMDb", "Kendi puanıma göre":"حسب تقييمي",
+    "CSV aktar":"استيراد CSV", "CSV aktar (aynı dosya yeniden seçilirse kaldığı yerden devam eder)":"استيراد CSV (عند اختيار الملف نفسه مجدداً، يُستأنف من موضع التوقف)",
+    "Bu listeyi sıfırla":"إعادة ضبط هذه القائمة", "Liste görünürlüğü":"ظهور القائمة", "Puan görünürlüğü":"ظهور التقييمات",
+    "Puanlarım ismimle herkese açık görünsün (site puanına her durumda katılır)":"إظهار تقييماتي للعامة باسمي (تُحتسب دائماً ضمن تقييم الموقع)",
+    "Kullanıcı:":"المستخدم:", "Kayıt #":"رقم التسجيل #", "açık":"عام", "gizli":"خاص", "Sayfa boyutu":"حجم الصفحة", "Sayfa başına":"لكل صفحة",
+    "Önceki":"السابق", "Sonraki":"التالي", "Tüm Kartları Oluştur":"إنشاء جميع البطاقات", "Tümünü seç":"تحديد الكل", "Seçilenleri listeden kaldır":"إزالة المحدد من القائمة", "Tüm veri kümesini sil":"حذف مجموعة البيانات بالكامل",
+    "Aramak için yazın":"اكتب للبحث", "Aramak için yazın...":"اكتب للبحث...", "Anahtar kelime aramak için yazın":"اكتب للبحث عن الكلمات المفتاحية", "Anahtar kelimelerde aramak için yazın":"اكتب للبحث عن الكلمات المفتاحية",
+    "Serbest metin değeri için birebir eşleşme aranır.":"يجب أن تتطابق قيمة النص الحر تماماً.",
+    "Aktif filtreler:":"الفلاتر النشطة:", "Aktif filtreler":"الفلاتر النشطة", "Filtreleri gevşetmeyi deneyin veya":"جرّب تخفيف الفلاتر أو", "Aramayı sürdür":"متابعة البحث",
+    "Hazırlanıyor...":"جارٍ التحضير...", "Arama başlatılıyor...":"جارٍ بدء البحث...", "Arama tamamlandı":"اكتمل البحث", "Arama sürüyor":"البحث جارٍ",
+    "Film aranıyor...":"جارٍ البحث عن الأفلام...", "Filmler aranıyor...":"جارٍ البحث عن الأفلام...", "Kaynaklar araştırılıyor...":"جارٍ البحث في المصادر...", "Sonuçlar hazırlanıyor...":"جارٍ إعداد النتائج...",
+    "Başlıyor":"جارٍ البدء", "işleniyor":"قيد المعالجة", "tamamlandı":"اكتمل", "kaynaklar çekiliyor":"جارٍ جلب المصادر", "sınıflandırılıyor":"جارٍ التصنيف", "önbellekten":"من الذاكرة المؤقتة", "okunuyor":"جارٍ القراءة", "aday":"مرشحون", "film bulundu":"أفلام تم العثور عليها",
+    "Milattan önce":"قبل الميلاد", "Gelecek":"المستقبل", "Şehir":"مدينة", "Kasaba":"بلدة", "Köy":"قرية", "Dağlık ve yüksek kesimler":"مناطق جبلية ومرتفعات", "Çöl":"صحراء", "Bozkır":"سهوب", "Orman":"غابة", "Deniz kenarı":"شاطئ البحر", "Nehir kenarı":"ضفة النهر", "Açık deniz":"أعالي البحار", "Hava":"الجو",
+    "İlkbahar":"الربيع", "Yaz":"الصيف", "Sonbahar":"الخريف", "Kış":"الشتاء", "Gündüz":"النهار", "Gece":"الليل", "İç mekân":"داخلي", "Dış mekân":"خارجي", "İç/Dış Mekân":"داخلي/خارجي",
+    "Ödül":"جائزة", "Ödüller":"الجوائز", "Ödül adayları":"المرشحون للجوائز", "Ödül adaylığı":"ترشيح لجائزة", "Kazanan":"الفائز", "Aday":"مرشح", "Kazanılan":"تم الفوز بها", "Aday gösterilen":"تم ترشيحها",
+    "Hikâyenin geçtiği yerler":"أماكن أحداث القصة", "Hikâyenin geçtiği dönem":"الفترة الزمنية للقصة", "Filmin çekildiği yerler":"أماكن التصوير", "Hikâye Dönemi":"الفترة الزمنية للقصة",
+    "Kişiler":"الأشخاص", "Şirketler":"الشركات", "Kişi":"شخص", "Yapım şirketi":"شركة الإنتاج", "Oyuncular":"طاقم التمثيل", "Yönetmen":"المخرج", "Senarist":"كاتب السيناريو", "Yapımcı":"المنتج",
+    "Yetişkin içerik":"محتوى للبالغين", "Var":"نعم", "Yok":"لا", "İçerik":"المحتوى", "Yaklaşım":"المعالجة", "Gösterilmeyen içeriği değerlendirme":"عدم تقييم المحتوى غير المعروض", "Bir veya daha fazla sahne":"مشهد واحد أو أكثر", "Cinsellik ve çıplaklık düzeyi":"مستوى المشاهد الجنسية والعري", "Ayrıntılar":"التفاصيل", "Yaz":"اكتب", "Propaganda türü":"نوع الدعاية", "İsteğe bağlı tür/açıklama":"نوع/وصف اختياري", "Açıklama":"الوصف", "LGBT+":"LGBT+",
+    "Dosya seç":"اختر ملفاً", "Dosya seçilmedi":"لم يتم اختيار ملف"
+  });
+  Object.assign(DICT.en, {
+    "Anahtar kelimelerde aramak için yazın...":"Type to search keywords...", "Anahtar kelimelerde aramak için yazın":"Type to search keywords",
+    "Anahtar kelime aramak için yazın...":"Type to search keywords...", "Anahtar kelime ara (en az 1 karakter)...":"Search keywords (at least 1 character)...",
+    "Bilim-Kurgu":"Science Fiction", "Bilim Kurgu":"Science Fiction", "Science Fiction":"Science Fiction",
+    "Kayıt herkese açık":"Registration is public", "Herkese açık görünsün":"Make public", "Toplam film":"Total films",
+    "Arama raporu":"Search report", "📊 Arama Raporu":"📊 Search Report", "Arama ilerlemesi":"Search progress", "İlerleme":"Progress", "Aktif filtreler:":"Active filters:",
+    "sayfa tarandı":"pages scanned", "Havuz A (keyword'lü):":"Pool A (with keywords):", "Havuz B (keyword'süz):":"Pool B (without keywords):", "aday görüldü":"candidates found", "aday yerel ön elemeden geçti":"candidates passed local pre-filtering", "film araştırma servisine gönderildi":"films sent to research", "film araştırma sonrası filtrelerden geçemedi":"films failed filters after research", "film eşleşti":"films matched", "Eşleşen film bulunamadı":"No matching films found",
+    "Bulunan:":"Found:", "sayfa":"pages", "filtre geçti":"passed filters", "Yön:":"Dir:", "Sen:":"Writer:", "Oyn:":"Cast:", "Şir:":"Co:", "Tür:":"Genre:", "Kw:":"Kw:", "Ödül:":"Award:", "Aday:":"Nominee:", "Yaş:":"Rating:", "Dil:":"Language:", "Yetişkin: var":"Adult: yes", "Yetişkin: yok":"Adult: no", "Özel platform:":"Custom platform:", "hariç:":"excluded:", "alt sınır yok":"no lower limit", "üst sınır yok":"no upper limit", "Bilinmeyen veriler: dahil":"Unknown data: included", "Aile:":"Family:", "Mekân:":"Locations:", "Gündüz:":"Day:", "Dış:":"Exterior:", "Diyalog:":"Dialogue:"
+  });
+  Object.assign(DICT.ar, {
+    "Anahtar kelimelerde aramak için yazın...":"اكتب للبحث عن الكلمات المفتاحية...", "Anahtar kelimelerde aramak için yazın":"اكتب للبحث عن الكلمات المفتاحية",
+    "Anahtar kelime aramak için yazın...":"اكتب للبحث عن الكلمات المفتاحية...", "Anahtar kelime ara (en az 1 karakter)...":"ابحث عن الكلمات المفتاحية (حرف واحد على الأقل)...",
+    "Bilim-Kurgu":"خيال علمي", "Bilim Kurgu":"خيال علمي", "Science Fiction":"خيال علمي",
+    "Kayıt herkese açık":"التسجيل متاح للجميع", "Herkese açık görünsün":"إظهار للعامة", "Toplam film":"إجمالي الأفلام",
+    "Arama raporu":"تقرير البحث", "📊 Arama Raporu":"📊 تقرير البحث", "Arama ilerlemesi":"تقدم البحث", "İlerleme":"التقدم", "Aktif filtreler:":"الفلاتر النشطة:",
+    "sayfa tarandı":"صفحات تم فحصها", "Havuz A (keyword'lü):":"المجموعة أ (مع كلمات مفتاحية):", "Havuz B (keyword'süz):":"المجموعة ب (دون كلمات مفتاحية):", "aday görüldü":"مرشحون", "aday yerel ön elemeden geçti":"مرشحون اجتازوا الفرز الأولي المحلي", "film araştırma servisine gönderildi":"أفلام أُرسلت إلى خدمة البحث", "film araştırma sonrası filtrelerden geçemedi":"أفلام لم تجتز الفلاتر بعد البحث", "film eşleşti":"أفلام متطابقة", "Eşleşen film bulunamadı":"لم يتم العثور على أفلام مطابقة",
+    "Bulunan:":"تم العثور على:", "sayfa":"صفحات", "filtre geçti":"اجتازت الفلاتر", "Yön:":"مخرج:", "Sen:":"كاتب:", "Oyn:":"طاقم:", "Şir:":"شركة:", "Tür:":"النوع:", "Kw:":"كلمات:", "Ödül:":"جائزة:", "Aday:":"ترشيح:", "Yaş:":"تصنيف عمري:", "Dil:":"اللغة:", "Yetişkin: var":"للبالغين: نعم", "Yetişkin: yok":"للبالغين: لا", "Özel platform:":"منصة مخصصة:", "hariç:":"مستثنى:", "alt sınır yok":"لا حد أدنى", "üst sınır yok":"لا حد أقصى", "Bilinmeyen veriler: dahil":"البيانات المجهولة: مضمنة", "Aile:":"العائلة:", "Mekân:":"المواقع:", "Gündüz:":"النهار:", "Dış:":"خارجي:", "Diyalog:":"الحوار:"
+  });
+  // Common English-language genre values can also occur in cached movie cards.
+  const ENGLISH_GENRES = {
+    "Action":["Action","أكشن"],"Adventure":["Adventure","مغامرة"],"Animation":["Animation","رسوم متحركة"],"Comedy":["Comedy","كوميديا"],"Crime":["Crime","جريمة"],"Documentary":["Documentary","وثائقي"],"Drama":["Drama","دراما"],"Family":["Family","عائلي"],"Fantasy":["Fantasy","فانتازيا"],"History":["History","تاريخي"],"Horror":["Horror","رعب"],"Music":["Music","موسيقى"],"Mystery":["Mystery","غموض"],"Romance":["Romance","رومانسي"],"Science Fiction":["Science Fiction","خيال علمي"],"TV Movie":["TV Movie","فيلم تلفزيوني"],"Thriller":["Thriller","إثارة"],"War":["War","حرب"],"Western":["Western","ويسترن"]
+  };
+  for (const [k,v] of Object.entries(ENGLISH_GENRES)) { DICT.en[k]=v[0]; DICT.ar[k]=v[1]; }
+  const AWARD_TRANSLATIONS = {
+    "Akademi Ödülleri":["Academy Awards","جوائز الأوسكار"], "Oscar Ödülleri":["Academy Awards","جوائز الأوسكار"], "Oscar":"Oscar","Altın Küre Ödülleri":["Golden Globe Awards","جوائز غولدن غلوب"], "BAFTA Ödülleri":["BAFTA Awards","جوائز الأكاديمية البريطانية"], "Cannes Film Festivali":["Cannes Film Festival","مهرجان كان السينمائي"], "Venedik Film Festivali":["Venice Film Festival","مهرجان البندقية السينمائي"], "Berlin Film Festivali":["Berlin International Film Festival","مهرجان برلين السينمائي"], "Sundance Film Festivali":["Sundance Film Festival","مهرجان صندانس السينمائي"], "Emmy Ödülleri":["Emmy Awards","جوائز إيمي"], "César Ödülleri":["César Awards","جوائز سيزار"], "Goya Ödülleri":["Goya Awards","جوائز غويا"], "Bağımsız Ruh Ödülleri":["Independent Spirit Awards","جوائز الروح المستقلة"], "Eleştirmenlerin Seçimi Ödülleri":["Critics Choice Awards","جوائز اختيار النقاد"], "Oyuncular Birliği Ödülleri":["Screen Actors Guild Awards","جوائز نقابة ممثلي الشاشة"], "Altın Palmiye":["Palme d'Or","السعفة الذهبية"], "Altın Portakal Ödülleri":["Golden Orange Awards","جوائز البرتقالة الذهبية"],
+    "Academy Awards":["Academy Awards","جوائز الأوسكار"], "Golden Globe Awards":["Golden Globe Awards","جوائز غولدن غلوب"], "BAFTA Awards":["BAFTA Awards","جوائز الأكاديمية البريطانية"], "Cannes Film Festival":["Cannes Film Festival","مهرجان كان السينمائي"], "Venice Film Festival":["Venice Film Festival","مهرجان البندقية السينمائي"], "Berlin International Film Festival":["Berlin International Film Festival","مهرجان برلين السينمائي"], "Sundance Film Festival":["Sundance Film Festival","مهرجان صندانس السينمائي"], "Emmy Awards":["Emmy Awards","جوائز إيمي"], "César Awards":["César Awards","جوائز سيزار"], "Goya Awards":["Goya Awards","جوائز غويا"], "Independent Spirit Awards":["Independent Spirit Awards","جوائز الروح المستقلة"], "Critics Choice Awards":["Critics Choice Awards","جوائز اختيار النقاد"], "Screen Actors Guild Awards":["Screen Actors Guild Awards","جوائز نقابة ممثلي الشاشة"], "Palme d'Or":["Palme d'Or","السعفة الذهبية"], "Golden Orange Awards":["Golden Orange Awards","جوائز البرتقالة الذهبية"]
+  };
+  for (const [label, pair] of Object.entries(AWARD_TRANSLATIONS)) { DICT.en[label] = pair[0]; DICT.ar[label] = pair[1]; }
+  const COUNTRY_TRANSLATIONS = {
+    "ABD":["United States","الولايات المتحدة"], "Amerika Birleşik Devletleri":["United States","الولايات المتحدة"], "Birleşik Krallık":["United Kingdom","المملكة المتحدة"], "Türkiye":["Türkiye","تركيا"], "Fransa":["France","فرنسا"], "Almanya":["Germany","ألمانيا"], "İtalya":["Italy","إيطاليا"], "İspanya":["Spain","إسبانيا"], "Japonya":["Japan","اليابان"], "Güney Kore":["South Korea","كوريا الجنوبية"], "Kuzey Kore":["North Korea","كوريا الشمالية"], "Çin":["China","الصين"], "Hong Kong":["Hong Kong","هونغ كونغ"], "Rusya":["Russia","روسيا"], "Kanada":["Canada","كندا"], "Avustralya":["Australia","أستراليا"], "Hindistan":["India","الهند"], "Brezilya":["Brazil","البرازيل"], "Meksika":["Mexico","المكسيك"], "Arjantin":["Argentina","الأرجنتين"], "İsveç":["Sweden","السويد"], "Norveç":["Norway","النرويج"], "Danimarka":["Denmark","الدنمارك"], "Finlandiya":["Finland","فنلندا"], "Hollanda":["Netherlands","هولندا"], "Belçika":["Belgium","بلجيكا"], "İsviçre":["Switzerland","سويسرا"], "Avusturya":["Austria","النمسا"], "Polonya":["Poland","بولندا"], "Portekiz":["Portugal","البرتغال"], "Yunanistan":["Greece","اليونان"], "İrlanda":["Ireland","أيرلندا"], "İran":["Iran","إيران"], "İsrail":["Israel","إسرائيل"], "Mısır":["Egypt","مصر"], "Güney Afrika":["South Africa","جنوب أفريقيا"], "Yeni Zelanda":["New Zealand","نيوزيلندا"], "Tayland":["Thailand","تايلاند"], "Endonezya":["Indonesia","إندونيسيا"], "Pakistan":["Pakistan","باكستان"], "Ukrayna":["Ukraine","أوكرانيا"], "Romanya":["Romania","رومانيا"], "Macaristan":["Hungary","المجر"], "Çekya":["Czechia","التشيك"], "Bulgaristan":["Bulgaria","بلغاريا"], "Fas":["Morocco","المغرب"], "Suudi Arabistan":["Saudi Arabia","السعودية"], "Birleşik Arap Emirlikleri":["United Arab Emirates","الإمارات العربية المتحدة"], "Nijerya":["Nigeria","نيجيريا"], "Kenya":["Kenya","كينيا"], "Etiyopya":["Ethiopia","إثيوبيا"], "Şili":["Chile","تشيلي"], "Kolombiya":["Colombia","كولومبيا"], "Peru":["Peru","بيرو"], "Küba":["Cuba","كوبا"], "Singapur":["Singapore","سنغافورة"], "Malezya":["Malaysia","ماليزيا"], "Vietnam":["Vietnam","فيتنام"], "Filipinler":["Philippines","الفلبين"], "Tayvan":["Taiwan","تايوان"], "Sırbistan":["Serbia","صربيا"], "Hırvatistan":["Croatia","كرواتيا"], "Slovenya":["Slovenia","سلوفينيا"], "Slovakya":["Slovakia","سلوفاكيا"], "Estonya":["Estonia","إستونيا"], "Letonya":["Latvia","لاتفيا"], "Litvanya":["Lithuania","ليتوانيا"], "İzlanda":["Iceland","آيسلندا"], "Çekoslovakya":["Czechoslovakia","تشيكوسلوفاكيا"], "Yugoslavya":["Yugoslavia","يوغوسلافيا"], "SSCB":["USSR","الاتحاد السوفيتي"], "Doğu Almanya":["East Germany","ألمانيا الشرقية"], "Batı Almanya":["West Germany","ألمانيا الغربية"]
+  };
+  for (const [label, pair] of Object.entries(COUNTRY_TRANSLATIONS)) { DICT.en[label] = pair[0]; DICT.ar[label] = pair[1]; }
+  // Exact phrase matching comes first; dynamic replacement is limited to whole phrases.
+
+
+  const FILTER_VALUE_TRANSLATIONS = {
+    "Erkek ana karakter":["Male lead character","شخصية رئيسية رجل"], "Kadın ana karakter":["Female lead character","شخصية رئيسية امرأة"], "Çocuk ana karakter":["Child lead character","شخصية رئيسية طفل"], "LGBT+ ana karakter":["LGBT+ lead character","شخصية رئيسية من مجتمع الميم"],
+    "Erkek yan karakter":["Male supporting character","شخصية مساندة رجل"], "Kadın yan karakter":["Female supporting character","شخصية مساندة امرأة"], "Çocuk yan karakter":["Child supporting character","شخصية مساندة طفل"], "LGBT+ yan karakter":["LGBT+ supporting character","شخصية مساندة من مجتمع الميم"],
+    "Erkek figüran":["Male extra","كومبارس رجل"], "Kadın figüran":["Female extra","كومبارس امرأة"], "Çocuk figüran":["Child extra","كومبارس طفل"], "LGBT+ figüran":["LGBT+ extra","كومبارس من مجتمع الميم"],
+    "Genç ana karakter":["Young lead character","شخصية رئيسية شابة"], "Orta yaşlı ana karakter":["Middle-aged lead character","شخصية رئيسية متوسطة العمر"], "Yaşlı ana karakter":["Elderly lead character","شخصية رئيسية مسنة"], "Engelli ana karakter":["Disabled lead character","شخصية رئيسية من ذوي الإعاقة"], "Ana veya yan karakter bir hayvan":["An animal as a main or supporting character","حيوان كشخصية رئيسية أو مساندة"],
+    "1:1 (kare)":["1:1 (square)","1:1 (مربع)"], "1.33:1 (klasik 4:3)":["1.33:1 (classic 4:3)","1.33:1 (كلاسيكي 4:3)"], "1.37:1 (Akademi)":["1.37:1 (Academy)","1.37:1 (أكاديمية)"], "1.66:1 (Avrupa)":["1.66:1 (European)","1.66:1 (أوروبي)"], "1.85:1 (Amerikan geniş)":["1.85:1 (American widescreen)","1.85:1 (عريض أمريكي)"], "2.39:1 (Modern anamorfik)":["2.39:1 (modern anamorphic)","2.39:1 (أنامورفي حديث)"],
+    "Farklı hikayelerin ayrı ayrı anlatımı":["Separate telling of different stories","سرد قصص مختلفة كلٌّ على حدة"], "Sondan başa doğru giden hikaye":["Story told in reverse order","قصة تُروى من النهاية إلى البداية"], "Baştan sona giden hikaye":["Story told from beginning to end","قصة تُروى من البداية إلى النهاية"], "Ara ara geriye dönüşler yapan hikaye":["Story with occasional flashbacks","قصة تتضمن استرجاعات متفرقة"], "Sonu önce anlatılıp başı sonra anlatılan hikaye":["Story that reveals its ending first","قصة تُروى نهايتها أولاً ثم بدايتها"], "Ortası önce anlatılıp, öncesi ve sonrası sonra anlatılan hikaye":["Story that begins in the middle","قصة تبدأ من المنتصف"], "Sonu olmayan hikaye":["Open-ended story","قصة مفتوحة النهاية"], "Alternatif sonlu hikaye":["Story with an alternate ending","قصة ذات نهاية بديلة"], "Alternatif anlatımlı hikaye":["Story with an alternative narrative","قصة بسرد بديل"],
+    "Çok fazla olayın olduğu hareketli hikaye":["Fast-paced story with many events","قصة سريعة الإيقاع كثيرة الأحداث"], "Çok az olayın olduğu durgun hikaye":["Slow story with few events","قصة هادئة قليلة الأحداث"],
+    "Amatör film":["Amateur film","فيلم هاوٍ"], "Bağımsız film":["Independent film","فيلم مستقل"], "Büyük prodüksiyon":["Big-budget production","إنتاج ضخم"], "Stüdyo filmi":["Studio film","فيلم استوديو"], "Propaganda filmi":["Propaganda film","فيلم دعائي"], "Sanat filmi / art-house":["Art film / art-house","فيلم فني / سينما مؤلف"], "Avangart film":["Avant-garde film","فيلم طليعي"],
+    "El kamerası":["Handheld camera","كاميرا محمولة"], "Sabit kamera":["Static camera","كاميرا ثابتة"], "Takip çekimi":["Tracking shot","لقطة تتبّع"], "Vinç çekimi":["Crane shot","لقطة برافعة"], "Havadan çekim":["Aerial shot","لقطة جوية"], "Zoom kullanımı":["Use of zoom","استخدام التقريب"], "Sürekli doğal ortam gürültüsü":["Continuous ambient sound","أصوات بيئية مستمرة"], "Yoğun müzik kullanımı":["Heavy use of music","استخدام مكثف للموسيقى"], "Nadir müzikli film":["Film with little music","فيلم قليل الموسيقى"], "Müziksiz film":["Film without music","فيلم بلا موسيقى"], "Yoğun gürültülü efekt kullanımı":["Heavy use of loud sound effects","استخدام مكثف للمؤثرات الصوتية العالية"], "Dış ses kullanımı":["Use of voice-over","استخدام التعليق الصوتي"], "İç ses kullanımı":["Use of inner voice","استخدام الصوت الداخلي"], "Sessiz film":["Silent film","فيلم صامت"],
+    "Tamamen gerçek olaylara sadık":["Faithful to real events","ملتزم تماماً بالأحداث الحقيقية"], "Çoğunlukla gerçek olaylara dayalı":["Mostly based on true events","مبني غالباً على أحداث حقيقية"], "Gerçek olaylardan esinlenmiş":["Inspired by true events","مستوحى من أحداث حقيقية"], "Gerçekçi":["Realistic","واقعي"], "Ütopik":["Utopian","مثالي"],
+    "Devam filmi var":["Has a sequel","له جزء لاحق"], "Bir dizideki hikayenin devamı":["Continuation of a TV series story","استكمال لقصة مسلسل تلفزيوني"], "Bir dizideki hikayenin öncesi":["Prequel to a TV series story","أحداث سابقة لقصة مسلسل"], "Bir dizideki karakterlerin farklı bir hikayesi":["Different story featuring TV series characters","قصة مختلفة بشخصيات من مسلسل"], "Reboot (Yeniden Başlatma)":["Reboot","إعادة إطلاق"], "Film Franchise (Film Markası / Serisi)":["Film franchise / series","سلسلة أفلام"], "Remake (Yeniden Çevrim)":["Remake","إعادة إنتاج"],
+    "Cinsel temas var":["Sexual contact","تلامس جنسي"], "Öpüşme var":["Kissing","تقبيل"], "Sevişme var":["Sexual intercourse","ممارسة جنسية"], "Penatrasyon var":["Penetration","إيلاج"], "Erkek cinsel organı gözüküyor":["Male genitalia shown","ظهور الأعضاء التناسلية الذكرية"], "Kadın cinsel organı gözüküyor":["Female genitalia shown","ظهور الأعضاء التناسلية الأنثوية"], "Çıplaklık az":["Mild nudity","عري محدود"], "Siyah beyaz":["Black and white","أبيض وأسود"], "Renkli":["Color","ملون"], "Çoğunlukla renkli":["Mostly color","ملون في معظمه"], "Çoğunlukla siyah beyaz":["Mostly black and white","أبيض وأسود في معظمه"], "Mavi filtre":["Blue filter","مرشح أزرق"], "Sarı filtre":["Yellow filter","مرشح أصفر"], "Sepya tonu":["Sepia tone","درجة سيبيا"], "Tek renk tonu (monokrom)":["Monochrome","أحادي اللون"], "Sonradan renklendirilmiş":["Colorized later","مُلوّن لاحقاً"]
+  };
+  for (const [tr, pair] of Object.entries(FILTER_VALUE_TRANSLATIONS)) { DICT.en[tr] = pair[0]; DICT.ar[tr] = pair[1]; }
+
   const REPLACEMENT_KEYS = {
-    en: Object.keys(DICT.en).filter(key => key.length >= 5).sort((a, b) => b.length - a.length),
-    ar: Object.keys(DICT.ar).filter(key => key.length >= 5).sort((a, b) => b.length - a.length)
+    en: Object.keys(DICT.en).filter(key => key.length >= 3).sort((a, b) => b.length - a.length),
+    ar: Object.keys(DICT.ar).filter(key => key.length >= 3).sort((a, b) => b.length - a.length)
   };
   const UI_OPTIONS = window.FILM_OPTIONS?.ui || {};
   const LANG_KEY = UI_OPTIONS.languageStorageKey || "disfilm_language";
@@ -560,12 +661,23 @@
     if (lang === "tr") return value;
     const map = trMap(lang);
     if (map[value]) return map[value];
+    const century = value.match(/^(\d+)\.\s*yüzyıl$/i);
+    if (century) {
+      const n = Number(century[1]);
+      if (lang === "en") { const suffix = n % 100 >= 11 && n % 100 <= 13 ? "th" : ({1:"st",2:"nd",3:"rd"}[n % 10] || "th"); return `${n}${suffix} century`; }
+      if (lang === "ar") return `القرن ${n}`;
+    }
+    const decade = value.match(/^(\d{4})'ler$/);
+    if (decade) return lang === "en" ? `${decade[1]}s` : `عقد ${decade[1]}`;
     // Dynamic progress/status sentences may contain interpolated numbers.
     // Replace only known UI phrases; user/movie titles without these phrases remain unchanged.
     let result = value;
     const keys = REPLACEMENT_KEYS[lang] || [];
     for (const key of keys) {
-      if (result.includes(key)) result = result.split(key).join(map[key]);
+      if (!result.includes(key)) continue;
+      const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const pattern = new RegExp(`(^|[^\\p{L}\\p{N}])(${escaped})(?=$|[^\\p{L}\\p{N}])`, "gu");
+      result = result.replace(pattern, (_m, before) => before + map[key]);
     }
     return result;
   }
@@ -666,7 +778,7 @@
       ui = document.createElement("span"); ui.className = "disfilm-file-ui";
       const button = document.createElement("span"); button.className = "disfilm-file-button";
       const name = document.createElement("span"); name.className = "disfilm-file-name";
-      ui.append(button, name); parent.appendChild(ui);
+      ui.append(button, name); ui.setAttribute("dir", "ltr"); parent.insertBefore(ui, input.nextSibling);
       input.addEventListener("change", () => updateFileInput(input, currentLanguage));
     }
     ui.querySelector(".disfilm-file-button").textContent = lang === "tr" ? "Dosya seç" : lang === "ar" ? "اختر ملفاً" : "Choose file";

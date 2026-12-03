@@ -584,3 +584,100 @@ header .disfilm-preferences select { width:100%; min-width:0; max-width:none; pa
   #uui-user-bar button { font-size:.62rem !important; }
 }
 body[data-language="ar"] :is(span:not(.icon),a,em,strong,small,li,legend,dt,dd,th,td,.info-tooltip,.search-mode-hint,.source-info-text,.source-info-error-message) { direction:rtl; text-align:right; unicode-bidi:plaintext; }
+
+
+/* PATCH 2026-12-03: compact header controls, exact civilization palette, file UI direction */
+header { position:relative; }
+header .brand { width:calc(100% - 154px); max-width:calc(100% - 154px); margin:0 0 8px; }
+header .brand-name { text-transform:lowercase; }
+header .brand-tagline { display:block; width:100%; max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+header .disfilm-preferences {
+  position:absolute; top:10px; right:12px; z-index:120;
+  width:136px; margin:0; padding:0; border:0; border-radius:0; background:transparent;
+  display:grid; grid-template-columns:20px minmax(0,1fr) 20px minmax(0,1fr);
+  grid-template-rows:30px; gap:4px; align-items:center;
+}
+header .disfilm-preferences .preference-icon {
+  display:flex; align-items:center; justify-content:center; width:20px; height:28px;
+  font-size:15px; line-height:1; color:var(--text-main); cursor:pointer;
+}
+header .disfilm-preferences select {
+  width:100%; min-width:0; max-width:none; height:28px; padding:2px 3px;
+  font-size:.67rem; line-height:1.1; border:1px solid var(--card-border); border-radius:5px;
+  background:var(--panel-bg); color:var(--text-main);
+}
+#uui-user-bar {
+  position:absolute !important; top:46px !important; right:12px !important; z-index:119;
+  width:136px; min-height:28px; display:flex !important; flex-direction:row; flex-wrap:nowrap;
+  align-items:stretch; justify-content:stretch; gap:4px;
+}
+#uui-user-bar button {
+  flex:1 1 0; min-width:0; width:0; max-width:100%; min-height:27px;
+  padding:4px 3px !important; margin:0 !important; font-size:.66rem !important;
+  line-height:1.1; white-space:nowrap !important; overflow:hidden; text-overflow:clip;
+}
+header .top-search { clear:both; position:relative; z-index:1; margin-top:8px; }
+/* Header's right-hand controls must finish no lower than the brand tagline. */
+@media (max-width:600px) {
+  header { padding:10px 8px 4px; }
+  header .brand { width:calc(100% - 126px); max-width:calc(100% - 126px); margin-bottom:7px; }
+  header .brand-name { font-size:clamp(1.8rem,7.7vw,2.55rem); line-height:1; }
+  header .brand-tagline { font-size:clamp(.55rem,2.55vw,.72rem); line-height:1.12; letter-spacing:-.015em; }
+  header .disfilm-preferences { top:8px; right:7px; width:116px; grid-template-columns:17px minmax(0,1fr) 17px minmax(0,1fr); grid-template-rows:27px; gap:3px; }
+  header .disfilm-preferences .preference-icon { width:17px; height:25px; font-size:14px; }
+  header .disfilm-preferences select { height:25px; padding:1px 2px; font-size:.61rem; }
+  #uui-user-bar { top:40px !important; right:7px !important; width:116px; min-height:25px; gap:3px; }
+  #uui-user-bar button { min-height:24px; padding:3px 2px !important; font-size:.59rem !important; }
+  header .top-search { margin-top:7px; }
+}
+@media (max-width:360px) {
+  header .brand { width:calc(100% - 116px); max-width:calc(100% - 116px); }
+  header .brand-name { font-size:1.72rem; }
+  header .brand-tagline { font-size:.53rem; }
+  header .disfilm-preferences, #uui-user-bar { width:108px; }
+  header .disfilm-preferences { grid-template-columns:15px minmax(0,1fr) 15px minmax(0,1fr); gap:2px; }
+  header .disfilm-preferences .preference-icon { width:15px; font-size:13px; }
+  #uui-user-bar button { font-size:.56rem !important; }
+}
+/* Exact colors requested for each civilization theme. */
+body.theme-roman { --bg:#66023C; --card-bg:#1034A6; --panel-bg:#1034A6; --accent:#1034A6; --year-color:#1034A6; --accent-primary:#F4C430; --accent-secondary:#C08081; }
+body.theme-ottoman { --bg:#1B4D3E; --card-bg:#D4AF37; --panel-bg:#D4AF37; --accent:#D4AF37; --year-color:#D4AF37; --accent-primary:#580F22; --accent-secondary:#7B3F00; }
+body.theme-seljuk { --bg:#008B8B; --card-bg:#262322; --panel-bg:#262322; --accent:#262322; --year-color:#262322; --accent-primary:#8B2625; --accent-secondary:#D8C7A8; }
+body.theme-andalus { --bg:#9E3B33; --card-bg:#C87D32; --panel-bg:#C87D32; --accent:#C87D32; --year-color:#C87D32; --accent-primary:#1B4B82; --accent-secondary:#F2ECE1; }
+body.theme-byzantine { --bg:#4A153B; --card-bg:#B82925; --panel-bg:#B82925; --accent:#B82925; --year-color:#B82925; --accent-primary:#1E3F73; --accent-secondary:#EAE6DF; }
+body.theme-egypt { --bg:#E6D8B8; --card-bg:#E0A926; --panel-bg:#E0A926; --accent:#E0A926; --year-color:#E0A926; --accent-primary:#1A1817; --accent-secondary:#1C396E; }
+body.theme-persian { --bg:#7A9A4E; --card-bg:#C84B61; --panel-bg:#C84B61; --accent:#C84B61; --year-color:#C84B61; --accent-primary:#D4AF37; --accent-secondary:#580F22; }
+body.theme-greek { --bg:#B84A27; --card-bg:#F7F4EC; --panel-bg:#F7F4EC; --accent:#F7F4EC; --year-color:#F7F4EC; --accent-primary:#181716; --accent-secondary:#B84A27; }
+body.theme-roman .brand-name { color:#F4C430 !important; } body.theme-roman .brand-tagline { color:#C08081 !important; }
+body.theme-ottoman .brand-name { color:#580F22 !important; } body.theme-ottoman .brand-tagline { color:#7B3F00 !important; }
+body.theme-seljuk .brand-name { color:#8B2625 !important; } body.theme-seljuk .brand-tagline { color:#D8C7A8 !important; }
+body.theme-andalus .brand-name { color:#1B4B82 !important; } body.theme-andalus .brand-tagline { color:#F2ECE1 !important; }
+body.theme-byzantine .brand-name { color:#1E3F73 !important; } body.theme-byzantine .brand-tagline { color:#EAE6DF !important; }
+body.theme-egypt .brand-name { color:#1A1817 !important; } body.theme-egypt .brand-tagline { color:#1C396E !important; }
+body.theme-persian .brand-name { color:#D4AF37 !important; } body.theme-persian .brand-tagline { color:#580F22 !important; }
+body.theme-greek .brand-name { color:#181716 !important; } body.theme-greek .brand-tagline { color:#B84A27 !important; }
+/* File chooser and its explanation remain left-to-right in all UI languages. */
+.csv-row, .csv-row label, .disfilm-file-ui { direction:ltr !important; text-align:left !important; }
+.csv-row { flex-direction:row !important; align-items:center !important; justify-content:flex-start !important; flex-wrap:wrap; }
+.disfilm-file-ui { display:inline-flex; flex:0 1 auto; max-width:100%; flex-direction:row; justify-content:flex-start; white-space:normal; overflow:visible; }
+.disfilm-file-button { flex:0 0 auto; white-space:nowrap; }
+.disfilm-file-name { flex:0 1 auto; min-width:0; max-width:none; white-space:normal; overflow:visible; text-overflow:clip; overflow-wrap:anywhere; }
+
+.csv-row > label { display:flex !important; flex-direction:row !important; align-items:center !important; justify-content:flex-start !important; width:100%; gap:6px; }
+.csv-row > label > span:not(.disfilm-file-ui) { order:3; text-align:left !important; direction:ltr !important; }
+.csv-row > label > .disfilm-file-ui { order:2; }
+.csv-row > label > input[type="file"] { order:1; }
+@media (max-width:600px) {
+  header .disfilm-preferences { grid-template-rows:24px; }
+  header .disfilm-preferences .preference-icon { height:22px; }
+  header .disfilm-preferences select { height:23px; }
+  #uui-user-bar { top:34px !important; }
+  #uui-user-bar button { min-height:20px; }
+}
+@media (max-width:360px) {
+  #uui-user-bar { top:31px !important; }
+  #uui-user-bar button { min-height:18px; }
+}
+
+@media (max-width:600px) { header .disfilm-preferences { top:7px; } #uui-user-bar { top:33px !important; } #uui-user-bar button { min-height:19px; } }
+@media (max-width:360px) { #uui-user-bar { top:30px !important; } #uui-user-bar button { min-height:17px; } }

@@ -7,7 +7,7 @@ function langLabel(code) {
   const opt = (STATIC_OPTIONS.original_language || []).find(o => String(o.id) === String(code));
   return opt?.label || code;
 }
-const COUNTRY_CODES_FOR_DISPLAY = {"ABD":"US","Amerika Birleşik Devletleri":"US","Birleşik Krallık":"GB","Türkiye":"TR","Fransa":"FR","Almanya":"DE","İtalya":"IT","İspanya":"ES","Japonya":"JP","Güney Kore":"KR","Çin":"CN","Rusya":"RU","Kanada":"CA","Avustralya":"AU","Hindistan":"IN","Brezilya":"BR","Meksika":"MX","Arjantin":"AR","İsveç":"SE","Norveç":"NO","Danimarka":"DK","Finlandiya":"FI","Hollanda":"NL","Belçika":"BE","İsviçre":"CH","Avusturya":"AT","Polonya":"PL","Portekiz":"PT","Yunanistan":"GR","İrlanda":"IE","İran":"IR","İsrail":"IL","Mısır":"EG","Güney Afrika":"ZA","Yeni Zelanda":"NZ","Türkiye":"TR","Tayland":"TH","Endonezya":"ID","Pakistan":"PK","Ukrayna":"UA","Romanya":"RO","Macaristan":"HU","Çekya":"CZ","Bulgaristan":"BG","Danimarka":"DK"};
+const COUNTRY_CODES_FOR_DISPLAY = {"ABD":"US","Amerika Birleşik Devletleri":"US","United States":"US","United States of America":"US","Birleşik Krallık":"GB","İngiltere":"GB","United Kingdom":"GB","Türkiye":"TR","Turkey":"TR","Fransa":"FR","France":"FR","Almanya":"DE","Germany":"DE","İtalya":"IT","Italy":"IT","İspanya":"ES","Spain":"ES","Japonya":"JP","Japan":"JP","Güney Kore":"KR","South Korea":"KR","Çin":"CN","China":"CN","Rusya":"RU","Russia":"RU","Kanada":"CA","Canada":"CA","Avustralya":"AU","Australia":"AU","Hindistan":"IN","India":"IN","Brezilya":"BR","Brazil":"BR","Meksika":"MX","Mexico":"MX","Arjantin":"AR","Argentina":"AR","İsveç":"SE","Sweden":"SE","Norveç":"NO","Norway":"NO","Danimarka":"DK","Denmark":"DK","Finlandiya":"FI","Finland":"FI","Hollanda":"NL","Netherlands":"NL","Belçika":"BE","Belgium":"BE","İsviçre":"CH","Switzerland":"CH","Avusturya":"AT","Austria":"AT","Polonya":"PL","Poland":"PL","Portekiz":"PT","Portugal":"PT","Yunanistan":"GR","Greece":"GR","İrlanda":"IE","Ireland":"IE","İran":"IR","Iran":"IR","İsrail":"IL","Israel":"IL","Mısır":"EG","Egypt":"EG","Güney Afrika":"ZA","South Africa":"ZA","Yeni Zelanda":"NZ","New Zealand":"NZ","Tayland":"TH","Thailand":"TH","Endonezya":"ID","Indonesia":"ID","Pakistan":"PK","Ukraine":"UA","Ukrayna":"UA","Romanya":"RO","Romania":"RO","Macaristan":"HU","Hungary":"HU","Çekya":"CZ","Czechia":"CZ","Bulgaristan":"BG","Bulgaria":"BG","Mısır":"EG","Egypt":"EG","Moritanya":"MR","Morocco":"MA","Fas":"MA","Norway":"NO","Iceland":"IS","İzlanda":"IS","Suudi Arabistan":"SA","Saudi Arabia":"SA","Birleşik Arap Emirlikleri":"AE","United Arab Emirates":"AE","Mısır":"EG","Nigeria":"NG","Nijerya":"NG","Kenya":"KE","Kenya":"KE","Etiyopya":"ET","Ethiopia":"ET","Şili":"CL","Chile":"CL","Kolombiya":"CO","Colombia":"CO","Peru":"PE","Peru":"PE","Venezuela":"VE","Venezuela":"VE","Küba":"CU","Cuba":"CU","Singapur":"SG","Singapore":"SG","Malezya":"MY","Malaysia":"MY","Vietnam":"VN","Vietnam":"VN","Filipinler":"PH","Philippines":"PH","Hong Kong":"HK","Tayvan":"TW","Taiwan":"TW","Ukrayna":"UA","Ukraine":"UA","Sırbistan":"RS","Serbia":"RS","Hırvatistan":"HR","Croatia":"HR","Slovenya":"SI","Slovenia":"SI","Slovakya":"SK","Slovakia":"SK","Estonya":"EE","Estonia":"EE","Letonya":"LV","Latvia":"LV","Litvanya":"LT","Lithuania":"LT","İzlanda":"IS","Iceland":"IS"};
 function localizedCountry(value) {
   const lang = window.DISFILM_LANGUAGE || "tr";
   const raw = String(value || "");
@@ -35,9 +35,8 @@ function enumLabel(field, value) {
   const arr = Array.isArray(value) ? value : [value];
   const labels = arr.map(v => {
     const o = opts.find(x => String(x.id) === String(v));
-    if (o) return o.label;
-    if (field === "story_dimensions" && STORY_DIMENSION_LABELS[String(v)]) return STORY_DIMENSION_LABELS[String(v)];
-    return String(v);
+    const raw = o ? o.label : (field === "story_dimensions" && STORY_DIMENSION_LABELS[String(v)] ? STORY_DIMENSION_LABELS[String(v)] : String(v));
+    return window.disfilmTranslate ? window.disfilmTranslate(raw) : raw;
   }).filter(Boolean);
   return labels.length ? labels.join(", ") : null;
 }
@@ -126,17 +125,18 @@ function fieldSourceOf(field) {
 const POSTER_PLACEHOLDER_SVG = "data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22185%22 height=%22278%22%3E%3Crect width=%22185%22 height=%22278%22 fill=%22%23374151%22/%3E%3C/svg%3E";
 
 function renderFilmCard(m, filters = {}) {
-  const original = m.original_title || m.title || m.imdbID || m.imdb_id || (m.id != null ? `TMDB #${m.id}` : "Bilinmeyen Film");
   const uiLang = window.DISFILM_LANGUAGE || "tr";
-  // A cached Turkish title/summary must never masquerade as English or Arabic.
-  const localizedTitle = uiLang === "tr" ? (m.title_tr || m.title || "") : (m[`title_${uiLang}`] || (m.localized_language === uiLang || m._localized_language === uiLang ? m.title : ""));
-  const localizedOverview = uiLang === "tr" ? (m.overview_tr || m.overview || "") : (m[`overview_${uiLang}`] || (m.localized_language === uiLang || m._localized_language === uiLang ? m.overview : ""));
+  const recordLanguage = String(m.localized_language || m._localized_language || "").toLowerCase().slice(0,2);
+  // The original title is language-neutral; localized fields are never borrowed from another locale.
+  const original = m.original_title || m.title_original || ((!recordLanguage && m.title) ? m.title : "") || m.imdbID || m.imdb_id || (m.id != null ? `TMDB #${m.id}` : "Bilinmeyen Film");
+  const localizedTitle = m[`title_${uiLang}`] || (recordLanguage === uiLang ? (m.title || "") : "");
+  const localizedOverview = m[`overview_${uiLang}`] || (recordLanguage === uiLang ? (m.overview || "") : "");
   const trTitle = localizedTitle && localizedTitle !== original ? localizedTitle : "";
   const year = yearOf(m);
   const imdb = m.imdbRating || null;
   const imdbVotesFmt = formatVotes(m.imdbVotes);
   const imdbIdForLink = m.imdbID || m.imdb_id || "";
-  const genres = Array.isArray(m.genres) ? m.genres.join(", ") : "";
+  const genres = Array.isArray(m.genres) ? m.genres.map(g => window.disfilmTranslate ? window.disfilmTranslate(String(g)) : String(g)).join(", ") : "";
   const countries = Array.isArray(m.production_countries) ? m.production_countries.map(x => localizedCountry(shortCountry(x))).join(", ") : "";
   const langs = Array.isArray(m.spoken_languages) ? m.spoken_languages.join(", ") : "";
   const origLangCode = m.original_language || "";
