@@ -3,10 +3,18 @@
   --card-border: #374151;
   --text-main: #f3f4f6;
   --text-muted: #9ca3af;
-  --year-color: #60a5fa;
-  --imdb-color: #fbbf24;
-  --genre-color: #c084fc;
-  --country-color: #34d399;
+  --year-color: #4A5D4E;
+  --link-color: #60A5FA;
+  --imdb-color: #FBBF24;
+  --rating-color: #FBBF24;
+  --genre-color: #C084FC;
+  --country-color: #34D399;
+  --success-color: #34D399;
+  --success-bg: rgba(52,211,153,0.2);
+  --error-color: #F87171;
+  --error-bg: rgba(248,113,113,0.2);
+  --badge-text-color: #FBBF24;
+  --badge-bg-color: rgba(251,191,36,0.15);
   --bg: #111827;
   --panel-bg: #243244;
 }
@@ -227,9 +235,9 @@ section h2 {
 .film-info { flex: 1; min-width: 0; }
 .film-meta-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 0.85rem; margin-bottom: 6px; }
 .film-year { color: var(--year-color); font-weight: 700; }
-.imdb-rating { color: var(--imdb-color); font-weight: 700; }
+.imdb-rating { color: var(--rating-color); font-weight: 700; }
 .imdb-votes { color: var(--text-muted); font-weight: 400; }
-.film-tmdb-rating { color: #34d399; font-weight: 700; }
+.film-tmdb-rating { color: var(--rating-color); font-weight: 700; }
 .film-genres { color: var(--genre-color); font-size: 0.8rem; }
 .film-runtime { color: var(--text-muted); font-size: 0.8rem; }
 .film-director { color: var(--text-main); font-size: 0.8rem; }
@@ -237,7 +245,7 @@ section h2 {
 .film-badges-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
 .location-mode-badge { display: inline-block; font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; background: rgba(96,165,250,0.15); color: var(--year-color); }
 .location-mode-badge .estimated { font-style: italic; opacity: 0.75; font-size: 0.9em; }
-.list-badge { display: inline-block; font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; background: rgba(251,191,36,0.15); color: #fbbf24; }
+.list-badge { display: inline-block; font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; background: var(--badge-bg-color); color: var(--badge-text-color); }
 .film-bottom { margin-top: 10px; }
 .film-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; align-items: center; }
 .film-actions button { font-size: 0.78rem; padding: 4px 10px; border: 1px solid var(--card-border); background: transparent; color: var(--text-main); border-radius: 6px; cursor: pointer; }
@@ -250,7 +258,7 @@ section h2 {
 .detail-row .value { color: var(--text-main); font-weight: 500; text-align: right; word-break: break-word; }
 .detail-loading, .detail-empty { font-size: 0.8rem; color: var(--text-muted); padding: 8px 0; }
 .film-overview { margin-top: 10px; font-size: 0.85rem; line-height: 1.5; }
-.person-link { color: var(--year-color); text-decoration: none; cursor: pointer; }
+.person-link { color: var(--link-color); text-decoration: none; cursor: pointer; }
 .person-link:hover { text-decoration: underline; }
 .film-gallery { display: none; margin-top: 10px; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 6px; }
 .film-gallery.open { display: grid; }
@@ -259,7 +267,7 @@ section h2 {
 .gallery-source { position: absolute; left: 4px; bottom: 4px; min-width: 19px; padding: 1px 3px; border-radius: 3px; background: rgba(0,0,0,.72); color: #fff; font-size: 8px; font-weight: 600; line-height: 1.15; text-align: center; pointer-events: none; }
 .list-note { font-size: 0.78rem; color: #fbbf24; background: rgba(251,191,36,0.12); padding: 6px 10px; border-radius: 6px; margin-bottom: 12px; }
 .loading, .error, .empty { font-size: 0.85rem; color: var(--text-muted); padding: 8px 0; }
-.error { color: #f87171; }
+.error { color: var(--error-color); }
 .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 999; align-items: center; justify-content: center; padding: 24px; }
 .lightbox.open { display: flex; }
 .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; touch-action: pan-y; user-select: none; -webkit-user-drag: none; }
@@ -347,8 +355,8 @@ section h2 {
   animation: uui-pill-in 0.3s ease-out;
   vertical-align: middle;
 }
-.uui-feedback-pill.success { background: rgba(52,211,153,0.2); color: #34d399; border: 1px solid #34d399; }
-.uui-feedback-pill.error { background: rgba(248,113,113,0.2); color: #f87171; border: 1px solid #f87171; }
+.uui-feedback-pill.success { background: var(--success-bg); color: var(--success-color); border: 1px solid var(--success-color); }
+.uui-feedback-pill.error { background: var(--error-bg); color: var(--error-color); border: 1px solid var(--error-color); }
 .uui-feedback-pill.muted { background: rgba(156,163,175,0.2); color: #9ca3af; border: 1px solid #6b7280; }
 @keyframes uui-pill-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
 .rating-btn.pulse { animation: uui-rating-pulse 0.7s ease-out; }
@@ -436,7 +444,7 @@ section h2 {
 .custom-ai-instruction textarea:focus { outline:1px solid var(--year-color); border-color:var(--year-color); }
 .custom-ai-counter { text-align:right; color:var(--text-muted); font-size:0.72rem; margin-top:3px; }
 
-.detail-subheading{font-weight:700;margin:7px 0 3px;color:var(--text-main);font-size:.82rem}.related-film-link{border:0;background:transparent;color:var(--accent,#60a5fa);padding:0;text-decoration:underline;cursor:pointer;font:inherit}.related-film-link:hover{opacity:.8}.modal-overlay{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}.modal-content{position:relative;background:var(--card-bg,#111827);border:1px solid var(--card-border);border-radius:12px;padding:52px 18px 18px;width:min(760px,96vw);max-height:90vh;overflow:auto}.modal-close{position:absolute;top:10px;right:10px;z-index:20;border:0;border-radius:6px;padding:4px 10px;background:var(--card-border);color:var(--text-main);font-size:1.3rem;cursor:pointer}.related-film-content .film-refresh{top:8px;right:8px}.related-film-content .film-card{margin-top:0}.detail-error{color:#f87171;font-size:.82rem;margin:8px 0}.related-film-list{line-height:1.8}.relation-types{line-height:1.65}
+.detail-subheading{font-weight:700;margin:7px 0 3px;color:var(--text-main);font-size:.82rem}.related-film-link{border:0;background:transparent;color:var(--link-color);padding:0;text-decoration:underline;cursor:pointer;font:inherit}.related-film-link:hover{opacity:.8}.modal-overlay{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}.modal-content{position:relative;background:var(--card-bg,#111827);border:1px solid var(--card-border);border-radius:12px;padding:52px 18px 18px;width:min(760px,96vw);max-height:90vh;overflow:auto}.modal-close{position:absolute;top:10px;right:10px;z-index:20;border:0;border-radius:6px;padding:4px 10px;background:var(--card-border);color:var(--text-main);font-size:1.3rem;cursor:pointer}.related-film-content .film-refresh{top:8px;right:8px}.related-film-content .film-card{margin-top:0}.detail-error{color:var(--error-color);font-size:.82rem;margin:8px 0}.related-film-list{line-height:1.8}.relation-types{line-height:1.65}
 
 /* Kaynak bilgileri penceresi ve kaynak hataları */
 .source-info-modal{background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;width:min(760px,96vw);max-height:85vh;padding:16px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
@@ -445,9 +453,9 @@ section h2 {
 .source-info-text{margin:0;background:#0b1220;color:#e5e7eb;border-radius:8px;padding:10px;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow:auto;min-height:0;flex:1 1 auto;overflow-wrap:anywhere}
 .source-info-errors{display:flex;flex-direction:column;gap:7px;max-height:30vh;overflow:auto;flex:0 0 auto}
 .source-info-errors[hidden]{display:none}
-.source-info-errors-title{font-size:.88rem;margin:0;color:#fca5a5}
-.source-info-error{display:flex;flex-direction:column;gap:3px;border:1px solid rgba(248,113,113,.35);border-left:3px solid #ef4444;border-radius:7px;background:rgba(127,29,29,.16);padding:8px 10px;min-width:0}
-.source-info-error-source{font-size:.78rem;color:#fecaca;overflow-wrap:anywhere}
+.source-info-errors-title{font-size:.88rem;margin:0;color:var(--error-color)}
+.source-info-error{display:flex;flex-direction:column;gap:3px;border:1px solid rgba(248,113,113,.35);border-left:3px solid var(--error-color);border-radius:7px;background:rgba(127,29,29,.16);padding:8px 10px;min-width:0}
+.source-info-error-source{font-size:.78rem;color:var(--error-color);overflow-wrap:anywhere}
 .source-info-error-message{font-size:.78rem;line-height:1.45;color:var(--text-main);overflow-wrap:anywhere;white-space:pre-wrap}
 @media(max-width:520px){.source-info-modal{width:calc(100vw - 20px);max-height:90vh;padding:12px}.source-info-text{font-size:11px}.source-info-errors{max-height:34vh}}
 
@@ -649,7 +657,7 @@ body.theme-egypt { --bg:#E6D8B8; --card-bg:#E0A926; --panel-bg:#E0A926; --accent
 body.theme-persian { --bg:#7A9A4E; --card-bg:#C84B61; --panel-bg:#C84B61; --accent:#C84B61; --year-color:#C84B61; --accent-primary:#D4AF37; --accent-secondary:#580F22; }
 body.theme-greek { --bg:#B84A27; --card-bg:#F7F4EC; --panel-bg:#F7F4EC; --accent:#F7F4EC; --year-color:#F7F4EC; --accent-primary:#181716; --accent-secondary:#B84A27; }
 body.theme-roman .brand-name { color:#F4C430 !important; } body.theme-roman .brand-tagline { color:#C08081 !important; }
-body.theme-ottoman .brand-name { color:#580F22 !important; } body.theme-ottoman .brand-tagline { color:#7B3F00 !important; }
+body.theme-ottoman .brand-name { color:#580F22 !important; } body.theme-ottoman .brand-tagline { color:#F4EFE6 !important; }
 body.theme-seljuk .brand-name { color:#8B2625 !important; } body.theme-seljuk .brand-tagline { color:#D8C7A8 !important; }
 body.theme-andalus .brand-name { color:#1B4B82 !important; } body.theme-andalus .brand-tagline { color:#F2ECE1 !important; }
 body.theme-byzantine .brand-name { color:#1E3F73 !important; } body.theme-byzantine .brand-tagline { color:#EAE6DF !important; }
@@ -681,3 +689,61 @@ body.theme-greek .brand-name { color:#181716 !important; } body.theme-greek .bra
 
 @media (max-width:600px) { header .disfilm-preferences { top:7px; } #uui-user-bar { top:33px !important; } #uui-user-bar button { min-height:19px; } }
 @media (max-width:360px) { #uui-user-bar { top:30px !important; } #uui-user-bar button { min-height:17px; } }
+
+/* Theme-specific readable text palettes. Backgrounds, panels, buttons and logo colors stay as previously defined. */
+body.theme-roman {
+  --text-main:#F3F4F6; --text-muted:#9CA3AF; --link-color:#F5F2EB;
+  --genre-color:#C084FC; --country-color:#34D399; --rating-color:#FBBF24;
+  --success-color:#34D399; --error-color:#F87171;
+  --badge-text-color:#FBBF24; --badge-bg-color:rgba(251,191,36,0.15);
+  --year-color:#F4C430;
+}
+body.theme-ottoman {
+  --text-main:#1C1C1C; --text-muted:#0038A8; --link-color:#0038A8;
+  --genre-color:#006B54; --country-color:#006B54; --rating-color:#7B3F00;
+  --success-color:#7B3F00; --error-color:#D9381E;
+  --badge-text-color:#E6A817; --badge-bg-color:rgba(251,191,36,0.15);
+  --year-color:#4A5D4E;
+}
+body.theme-seljuk {
+  --text-main:#F3F4F6; --text-muted:#9CA3AF; --link-color:#60A5FA;
+  --genre-color:#C084FC; --country-color:#34D399; --rating-color:#FBBF24;
+  --success-color:#34D399; --error-color:#F87171;
+  --badge-text-color:#FBBF24; --badge-bg-color:rgba(251,191,36,0.15);
+  --year-color:#EAE2D3;
+}
+body.theme-andalus {
+  --text-main:#F3F4F6; --text-muted:#9CA3AF; --link-color:#1B4B82;
+  --genre-color:#C084FC; --country-color:#34D399; --rating-color:#FBBF24;
+  --success-color:#34D399; --error-color:#F87171;
+  --badge-text-color:#FBBF24; --badge-bg-color:rgba(251,191,36,0.15);
+  --year-color:#1E5631;
+}
+body.theme-byzantine {
+  --text-main:#F3F4F6; --text-muted:#9CA3AF; --link-color:#EAE6DF;
+  --genre-color:#C084FC; --country-color:#34D399; --rating-color:#FBBF24;
+  --success-color:#34D399; --error-color:#F87171;
+  --badge-text-color:#FBBF24; --badge-bg-color:rgba(251,191,36,0.15);
+  --year-color:#235E4A;
+}
+body.theme-egypt {
+  --text-main:#F3F4F6; --text-muted:#9CA3AF; --link-color:#1C396E;
+  --genre-color:#C084FC; --country-color:#34D399; --rating-color:#FBBF24;
+  --success-color:#34D399; --error-color:#F87171;
+  --badge-text-color:#FBBF24; --badge-bg-color:rgba(251,191,36,0.15);
+  --year-color:#B23A2C;
+}
+body.theme-persian {
+  --text-main:#F3F4F6; --text-muted:#9CA3AF; --link-color:#1C39BB;
+  --genre-color:#C084FC; --country-color:#34D399; --rating-color:#FBBF24;
+  --success-color:#34D399; --error-color:#F87171;
+  --badge-text-color:#FBBF24; --badge-bg-color:rgba(251,191,36,0.15);
+  --year-color:#7A9A4E;
+}
+body.theme-greek {
+  --text-main:#F3F4F6; --text-muted:#9CA3AF; --link-color:#B84A27;
+  --genre-color:#C084FC; --country-color:#34D399; --rating-color:#FBBF24;
+  --success-color:#34D399; --error-color:#F87171;
+  --badge-text-color:#FBBF24; --badge-bg-color:rgba(251,191,36,0.15);
+  --year-color:#5C6B3C;
+}
