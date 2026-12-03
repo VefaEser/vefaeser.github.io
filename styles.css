@@ -47,7 +47,7 @@ header {
 
 .brand-name {
   color: #F4EFE6;
-  font-size: clamp(3.2rem, 8vw, 4.4rem);
+  font-size: clamp(3.6rem, 9vw, 5rem);
   font-weight: 750;
   letter-spacing: 0.035em;
   line-height: 1.12;
