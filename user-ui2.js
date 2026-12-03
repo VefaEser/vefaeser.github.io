@@ -47,6 +47,7 @@
   }
 
   function formatVotes(v) { if (v == null) return ""; const n = Number(String(v).replace(/[^\d]/g, "")); if (!n) return ""; return n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}B` : String(n); }
+  function adminAuthHeader() { const t = typeof window.__adminToken === "function" ? window.__adminToken() : ""; return t ? { "Authorization": `Bearer ${t}` } : {}; }
   function canRefreshCards(me) { if (!me) return false; if (me.isAdmin) return true; const perms = Array.isArray(me.permissions) ? me.permissions : []; return perms.includes("refresh_movie") || perms.includes("csv_import_cards") || perms.includes("field_unlock"); }
   function canAdmin(me) { return !!(me && (me.isAdmin || canRefreshCards(me))); }
   async function getMembership(tmdbId, imdbId) { try { const qs = new URLSearchParams(); if (tmdbId) qs.set("tmdbId", tmdbId); if (imdbId) qs.set("imdbId", String(imdbId).replace(/^tt/, "")); const r = await window.UserUI.API(`/user/membership?${qs.toString()}`); return { listType: r.listType || null, userRating: r.userRating ?? null }; } catch { return { listType: null, userRating: null }; } }
