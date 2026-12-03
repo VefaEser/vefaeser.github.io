@@ -87,6 +87,8 @@
     page.addEventListener("click", (e) => { if (e.target === page) page.remove(); });
     page.querySelector("#uui-change-pass").addEventListener("click", showChangePassword);
     page.querySelector("#uui-rename").addEventListener("click", showRenameUser);
+    const adminBtn = page.querySelector("#uui-open-admin");
+    if (adminBtn) adminBtn.addEventListener("click", () => { if (typeof window.UserUI.showAdminPanel === "function") window.UserUI.showAdminPanel(); else alert("Yönetim paneli yüklenemedi; sayfayı yenileyin."); });
     let currentTab = "watched";
     let currentPage = 1;
     let currentPageSize = 10;
