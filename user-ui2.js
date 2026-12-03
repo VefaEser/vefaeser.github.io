@@ -322,6 +322,7 @@
     MARK_COLORS,
     ensureUI2Ready,
     formatVotes,
+    adminAuthHeader,
     canAdmin,
     canRefreshCards,
     getMembership,
