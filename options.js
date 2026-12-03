@@ -35,15 +35,15 @@
       defaultTheme: "default",
       // Kullanıcıya sunulan görsel tema seçenekleridir; value ilgili CSS tema sınıfı/kimliğiyle eşleşmelidir.
       themes: [
-        { value: "default", label: "Modern" },
-        { value: "theme-roman", label: "Antik Roma" },
+        { value: "default", label: "Varsayılan" },
         { value: "theme-ottoman", label: "Osmanlı" },
         { value: "theme-seljuk", label: "Selçuklu" },
         { value: "theme-andalus", label: "Endülüs" },
+        { value: "theme-roman", label: "Roma" },
+        { value: "theme-persian", label: "Pers" },
+        { value: "theme-egypt", label: "Mısır" },
         { value: "theme-byzantine", label: "Bizans" },
-        { value: "theme-egypt", label: "Antik Mısır" },
-        { value: "theme-persian", label: "Pers / Safevi" },
-        { value: "theme-greek", label: "Antik Yunan" },
+        { value: "theme-greek", label: "Yunan" },
       ],
       // Seçilen arayüz dilinin tarayıcıda saklandığı anahtar; değiştirilirse eski tercihler okunamayabilir.
       languageStorageKey: "disfilm_language",

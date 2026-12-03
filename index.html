@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=EB+Garamond:wght@500;700&family=Forum&family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600&family=Marcellus&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261209">
+<link rel="stylesheet" href="styles.css?v=20261203-2">
 </head>
 <body>
 <noscript><p style="padding:20px;color:#f87171;font-family:system-ui,sans-serif;">Film Keşif Motoru için JavaScript gereklidir.</p></noscript>
@@ -21,15 +21,15 @@
     <div class="brand-name">disfilm</div>
     <div class="brand-tagline">discover films with advanced filters and ai</div>
   </div>
-  <div class="top-search">
-    <input type="text" id="searchQuery" maxlength="100" placeholder="Film adı girin" aria-label="Film adı girin">
-    <button type="button" id="topSearchBtn">Ara</button>
-  </div>
   <div class="disfilm-preferences" aria-label="Kullanıcı tercihleri">
     <label for="disfilm-language" data-i18n="Dil">Dil</label>
     <select id="disfilm-language" aria-label="Dil"></select>
     <label for="disfilm-theme" data-i18n="Tasarım">Tasarım</label>
     <select id="disfilm-theme" aria-label="Tasarım"></select>
+  </div>
+  <div class="top-search">
+    <input type="text" id="searchQuery" maxlength="100" placeholder="Film adı girin" aria-label="Film adı girin">
+    <button type="button" id="topSearchBtn">Keşfet</button>
   </div>
 </header>
 <main>
@@ -354,25 +354,25 @@
       <p class="search-mode-hint" id="modeHint" aria-live="polite">Mod seçimi yükleniyor...</p>
     </div>
   </fieldset>
-  <button type="button" id="searchBtn">Ara</button>
+  <button type="button" id="searchBtn">Keşfet</button>
   <div id="results" style="margin-top:16px;"></div>
 </section>
 
 
 
 </main>
-<script src="options.js?v=20261209" defer></script>
-<script src="i18n.js?v=20261209" defer></script>
+<script src="options.js?v=20261203-3" defer></script>
+<script src="i18n.js?v=20261203-2" defer></script>
 <script src="app-priorities.js?v=20261204" defer></script>
-<script src="app-defs.js?v=20261209" defer></script>
+<script src="app-defs.js?v=20261203-3" defer></script>
 <script src="app-taxonomy.subgenres.js?v=20261204" defer></script>
 <script src="app-taxonomy.tropes.js?v=20261204" defer></script>
 <script src="app-taxonomy.themes.js?v=20261204" defer></script>
 <script src="app-taxonomy.js?v=20261204" defer></script>
 <script src="app-ms.js?v=20261209" defer></script>
-<script src="app-render.js?v=20261209" defer></script>
+<script src="app-render.js?v=20261203-2" defer></script>
 
-<script src="app-2.js?v=20261209" defer></script>
+<script src="app-2.js?v=20261203-2" defer></script>
 <script src="user-ui1.js?v=20261204" defer></script>
 <script src="user-ui2.js?v=20261209" defer></script>
 <script src="user-ui3.js?v=20261209" defer></script>

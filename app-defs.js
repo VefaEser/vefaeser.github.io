@@ -153,7 +153,34 @@ const toLocalPersonOptions = (names, prefix) => (Array.isArray(names) ? names : 
 STATIC_OPTIONS.director = toLocalPersonOptions(DIRECTOR_NAMES, "director");
 STATIC_OPTIONS.writers = toLocalPersonOptions(WRITER_NAMES, "writers");
 STATIC_OPTIONS.cast = toLocalPersonOptions(CAST_NAMES, "cast");
-const FILTER_INFO = {};
+const FILTER_INFO = {
+  "filter_info.imdbMin": "IMDb puanı 0–10 aralığındadır. En az ve en çok değerleri birlikte kullanarak puan aralığı belirleyin.",
+  "filter_info.imdbVotesMin": "Minimum IMDb oy sayısıdır. Boş bırakıldığında varsayılan eşik uygulanır; 0 girildiğinde minimum oy sınırı kaldırılır.",
+  "filter_info.tmdbMin": "TMDB puanı 0–10 aralığındadır. En az ve en çok değerleri birlikte kullanarak puan aralığı belirleyin.",
+  "filter_info.tmdbVotesMin": "Filmin TMDB üzerinde sahip olması gereken en düşük oy sayısıdır. 0 girildiğinde bu sınır uygulanmaz.",
+  "filter_info.yearMin": "Filmin gösterime girdiği yıl için alt ve üst sınırdır. Geçerli aralık 1870–2070'tir.",
+  "filter_info.runtimeMin": "Film süresi dakika cinsindendir. Alt ve üst sınırları birlikte kullanabilirsiniz.",
+  "filter_info.locationMin": "Hikâyede görülen farklı mekân sayısının alt ve üst sınırıdır. Tek mekân filmleri için 1 kullanın.",
+  "filter_info.characterDensity": "Ana karakter, yan karakter ve figüran sayıları için ayrı alt ve üst sınırlar belirler.",
+  "filter_info.rated": "Filmin yaş sınıflandırmasıdır. Seçilen sınıflandırmalarla eşleşen filmler getirilir.",
+  "filter_info.dayRatio": "Filmdeki gündüz sahnelerinin yaklaşık oranıdır. Kalan oran gece sahnelerini temsil eder.",
+  "filter_info.outdoorRatio": "Filmdeki dış mekân sahnelerinin yaklaşık oranıdır. Kalan oran iç mekân sahnelerini temsil eder.",
+  "filter_info.dialogueDensity": "Konuşma yoğunluğu altyazı metni ve mevcut analiz verileriyle değerlendirilir. Değer yükseldikçe diyalog ağırlığı artar.",
+  "filter_info.family_content": "Aile rehberi, filmde görülen içeriğin yoğunluğunu ve filmin bu içeriğe yaklaşımını ayrı ayrı belirtir. Yalnızca ekranda gösterilen veya açıkça anlatılan içerik değerlendirilmelidir.",
+  "filter_info.general": "Bu bilgi, ilgili filtre seçeneğinin kapsamını ve nasıl kullanılacağını açıklar.",
+  "filter_info.genres": "Filmin ana türlerini seçin. Birden fazla tür seçildiğinde seçiminize uyan filmler aranır.",
+  "filter_info.subgenres": "Ana türleri daha ayrıntılı alt türlerle daraltır. Birden fazla alt tür seçebilirsiniz.",
+  "filter_info.tropes": "Hikâyede kullanılan klişe, motif ve tekrar eden anlatı unsurlarını seçer.",
+  "filter_info.themes": "Filmin işlediği ana temaları seçer. Tema seçimi tür seçiminden farklıdır.",
+  "filter_info.original_language": "Filmin TMDB kaydındaki özgün dilidir. Yalnızca ana dili dikkate al seçeneği açıksa konuşulan diğer diller eşleştirmeye katılmaz.",
+  "filter_info.production_countries": "Filmin yapımında yer alan ülkeleri filtreler; hikâyenin geçtiği ülkeyle aynı olmak zorunda değildir.",
+  "filter_info.director": "Yönetmen adına göre arama yapar. Yazmaya başladığınızda eşleşen kişiler listelenir.",
+  "filter_info.writers": "Senarist adına göre arama yapar. Yazmaya başladığınızda eşleşen kişiler listelenir.",
+  "filter_info.cast": "Oyuncu adına göre arama yapar. Yazmaya başladığınızda eşleşen kişiler listelenir.",
+  "filter_info.keywords": "TMDB anahtar kelimeleriyle film içeriğini daha ayrıntılı eşleştirir.",
+  "filter_info.award": "Yalnızca ilgili ödülü kazanan filmleri eşleştirir.",
+  "filter_info.award_nom": "Ödüle aday gösterilmiş filmleri eşleştirir; kazanmış olması gerekmez."
+};
 const DYNAMIC_FIELDS = new Set(["director", "writers", "cast", "company", "keywords"]);
 
 // ✅ FAZ H: 15. trait olarak propaganda eklendi.
