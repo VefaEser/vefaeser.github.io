@@ -42,12 +42,12 @@ header {
 
 .brand {
   width: 100%;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .brand-name {
   color: #F4EFE6;
-  font-size: clamp(2.8rem, 7vw, 3.8rem);
+  font-size: clamp(3.2rem, 8vw, 4.4rem);
   font-weight: 750;
   letter-spacing: 0.035em;
   line-height: 1.12;
