@@ -380,7 +380,7 @@ function resolveFreeTextToKeywordIds(freeText) {
 // ✅ FAZ E + FAZ H: poolMode desteği + serbest keyword çözümü
 function buildDiscoverParams(filters, page, poolMode = "auto") {
   const params = new URLSearchParams();
-  params.set("language", "tr-TR");
+  params.set("language", (window.DISFILM_TMDB_LOCALE || "tr-TR"));
   params.set("page", String(page || 1));
   // TMDB yalnızca aday havuzunu genişletir; Var/Yok ayrımı backend'de yapılır.
   params.set("include_adult", "true");
@@ -472,7 +472,7 @@ async function runResearch(movies, filters, options = {}) {
 
 async function runResearchSingle(movies, filters, { refresh = false, forceAll = false, onProgress, signal, poolInfo = null, aiInstruction = "" } = {}) {
   const { useWebResearch, useAI } = currentMode();
-  const payload = { movies: movies.slice(0, TARGET_COUNT), filters, useWebResearch, useAI, refresh, forceAll, aiInstruction: String(aiInstruction || "").slice(0, FILM_OPTIONS.ai.instructionMaxChars) };
+  const payload = { movies: movies.slice(0, TARGET_COUNT), filters, useWebResearch, useAI, refresh, forceAll, language: window.DISFILM_LANGUAGE || "tr", aiInstruction: String(aiInstruction || "").slice(0, FILM_OPTIONS.ai.instructionMaxChars) };
   if (poolInfo) payload.poolInfo = poolInfo;
 
   const res = await fetch(`${API_BASE}/research`, {
@@ -568,7 +568,7 @@ async function runResearchSingle(movies, filters, { refresh = false, forceAll = 
   if (!sawDone) throw new Error("Araştırma tamamlanmadı.");
   return finalMovies.map(m => ({ ...m, ai_requested: useAI, web_requested: useWebResearch }));
 }
-async function fetchMovieDetails(movie, forceAll = false, signal, aiInstruction = "") { const res = await fetch(`${API_BASE}/movie/details`, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ movie, forceAll, aiInstruction: String(aiInstruction || "").slice(0, FILM_OPTIONS.ai.instructionMaxChars) }), signal }); if (!res.ok) { const err = await res.json().catch(() => ({})); throw new Error(err.error || `Detay hatası: ${res.status}`); } const data = await res.json(); return data.movie || null; }
+async function fetchMovieDetails(movie, forceAll = false, signal, aiInstruction = "") { const res = await fetch(`${API_BASE}/movie/details`, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ movie, forceAll, language: window.DISFILM_LANGUAGE || "tr", aiInstruction: String(aiInstruction || "").slice(0, FILM_OPTIONS.ai.instructionMaxChars) }), signal }); if (!res.ok) { const err = await res.json().catch(() => ({})); throw new Error(err.error || `Detay hatası: ${res.status}`); } const data = await res.json(); return data.movie || null; }
 async function fetchStaticOptions() {
   try {
     const res = await fetch(`${API_BASE}/static/options`, { credentials: "include" });
@@ -587,7 +587,7 @@ async function fetchStaticOptions() {
       STATIC_OPTIONS[field] = list;
     }
     try {
-      const providerRes = await fetch(`${API_BASE}/tmdb/watch/providers/movie?watch_region=TR&language=tr-TR`, { credentials: "include" });
+      const providerRes = await fetch(`${API_BASE}/tmdb/watch/providers/movie?watch_region=TR&language=${window.DISFILM_TMDB_LOCALE || "tr-TR"}`, { credentials: "include" });
       if (providerRes.ok) {
         const providerData = await providerRes.json();
         STATIC_OPTIONS.watch_providers = (providerData.results || []).map(x => ({ id: x.provider_id, label: x.provider_name }));

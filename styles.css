@@ -450,3 +450,125 @@ section h2 {
 .source-info-error-source{font-size:.78rem;color:#fecaca;overflow-wrap:anywhere}
 .source-info-error-message{font-size:.78rem;line-height:1.45;color:var(--text-main);overflow-wrap:anywhere;white-space:pre-wrap}
 @media(max-width:520px){.source-info-modal{width:calc(100vw - 20px);max-height:90vh;padding:12px}.source-info-text{font-size:11px}.source-info-errors{max-height:34vh}}
+
+
+/* disfilm kullanıcı tercihleri: medeniyet temaları (rengarenk.html paletleri) */
+.disfilm-preferences {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:10px;
+  padding:8px 10px;
+  border:1px solid var(--card-border);
+  border-radius:9px;
+  background:var(--card-bg);
+  color:var(--text-main);
+  font-size:.78rem;
+}
+.disfilm-preferences label { font-weight:600; color:var(--text-muted); }
+.disfilm-preferences select {
+  max-width: min(46vw, 190px);
+  min-width: 90px;
+  padding:6px 8px;
+  border:1px solid var(--card-border);
+  border-radius:6px;
+  background:var(--panel-bg);
+  color:var(--text-main);
+  font:inherit;
+}
+body { transition:background-color .25s ease,color .25s ease; }
+body h1, body h2, body h3, body .brand-name, body .section-title {
+  font-family:var(--font-heading, inherit);
+  letter-spacing:var(--heading-spacing, normal);
+}
+body { font-family:var(--font-body, system-ui,-apple-system,"Segoe UI",Roboto,sans-serif); }
+body.theme-roman {
+  --bg:#F5F2EB; --card-bg:#fff; --card-border:#dfd8c8; --panel-bg:#eee9df;
+  --text-main:#5C4033; --text-muted:#6e5549; --year-color:#2B6CB0;
+  --imdb-color:#F4C430; --genre-color:#66023C; --country-color:#4A5D4E;
+  --font-heading:'Cinzel',serif; --font-body:'EB Garamond',serif; --heading-spacing:.04em;
+  color-scheme:light;
+}
+body.theme-ottoman {
+  --bg:#F4EFE6; --card-bg:#fff; --card-border:#dcd3c2; --panel-bg:#f0e9dc;
+  --text-main:#1C1C1C; --text-muted:#4a453e; --year-color:#0038A8;
+  --imdb-color:#D4AF37; --genre-color:#9E1B34; --country-color:#00A896;
+  --font-heading:'Playfair Display',serif; --font-body:'Lora',serif; --heading-spacing:.01em;
+  color-scheme:light;
+}
+body.theme-seljuk {
+  --bg:#EAE2D3; --card-bg:#faf7f0; --card-border:#D8C7A8; --panel-bg:#e4d8c5;
+  --text-main:#262322; --text-muted:#8C6D53; --year-color:#1D3B6C;
+  --imdb-color:#C59B27; --genre-color:#3D1E38; --country-color:#008B8B;
+  --font-heading:'Marcellus',serif; --font-body:'Lora',serif; --heading-spacing:.03em;
+  color-scheme:light;
+}
+body.theme-andalus {
+  --bg:#F2ECE1; --card-bg:#fff; --card-border:#dfd5c5; --panel-bg:#ece3d5;
+  --text-main:#232020; --text-muted:#594a42; --year-color:#1B4B82;
+  --imdb-color:#D4AF37; --genre-color:#9E3B33; --country-color:#1E5631;
+  --font-heading:'Amiri',serif; --font-body:'Cormorant Garamond',serif; --heading-spacing:.01em;
+  color-scheme:light;
+}
+body.theme-byzantine {
+  --bg:#4A153B; --card-bg:#5c1c4a; --card-border:#73285e; --panel-bg:#3d1231;
+  --text-main:#EAE6DF; --text-muted:#d4c5cf; --year-color:#1E3F73;
+  --imdb-color:#D9A72E; --genre-color:#B82925; --country-color:#235E4A;
+  --font-heading:'Cinzel Decorative',serif; --font-body:'EB Garamond',serif; --heading-spacing:.03em;
+  color-scheme:dark;
+}
+body.theme-egypt {
+  --bg:#E6D8B8; --card-bg:#f5ebd6; --card-border:#cbb994; --panel-bg:#ddcba6;
+  --text-main:#1A1817; --text-muted:#4d4332; --year-color:#1C396E;
+  --imdb-color:#E0A926; --genre-color:#B23A2C; --country-color:#2A9D8F;
+  --font-heading:'Forum',serif; --font-body:'Lora',serif; --heading-spacing:.05em;
+  color-scheme:light;
+}
+body.theme-persian {
+  --bg:#f2f5f8; --card-bg:#fff; --card-border:#d0dbe8; --panel-bg:#e8eef5;
+  --text-main:#14224a; --text-muted:#4a597a; --year-color:#1C39BB;
+  --imdb-color:#F4A900; --genre-color:#C84B61; --country-color:#7A9A4E;
+  --font-heading:'Cormorant Garamond',serif; --font-body:'Lora',serif; --heading-spacing:.02em;
+  color-scheme:light;
+}
+body.theme-greek {
+  --bg:#F7F4EC; --card-bg:#fff; --card-border:#e3ded1; --panel-bg:#eee9dc;
+  --text-main:#181716; --text-muted:#524f49; --year-color:#1D5D8C;
+  --imdb-color:#D4AF37; --genre-color:#B84A27; --country-color:#5C6B3C;
+  --font-heading:'Cinzel',serif; --font-body:'EB Garamond',serif; --heading-spacing:.05em;
+  color-scheme:light;
+}
+body.theme-roman .brand-name, body.theme-ottoman .brand-name,
+body.theme-seljuk .brand-name, body.theme-andalus .brand-name,
+body.theme-egypt .brand-name, body.theme-persian .brand-name,
+body.theme-greek .brand-name { color:var(--text-main); }
+body.theme-roman .brand-tagline, body.theme-ottoman .brand-tagline,
+body.theme-seljuk .brand-tagline, body.theme-andalus .brand-tagline,
+body.theme-egypt .brand-tagline, body.theme-persian .brand-tagline,
+body.theme-greek .brand-tagline { color:var(--accent-primary, #9E1B34); }
+body[dir="rtl"] { direction:rtl; text-align:right; }
+body[dir="rtl"] .disfilm-preferences { justify-content:flex-start; }
+body[dir="rtl"] .score-field, body[dir="rtl"] .ms,
+body[dir="rtl"] .ratio-row, body[dir="rtl"] .csv-row { text-align:right; }
+body[dir="rtl"] .ms-label { left:auto; right:0; }
+body[dir="rtl"] .ms-box { direction:rtl; }
+body[dir="rtl"] .ms-arrow { justify-self:start; }
+body[dir="rtl"] .brand-tagline { direction:ltr; text-align:right; }
+@media (max-width:600px) {
+  .disfilm-preferences { justify-content:flex-start; }
+  .disfilm-preferences select { max-width:42vw; }
+}
+
+
+body.theme-roman { --accent-primary:#66023C; --accent-secondary:#A62C2B; }
+body.theme-ottoman { --accent-primary:#9E1B34; --accent-secondary:#00A896; }
+body.theme-seljuk { --accent-primary:#008B8B; --accent-secondary:#1D3B6C; }
+body.theme-andalus { --accent-primary:#9E3B33; --accent-secondary:#1E5631; }
+body.theme-byzantine { --accent-primary:#D9A72E; --accent-secondary:#B82925; }
+body.theme-egypt { --accent-primary:#1C396E; --accent-secondary:#E0A926; }
+body.theme-persian { --accent-primary:#1C39BB; --accent-secondary:#C84B61; }
+body.theme-greek { --accent-primary:#1D5D8C; --accent-secondary:#B84A27; }
+
+:root { --font-heading:'Inter',sans-serif; --font-body:'Inter',sans-serif; --heading-spacing:-0.01em; }

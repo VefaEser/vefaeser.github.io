@@ -592,7 +592,7 @@ if (typeof document !== "undefined" && !window.__relatedFilmModalBound) {
     modal.querySelector(".modal-close").onclick = () => { modal.style.display = "none"; };
     try {
       const q = encodeURIComponent(`${title} ${year}`.trim());
-      const res = await fetch(`${API_BASE}/tmdb/search/movie?query=${q}&language=tr-TR`, { credentials: "include" });
+      const res = await fetch(`${API_BASE}/tmdb/search/movie?query=${q}&language=${window.DISFILM_TMDB_LOCALE || "tr-TR"}`, { credentials: "include" });
       if (!res.ok) throw new Error(`TMDB HTTP ${res.status}`);
       const data = await res.json(); const found = (data.results || []).find(x => !year || String(x.release_date || "").startsWith(year)) || data.results?.[0];
       if (!found) throw new Error("Film bulunamadı");

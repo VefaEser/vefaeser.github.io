@@ -68,7 +68,7 @@ async function dynamicSearch(field, query, signal) {
 
   try {
     const res = await fetch(
-      `${API_BASE}/tmdb/search/${endpoint}?query=${encodeURIComponent(query)}&language=tr-TR`,
+      `${API_BASE}/tmdb/search/${endpoint}?query=${encodeURIComponent(query)}&language=${window.DISFILM_TMDB_LOCALE || "tr-TR"}`,
       {
         signal,
         credentials: "include"
@@ -195,7 +195,7 @@ function msInit(root) {
       filtered = dynamicResults;
     } else if (q) {
       filtered = options.filter(
-        o => norm(o.label).includes(q)
+        o => norm(o.label).includes(q) || norm(window.disfilmTranslate?.(o.label) || o.label).includes(q)
       );
     } else {
       filtered = options;

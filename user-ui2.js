@@ -60,7 +60,7 @@
     const card = document.querySelector(`.film-card[data-movie-id="${tmdbId}"]`);
     if (!card) return;
     try {
-      const det = await fetch(`${API_BASE}/movie/details`, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ movie: { id: Number(tmdbId) }, forceAll: false }) });
+      const det = await fetch(`${API_BASE}/movie/details`, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ movie: { id: Number(tmdbId) }, forceAll: false, language: window.DISFILM_LANGUAGE || "tr" }) });
       if (!det.ok) return;
       const data = await det.json();
       const movie = data.movie;

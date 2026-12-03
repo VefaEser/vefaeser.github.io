@@ -151,7 +151,7 @@ async function fetchMoviesPage({ query, filters, page, signal, poolMode = "auto"
   if (query) {
     const params = new URLSearchParams();
     params.set("query", query);
-    params.set("language", "tr-TR");
+    params.set("language", (window.DISFILM_TMDB_LOCALE || "tr-TR"));
     params.set("page", String(page));
     // Arama havuzunda iki tür de bulunmalı; kesin filtre backend'de uygulanır.
     params.set("include_adult", "true");
@@ -500,6 +500,9 @@ function buildFilterSentenceClient(filters) { return describeActiveFilters(filte
 function buildFilterContextClient(filters) { return describeActiveFilters(filters || {}); }
 
 async function boot() {
+  if (window.DISFILM_PREFERENCES_READY) {
+    try { await window.DISFILM_PREFERENCES_READY; } catch {}
+  }
   window.addEventListener("error", (e) => console.error("[global]", e.message, "@", e.filename, ":", e.lineno));
   window.addEventListener("unhandledrejection", (e) => console.error("[unhandled]", e.reason));
   try { renderFamilyGuide(); } catch (e) { console.error("[boot-1]", e); }
@@ -508,7 +511,7 @@ async function boot() {
   try { injectInfoButtons(); } catch (e) { console.error("[boot-4]", e); }
   try {
     const fillOptions = async (name, endpoint, mapper) => { const root = document.querySelector(`[data-ms][data-name="${name}"]`); if (!root) return; try { const res = await fetch(`${API_BASE}${endpoint}`, { credentials: "include" }); if (!res.ok) return; const fetched = mapper(await res.json()); if (!Array.isArray(fetched) || !fetched.length) return; const existing = STATIC_OPTIONS[name] || []; const merged = [...existing]; const existingIds = new Set(existing.map(o => String(o.id))); for (const o of fetched) if (o && o.id != null && o.label && !existingIds.has(String(o.id))) { merged.push(o); existingIds.add(String(o.id)); } STATIC_OPTIONS[name] = merged; } catch (e) { console.warn(`${name}:`, e.message); } };
-    await Promise.all([fillOptions("genres", "/tmdb/genre/movie/list?language=tr-TR", d => (d.genres || []).map(g => ({ id: g.id, label: g.name }))), fillOptions("original_language", "/tmdb/configuration/languages", d => (d || []).map(l => ({ id: l.iso_639_1, label: l.turkish_name || l.english_name || l.name }))), fillOptions("production_countries", "/tmdb/configuration/countries?language=tr-TR", d => (d || []).map(c => ({ id: c.iso_3166_1, label: c.native_name || c.english_name || c.iso_3166_1 })))]);
+    await Promise.all([fillOptions("genres", `/tmdb/genre/movie/list?language=${window.DISFILM_TMDB_LOCALE || "tr-TR"}`, d => (d.genres || []).map(g => ({ id: g.id, label: g.name }))), fillOptions("original_language", "/tmdb/configuration/languages", d => (d || []).map(l => ({ id: l.iso_639_1, label: (window.DISFILM_LANGUAGE === "tr" ? (l.turkish_name || l.english_name || l.name) : (l.english_name || l.name)) }))), fillOptions("production_countries", `/tmdb/configuration/countries?language=${window.DISFILM_TMDB_LOCALE || "tr-TR"}`, d => (d || []).map(c => ({ id: c.iso_3166_1, label: (window.DISFILM_LANGUAGE === "tr" ? (c.native_name || c.english_name || c.iso_3166_1) : (c.english_name || c.native_name || c.iso_3166_1)) })))]);
   } catch (e) { console.error("[boot-5]", e); }
   try { if (typeof sortByIdPriority === "function") { if (STATIC_OPTIONS.original_language) STATIC_OPTIONS.original_language = sortByIdPriority(STATIC_OPTIONS.original_language, LANG_PRIORITY); if (STATIC_OPTIONS.production_countries) STATIC_OPTIONS.production_countries = sortByIdPriority(STATIC_OPTIONS.production_countries, COUNTRY_PRIORITY); } } catch (e) { console.error("[boot-6]", e); }
   try { if (STATIC_OPTIONS.production_countries) { const regions = STATIC_OPTIONS.production_countries.map(c => ({ id: c.id, label: c.label })); regions.push({ id: "__studio__", label: "Stüdyo" }); STATIC_OPTIONS.story_locations = regions; STATIC_OPTIONS.filming_locations = regions; } } catch (e) { console.error("[boot-7]", e); }

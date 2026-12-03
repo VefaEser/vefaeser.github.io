@@ -19,7 +19,7 @@
     root.querySelector("#uui-card-close").addEventListener("click", () => root.remove());
     root.addEventListener("click", (e) => { if (e.target === root) root.remove(); });
     try {
-      const det = await fetch(`${API_BASE}/movie/details`, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json", ...adminAuthHeader() }, body: JSON.stringify({ movie: { id: Number(tmdbId), title: fallbackTitle || undefined, original_title: fallbackTitle || undefined }, forceAll: false }) });
+      const det = await fetch(`${API_BASE}/movie/details`, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json", ...adminAuthHeader() }, body: JSON.stringify({ movie: { id: Number(tmdbId), title: fallbackTitle || undefined, original_title: fallbackTitle || undefined }, forceAll: false, language: window.DISFILM_LANGUAGE || "tr" }) });
       if (!det.ok) throw new Error(`HTTP ${det.status}`);
       const data = await det.json();
       const movie = data.movie;
