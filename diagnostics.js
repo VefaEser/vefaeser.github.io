@@ -59,6 +59,10 @@
     cacheBtn.textContent = "Filtre Önbelleği";
     cacheBtn.style.cssText = "flex:1;min-width:130px;padding:5px 8px;border:1px solid #a78bfa;background:#5b21b6;color:#fff;border-radius:4px;cursor:pointer;font-size:11px;font-weight:600;";
     cacheBtn.addEventListener("click", () => runFilterCacheDiagnostics(cacheBtn));
+    const backendBtn = document.createElement("button");
+    backendBtn.textContent = "Backend Testi";
+    backendBtn.style.cssText = "flex:1;min-width:120px;padding:5px 8px;border:1px solid #22c55e;background:#14532d;color:#fff;border-radius:4px;cursor:pointer;font-size:11px;font-weight:600;";
+    backendBtn.addEventListener("click", () => runBackendDiagnostics(backendBtn));
     const hideBtn = document.createElement("button");
     hideBtn.textContent = "Kapat";
     hideBtn.style.cssText = "padding:5px 8px;border:1px solid #374151;background:transparent;color:#9ca3af;border-radius:4px;cursor:pointer;font-size:11px;";
@@ -68,6 +72,7 @@
     btnRow.appendChild(llmBtn);
     btnRow.appendChild(runtimeBtn);
     btnRow.appendChild(cacheBtn);
+    btnRow.appendChild(backendBtn);
     btnRow.appendChild(hideBtn);
     panel.appendChild(header);
     panel.appendChild(logEl);
@@ -203,6 +208,46 @@
     }
   }
 
+  async function runBackendDiagnostics(button, options = {}) {
+    if (!logEl) return;
+    if (!options.append) logEl.innerHTML = "";
+    log("=== CANLI BACKEND TEŞHİSİ ===", "#22c55e");
+    log("Kontroller salt okunurdur; harici servis kotası tüketen API istekleri gönderilmez.", "#9ca3af");
+    if (button) { button.disabled = true; button.textContent = "Kontrol ediliyor…"; }
+    try {
+      const response = await fetch(`${API_BASE}/admin/runtime-diagnostics`, {
+        method: "GET", credentials: "include", cache: "no-store",
+        headers: { "Accept": "application/json" }
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !Array.isArray(data.checks)) {
+        log(`Backend teşhisi alınamadı: HTTP ${response.status} — ${data.error || "Bilinmeyen hata"}`, "#f87171");
+        return;
+      }
+      log(`Ortam: ${data.environment || "?"} · ${data.generatedAt ? new Date(data.generatedAt).toLocaleString("tr-TR") : ""}`, "#9ca3af");
+      for (const check of data.checks) {
+        const mark = check.status === "ok" ? "✓" : check.status === "warning" ? "!" : "✗";
+        const color = check.status === "ok" ? "#34d399" : check.status === "warning" ? "#fbbf24" : "#f87171";
+        log(`${mark} ${check.label}: ${check.detail || check.status}`, color);
+        if (Array.isArray(check.accounts)) {
+          for (const account of check.accounts) {
+            const state = account.configured ? "anahtar mevcut" : "anahtar eksik";
+            const cooldown = Number(account.cooldownUntil || 0) > Date.now() / 1000
+              ? ` · bekleme ${Math.ceil(Number(account.cooldownUntil) - Date.now() / 1000)} sn` : "";
+            log(`  MDBList hesap ${account.account}: ${state} · günlük ${account.dailyCount || 0} · pencere ${account.windowCount || 0}${cooldown}`, account.configured ? "#9ca3af" : "#fbbf24");
+          }
+        }
+      }
+      const summary = data.summary || {};
+      log(`SONUÇ: ${summary.passed || 0} başarılı · ${summary.warnings || 0} uyarı · ${summary.errors || 0} hata`, data.ok ? "#34d399" : "#f87171");
+      log("Not: Anahtarların yapılandırılması kontrol edilir; harici API anahtarlarının geçerliliği/kota erişimi bu salt okunur testte doğrulanmaz.", "#9ca3af");
+    } catch (error) {
+      log(`Backend bağlantı hatası: ${error.message}`, "#f87171");
+    } finally {
+      if (button) { button.disabled = false; button.textContent = "Backend Testi"; }
+    }
+  }
+
   async function runFullTest() {
     logEl.innerHTML = "";
     log("=== TAM TEST ===", "#60a5fa");
@@ -273,6 +318,7 @@
       if (!active.length) log("  (filtre yok)", "#9ca3af");
       else for (const k of active) { const v = f[k]; const desc = typeof v === "object" ? JSON.stringify(v).slice(0, 80) : String(v); log(`  • ${k}: ${desc}`, "#9ca3af"); }
     } catch (e) { log(`  HATA: ${e.message}`, "#f87171"); }
+    await runBackendDiagnostics(null, { append: true });
     log("=== TEST BİTTİ ===", "#60a5fa");
   }
 
