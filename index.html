@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=EB+Garamond:wght@500;700&family=Forum&family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600&family=Marcellus&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261203-5">
+<link rel="stylesheet" href="styles.css?v=20261205-1">
 </head>
 <body>
 <noscript><p style="padding:20px;color:#f87171;font-family:system-ui,sans-serif;">Film Keşif Motoru için JavaScript gereklidir.</p></noscript>
@@ -49,14 +49,12 @@
     <div class="score-field"><label for="runtimeMax">Film süresi (en yüksek dk)</label><input type="number" id="runtimeMax" min="0" step="1" placeholder="—"></div>
     <div class="score-field"><label for="metascoreMin">Metascore (en az)</label><input type="number" id="metascoreMin" min="0" max="100" step="1" placeholder="0"></div>
     <div class="score-field"><label for="metascoreMax">Metascore (en çok)</label><input type="number" id="metascoreMax" min="0" max="100" step="1" placeholder="100"></div>
-    <div class="score-field"><label for="tomatometerMin">Rotten Tomatoes Tomatometer (en az)</label><input type="number" id="tomatometerMin" min="0" max="100" step="1" placeholder="0"></div>
-    <div class="score-field"><label for="tomatometerMax">Tomatometer (en çok)</label><input type="number" id="tomatometerMax" min="0" max="100" step="1" placeholder="100"></div>
-    <div class="score-field"><label for="popcornmeterMin">Rotten Tomatoes Popcornmeter (en az)</label><input type="number" id="popcornmeterMin" min="0" max="100" step="1" placeholder="0"></div>
-    <div class="score-field"><label for="popcornmeterMax">Popcornmeter (en çok)</label><input type="number" id="popcornmeterMax" min="0" max="100" step="1" placeholder="100"></div>
-    <div class="score-field"><label for="user_scoreMin">Metacritic User Score (en az)</label><input type="number" id="user_scoreMin" min="0" max="100" step="1" placeholder="0"></div>
-    <div class="score-field"><label for="user_scoreMax">Metacritic User Score (en çok)</label><input type="number" id="user_scoreMax" min="0" max="100" step="1" placeholder="100"></div>
-    <div class="score-field"><label for="actorCountMin">Oyuncu sayısı (en az)</label><input type="number" id="actorCountMin" min="0" max="10000" step="1" placeholder="0"></div>
-    <div class="score-field"><label for="actorCountMax">Oyuncu sayısı (en çok)</label><input type="number" id="actorCountMax" min="0" max="10000" step="1" placeholder="—"></div>
+    <div class="score-field"><label for="user_scoreMin">Metacritic User Score<span class="filter-subline">(en az)</span></label><input type="number" id="user_scoreMin" min="0" max="100" step="1" placeholder="0"></div>
+    <div class="score-field"><label for="user_scoreMax">Metacritic User Score<span class="filter-subline">(en çok)</span></label><input type="number" id="user_scoreMax" min="0" max="100" step="1" placeholder="100"></div>
+    <div class="score-field"><label for="tomatometerMin">Rotten Tomatoes<span class="filter-subline">Tomatometer (en az)</span></label><input type="number" id="tomatometerMin" min="0" max="100" step="1" placeholder="0"></div>
+    <div class="score-field"><label for="tomatometerMax">Rotten Tomatoes<span class="filter-subline">Tomatometer (en çok)</span></label><input type="number" id="tomatometerMax" min="0" max="100" step="1" placeholder="100"></div>
+    <div class="score-field"><label for="popcornmeterMin">Rotten Tomatoes<span class="filter-subline">Popcornmeter (en az)</span></label><input type="number" id="popcornmeterMin" min="0" max="100" step="1" placeholder="0"></div>
+    <div class="score-field"><label for="popcornmeterMax">Rotten Tomatoes<span class="filter-subline">Popcornmeter (en çok)</span></label><input type="number" id="popcornmeterMax" min="0" max="100" step="1" placeholder="100"></div>
     <div class="score-field"><label for="revenueMin">Hasılat (USD, en az)</label><input type="number" id="revenueMin" min="0" step="100000" placeholder="0"></div>
     <div class="score-field"><label for="revenueMax">Hasılat (USD, en çok)</label><input type="number" id="revenueMax" min="0" step="100000" placeholder="—"></div>
     <div class="score-field"><label for="budgetMin">Bütçe (USD, en az)</label><input type="number" id="budgetMin" min="0" step="100000" placeholder="0"></div>
@@ -308,6 +306,8 @@
 <section>
   <h2>Hikâyedeki karakter sayısı</h2>
   <div class="score-grid">
+    <div class="score-field"><label for="actorCountMin">Oyuncu sayısı (en az)</label><input type="number" id="actorCountMin" min="0" max="10000" step="1" placeholder="0"></div>
+    <div class="score-field"><label for="actorCountMax">Oyuncu sayısı (en çok)</label><input type="number" id="actorCountMax" min="0" max="10000" step="1" placeholder="—"></div>
     <div class="score-field"><label for="charMainMin">Ana karakter (en az)</label><input type="number" id="charMainMin" min="0" step="1"></div>
     <div class="score-field"><label for="charMainMax">Ana karakter (en çok)</label><input type="number" id="charMainMax" min="0" step="1"></div>
     <div class="score-field"><label for="charSuppMin">Yan karakter (en az)</label><input type="number" id="charSuppMin" min="0" step="1"></div>
@@ -371,15 +371,15 @@
 <section class="source-logo-section" aria-label="Veri kaynakları"><h3>Veri Kaynakları</h3><div class="source-logo-list"><img src="https://www.themoviedb.org/assets/v4/logos/v2/blue_square_2-d537fb228cf3ded904ef09b136fe3fec72548ebc1fea3fbbd1ad9e36364db38b.svg" alt="TMDB" title="TMDB" loading="lazy" decoding="async"><img src="assets/source-logos/omdb.svg" alt="OMDb" title="OMDb" loading="lazy" decoding="async"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Wikidata-logo-en.svg/330px-Wikidata-logo-en.svg.png" alt="Wikidata" title="Wikidata" loading="lazy" decoding="async"><img src="https://upload.wikimedia.org/wikipedia/commons/7/79/Wiki-commons.png" alt="Wikimedia Commons" title="Wikimedia Commons" loading="lazy" decoding="async"><img src="https://static.opensubtitles.org/gfx/logo.gif" alt="OpenSubtitles" title="OpenSubtitles" loading="lazy" decoding="async"><img src="https://subsource.net/images/small/logo_full.webp" alt="SubSource" title="SubSource" loading="lazy" decoding="async"><img src="assets/source-logos/subdl.svg" alt="SubDL" title="SubDL" loading="lazy" decoding="async"><img src="assets/source-logos/crawlora.svg" alt="Crawlora" title="Crawlora" loading="lazy" decoding="async"><img src="assets/source-logos/filmmap.svg" alt="Movie Scene Map" title="Movie Scene Map" loading="lazy" decoding="async"><img src="assets/source-logos/metatake.svg" alt="MetaTake" title="MetaTake" loading="lazy" decoding="async"><img src="assets/source-logos/mdblist.svg" alt="MDBList" title="MDBList" loading="lazy" decoding="async"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/IMDb_Logo_Rectangle.svg" alt="IMDb" title="IMDb" loading="lazy" decoding="async"></div><h3>Veri Analiz Kaynakları</h3><div class="source-logo-list"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Google_Gemini_logo_2025.svg/1280px-Google_Gemini_logo_2025.svg.png" alt="Gemini" title="Gemini" loading="lazy" decoding="async"><img src="assets/source-logos/groq.svg" alt="Groq" title="Groq" loading="lazy" decoding="async"><img src="https://www.tavily.com/logos/tavily-full.svg" alt="Tavily" title="Tavily" loading="lazy" decoding="async"></div></section>
 </main>
 <script src="options.js?v=20261203-3" defer></script>
-<script src="i18n.js?v=20261203-4" defer></script>
+<script src="i18n.js?v=20261205-1" defer></script>
 <script src="app-priorities.js?v=20261204" defer></script>
-<script src="app-defs.js?v=20261203-3" defer></script>
+<script src="app-defs.js?v=20261205-1" defer></script>
 <script src="app-taxonomy.subgenres.js?v=20261204" defer></script>
 <script src="app-taxonomy.tropes.js?v=20261204" defer></script>
 <script src="app-taxonomy.themes.js?v=20261204" defer></script>
 <script src="app-taxonomy.js?v=20261204" defer></script>
 <script src="app-ms.js?v=20261209" defer></script>
-<script src="app-render.js?v=20261203-4" defer></script>
+<script src="app-render.js?v=20261205-1" defer></script>
 
 <script src="app-2.js?v=20261203-2" defer></script>
 <script src="user-ui1.js?v=20261204" defer></script>

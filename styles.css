@@ -3,7 +3,7 @@
   --card-border: #374151;
   --text-main: #f3f4f6;
   --text-muted: #9ca3af;
-  --year-color: #4A5D4E;
+  --year-color: #5A705D;
   --link-color: #60A5FA;
   --imdb-color: #FBBF24;
   --rating-color: #FBBF24;
@@ -235,6 +235,7 @@ section h2 {
 .film-info { flex: 1; min-width: 0; }
 .film-meta-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 0.85rem; margin-bottom: 6px; }
 .film-year { color: var(--year-color); font-weight: 700; }
+.filter-subline { display:block; }
 .imdb-rating { color: var(--rating-color); font-weight: 700; }
 .imdb-votes { color: var(--text-muted); font-weight: 400; }
 .film-tmdb-rating { color: var(--rating-color); font-weight: 700; }
@@ -246,6 +247,7 @@ section h2 {
 .location-mode-badge { display: inline-block; font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; background: rgba(96,165,250,0.15); color: var(--year-color); }
 .location-mode-badge .estimated { font-style: italic; opacity: 0.75; font-size: 0.9em; }
 .list-badge { display: inline-block; font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; background: var(--badge-bg-color); color: var(--badge-text-color); }
+.mdblist-rating-row { display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; width:100%; margin:8px 0 0; }
 .film-bottom { margin-top: 10px; }
 .film-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; align-items: center; }
 .film-actions button { font-size: 0.78rem; padding: 4px 10px; border: 1px solid var(--card-border); background: transparent; color: var(--text-main); border-radius: 6px; cursor: pointer; }
@@ -270,8 +272,11 @@ section h2 {
 .error { color: var(--error-color); }
 .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 999; align-items: center; justify-content: center; padding: 24px; }
 .lightbox.open { display: flex; }
-.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; touch-action: pan-y; user-select: none; -webkit-user-drag: none; }
-.lightbox-nav { display: none; position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 56px; border: 0; border-radius: 10px; background: rgba(255,255,255,.16); color: #fff; font-size: 2rem; line-height: 1; cursor: pointer; z-index: 2; }
+.lightbox-content { display:flex; flex-direction:column; align-items:center; justify-content:center; max-width:100%; max-height:100%; min-width:0; }
+.lightbox img { max-width: 100%; max-height: calc(100vh - 90px); object-fit: contain; border-radius: 8px; touch-action: pan-y; user-select: none; -webkit-user-drag: none; }
+.lightbox-caption { margin-top:8px; max-width:100%; color:#fff; font-size:.85rem; line-height:1.35; text-align:center; }
+.lightbox-caption[hidden] { display:none; }
+.lightbox-nav { display: none; position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 46px; border: 0; border-radius: 10px; background: rgba(255,255,255,.16); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; z-index: 2; }
 .lightbox.has-navigation .lightbox-nav { display: block; }
 .lightbox-prev { left: 12px; }
 .lightbox-next { right: 12px; }
@@ -423,7 +428,7 @@ section h2 {
 /* 2026-11-27: arama modu bilgi metni, sayfa boyutu ve üst arama düğmesi */
 .top-search { display:flex; align-items:stretch; gap:6px; min-width:0; }
 .top-search input { flex:1 1 auto; width:0; min-width:0; }
-.top-search button { flex:0 0 auto; padding:9px 16px; border:1px solid var(--accent, #3b82f6); border-radius:8px; background:var(--accent, #2563eb); color:#fff; font-weight:600; cursor:pointer; }
+.top-search button { flex:0 0 auto; padding:9px 16px; border:1px solid var(--year-color); border-radius:8px; background:var(--year-color); color:#fff; font-weight:600; cursor:pointer; }
 .search-mode-layout { display:grid; grid-template-columns:minmax(0,1fr) 86px; column-gap:8px; row-gap:6px; align-items:stretch; min-width:0; }
 .search-mode-options { display:flex; flex-direction:column; justify-content:space-between; gap:4px; min-width:0; }
 .search-mode-options label { display:flex; align-items:center; min-width:0; margin:0; }
@@ -749,8 +754,17 @@ body.theme-greek {
 }
 
 /* MDBList kaynak puanları ve kaynak logo bölümleri */
-.source-logo-section{margin:28px auto;text-align:center;max-width:1000px}.source-logo-section h3{font-size:1rem;margin:0 0 12px;color:var(--text-muted)}.source-logo-list{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px}.source-logo-list img{width:28.35px;height:auto;max-width:none;object-fit:contain;display:block}
+.source-logo-section{margin:28px auto;text-align:center;max-width:1000px}.source-logo-section h3{font-size:.9rem;margin:0 0 12px;color:var(--text-muted)}.source-logo-list{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px}.source-logo-list img{width:.95cm;height:.95cm;max-width:none;object-fit:contain;display:block}
 
 .mdblist-rating-badge{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;margin:2px 4px 2px 0;border:1px solid var(--border-color,rgba(148,163,184,.28));border-radius:999px;font-size:.78em;line-height:1.35;color:var(--text-secondary,currentColor);background:rgba(148,163,184,.07)}
 
 .source-logo-fallback{display:inline-flex;align-items:center;justify-content:center;min-height:28px;max-width:110px;padding:2px 5px;border:1px solid var(--card-border);border-radius:4px;color:var(--text-muted);font-size:.65rem;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+
+/* CSV file selectors: readable full labels on the left, list names centered in the right half. */
+.csv-row > label { position:relative !important; display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center !important; width:100%; min-height:34px; gap:6px !important; overflow:visible !important; }
+.csv-row > label > input[type="file"] { position:absolute !important; inset:0; z-index:3; width:100% !important; height:100%; opacity:0; cursor:pointer; }
+.csv-row > label > .disfilm-file-ui { grid-column:1; grid-row:1; display:flex !important; width:100%; max-width:100%; min-width:0; justify-content:flex-start; pointer-events:none; }
+.csv-row > label > span:not(.disfilm-file-ui) { grid-column:2; grid-row:1; width:100%; max-width:100%; min-width:0; margin:0 !important; text-align:center !important; justify-self:stretch; overflow:visible !important; text-overflow:clip !important; white-space:normal !important; }
+.csv-row .disfilm-file-name { overflow-wrap:anywhere; }
+
+.film-image-gallery, .people-gallery { display:contents; }
