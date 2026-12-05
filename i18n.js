@@ -272,6 +272,7 @@
   Object.assign(DICT.ar, {"En nefret ettiğin film?": "ما الفيلم الذي تكرهه أكثر؟", "En çok film izlediğin gün?": "في أي يوم تشاهد أكبر عدد من الأفلام؟", "En çok film izlediğin saat?": "في أي وقت تشاهد أكبر عدد من الأفلام؟", "En çok film izlediğin yıl?": "في أي سنة شاهدت أكبر عدد من الأفلام؟", "Favori film türün?": "ما نوع أفلامك المفضل؟", "Favori film yapım ülkesi?": "ما بلد إنتاج أفلامك المفضل؟", "Favori film şehri?": "ما مدينة الأفلام المفضلة لديك؟", "Favori yönetmen?": "من مخرجك المفضل؟", "Geçerli bir e-posta adresi girin": "أدخل عنوان بريد إلكتروني صالحاً", "Her güvenlik sorusuna cevap verin": "أجب عن جميع أسئلة الأمان", "Kullanıcı adı (3-32 karakter)": "اسم المستخدم (3 إلى 32 حرفاً)", "Kullanıcı adı veya kayıt numarası": "اسم المستخدم أو رقم التسجيل", "Lütfen güvenlik doğrulamasını tamamlayın": "يرجى إكمال التحقق الأمني", "Ortalama film puanın?": "ما متوسط تقييمك للأفلام؟", "Veritabanı yoğunluğu nedeniyle kayıt geçici olarak alınamıyor. Lütfen biraz sonra tekrar deneyin.": "يتعذر التسجيل مؤقتاً بسبب ضغط قاعدة البيانات. حاول مرة أخرى بعد قليل.", "Yeni şifre (min 6)": "كلمة مرور جديدة (6 أحرف على الأقل)", "Üyeliğiniz aktifleşti. E-posta doğrulaması gerekebileceğinden gerçek e-posta adresinizi kullandığınızdan emin olun.": "تم تفعيل عضويتك. استخدم عنوان بريد إلكتروني حقيقياً لاحتمال الحاجة إلى التحقق منه.", "İlk izlediğin film?": "ما أول فيلم شاهدته؟", "İzlediğin film sayısı?": "كم عدد الأفلام التي شاهدتها؟", "Şifre (min 6 karakter)": "كلمة المرور (6 أحرف على الأقل)", "Şifreniz güncellendi. Giriş yapabilirsiniz.": "تم تحديث كلمة المرور. يمكنك تسجيل الدخول الآن.", "Yönetim paneli yüklenemedi; sayfayı yenileyin.": "تعذر تحميل لوحة الإدارة؛ حدّث الصفحة.", "Aramayı sürdür": "متابعة البحث", "Bu film için henüz kart oluşturulmadı.": "لم يتم إنشاء بطاقة لهذا الفيلم بعد.", "Aktarım başlatıldı.": "بدأ الاستيراد.", "Aktarım tamamlandı.": "اكتمل الاستيراد.", "Aktarım zaten tamamlanmış.": "اكتمل الاستيراد بالفعل.", "Kullanıcı Adı Değiştir": "تغيير اسم المستخدم", "Şifre Değiştir": "تغيير كلمة المرور", "İşlenen:": "تمت المعالجة:", "Kaydedilen:": "تم الحفظ:", "Çakışma:": "التعارضات:", "Atlanan/hatalı:": "تم التخطي/الأخطاء:", "Durum:": "الحالة:", "Liste sıfırlanamadı.": "تعذر إعادة ضبط القائمة.", "Listeden kaldırılsın mı?": "هل تريد الإزالة من القائمة؟", "Oluşturulacak kart yok.": "لا توجد بطاقات لإنشائها.", "Önceki aktarım bulundu; kaldığı yerden sürdürülüyor.": "تم العثور على استيراد سابق؛ جارٍ الاستئناف من حيث توقف.", "İptal edildi; kaydedilmiş kayıtlar korundu.": "تم الإلغاء؛ تم الاحتفاظ بالسجلات المحفوظة.", "Bu liste zaten boş.": "هذه القائمة فارغة بالفعل.", "CSV dosyası en fazla 5 MB olabilir.": "يجب ألا يتجاوز حجم ملف CSV خمسة ميغابايت.", "CSV en fazla 5.000 film içerebilir.": "يمكن أن يحتوي CSV على 5000 فيلم كحد أقصى.", "Veri kümesi seçin": "اختر مجموعة بيانات", "Bu panel yalnızca admin içindir.": "هذه اللوحة مخصصة للمسؤولين فقط.", "Onay bekleyen öneri yok.": "لا توجد اقتراحات بانتظار الموافقة.", "İşlem tamamlandı": "اكتملت العملية", "Kart güncellendi.": "تم تحديث البطاقة.", "Kart oluşturuldu.": "تم إنشاء البطاقة."});
 
   const EXTRA_EN = {
+    "Dijital yayın tarihi": "Digital release date", "Fiziksel yayın tarihi": "Physical release date",
     "Ara": "Discover", "Keşfet": "Discover", "Alt türler": "Subgenres", "Kaynak bilgileri": "Source information",
     "Kaynak Bilgileri": "Source information", "Kaynak Hataları": "Source errors", "Yorumlar": "Comments", "Yorum": "Comment",
     "Öneri": "Suggestion", "oy": "votes", "oyla": "Rate", "dk": "min", "dakika": "minutes",
@@ -296,6 +297,7 @@
     "Not:": "Note:", "Tüm kullanıcıların puanları dahil edilir; isimler sadece puanını public yapanlar için gösterilir.": "All users' ratings are included; names are shown only for users who make their ratings public."
   };
   const EXTRA_AR = {
+    "Dijital yayın tarihi": "تاريخ الإصدار الرقمي", "Fiziksel yayın tarihi": "تاريخ الإصدار المادي",
     "Ara": "اكتشف", "Keşfet": "اكتشف", "Alt türler": "الأنواع الفرعية", "Kaynak bilgileri": "معلومات المصادر",
     "Kaynak Bilgileri": "معلومات المصادر", "Kaynak Hataları": "أخطاء المصادر", "Yorumlar": "التعليقات", "Yorum": "تعليق",
     "Öneri": "اقتراح", "oy": "صوت", "oyla": "قيّم", "dk": "دقيقة", "dakika": "دقائق",
@@ -537,7 +539,11 @@
     "Hikâyenin geçtiği yerler":"Story locations", "Hikâyenin geçtiği dönem":"Story period", "Filmin çekildiği yerler":"Filming locations", "Hikâye Dönemi":"Story period",
     "Kişiler":"People", "Şirketler":"Companies", "Kişi":"Person", "Yapım şirketi":"Production company", "Oyuncular":"Cast", "Yönetmen":"Director", "Senarist":"Writer", "Yapımcı":"Producer",
     "Yetişkin içerik":"Adult content", "Var":"Yes", "Yok":"No", "İçerik":"Content", "Yaklaşım":"Approach", "Gösterilmeyen içeriği değerlendirme":"Do not assess content that is not shown", "Bir veya daha fazla sahne":"One or more scenes", "Cinsellik ve çıplaklık düzeyi":"Sexuality and nudity level", "Ayrıntılar":"Details", "Yaz":"Write", "Propaganda türü":"Propaganda type", "İsteğe bağlı tür/açıklama":"Optional type/description", "Açıklama":"Description", "LGBT+":"LGBT+",
-    "Dosya seç":"Choose file", "Dosya seçilmedi":"No file selected"
+    "Dosya seç":"Choose file", "Dosya seçilmedi":"No file selected",
+    "Rotten Tomatoes Tomatometer (en az)":"Rotten Tomatoes Tomatometer (min)", "Tomatometer (en çok)":"Tomatometer (max)",
+    "Rotten Tomatoes Popcornmeter (en az)":"Rotten Tomatoes Popcornmeter (min)", "Popcornmeter (en çok)":"Popcornmeter (max)",
+    "Metacritic User Score (en az)":"Metacritic User Score (min)", "Metacritic User Score (en çok)":"Metacritic User Score (max)",
+    "Oyuncu sayısı (en az)":"Cast size (min)", "Oyuncu sayısı (en çok)":"Cast size (max)"
   };
   Object.assign(DICT.en, EXTRA_TRANSLATIONS);
   Object.assign(DICT.ar, {
@@ -562,7 +568,11 @@
     "Hikâyenin geçtiği yerler":"أماكن أحداث القصة", "Hikâyenin geçtiği dönem":"الفترة الزمنية للقصة", "Filmin çekildiği yerler":"أماكن التصوير", "Hikâye Dönemi":"الفترة الزمنية للقصة",
     "Kişiler":"الأشخاص", "Şirketler":"الشركات", "Kişi":"شخص", "Yapım şirketi":"شركة الإنتاج", "Oyuncular":"طاقم التمثيل", "Yönetmen":"المخرج", "Senarist":"كاتب السيناريو", "Yapımcı":"المنتج",
     "Yetişkin içerik":"محتوى للبالغين", "Var":"نعم", "Yok":"لا", "İçerik":"المحتوى", "Yaklaşım":"المعالجة", "Gösterilmeyen içeriği değerlendirme":"عدم تقييم المحتوى غير المعروض", "Bir veya daha fazla sahne":"مشهد واحد أو أكثر", "Cinsellik ve çıplaklık düzeyi":"مستوى المشاهد الجنسية والعري", "Ayrıntılar":"التفاصيل", "Yaz":"اكتب", "Propaganda türü":"نوع الدعاية", "İsteğe bağlı tür/açıklama":"نوع/وصف اختياري", "Açıklama":"الوصف", "LGBT+":"LGBT+",
-    "Dosya seç":"اختر ملفاً", "Dosya seçilmedi":"لم يتم اختيار ملف"
+    "Dosya seç":"اختر ملفاً", "Dosya seçilmedi":"لم يتم اختيار ملف",
+    "Rotten Tomatoes Tomatometer (en az)":"تقييم النقاد من Rotten Tomatoes (الحد الأدنى)", "Tomatometer (en çok)":"تقييم النقاد (الحد الأقصى)",
+    "Rotten Tomatoes Popcornmeter (en az)":"تقييم الجمهور من Rotten Tomatoes (الحد الأدنى)", "Popcornmeter (en çok)":"تقييم الجمهور (الحد الأقصى)",
+    "Metacritic User Score (en az)":"تقييم مستخدمي Metacritic (الحد الأدنى)", "Metacritic User Score (en çok)":"تقييم مستخدمي Metacritic (الحد الأقصى)",
+    "Oyuncu sayısı (en az)":"عدد الممثلين (الحد الأدنى)", "Oyuncu sayısı (en çok)":"عدد الممثلين (الحد الأقصى)"
   });
   Object.assign(DICT.en, {
     "Anahtar kelimelerde aramak için yazın...":"Type to search keywords...", "Anahtar kelimelerde aramak için yazın":"Type to search keywords",

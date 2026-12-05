@@ -93,7 +93,9 @@ function describeActiveFilters(filters) {
   const ranges = [
     ["yearMin","yearMax","Yıl",null,null], ["imdbMin","imdbMax","IMDb puanı",0,10],
     ["tmdbMin","tmdbMax","TMDB puanı",0,10], ["runtimeMin","runtimeMax","Süre (dk)",null,null],
-    ["metascoreMin","metascoreMax","Metascore",null,null], ["revenueMin","revenueMax","Hasılat",null,null],
+    ["tomatometerMin","tomatometerMax","Tomatometer",null,null], ["popcornmeterMin","popcornmeterMax","Popcornmeter",null,null],
+    ["metascoreMin","metascoreMax","Metascore",null,null], ["user_scoreMin","user_scoreMax","Metacritic User Score",null,null],
+    ["actorCountMin","actorCountMax","Oyuncu sayısı",null,null], ["revenueMin","revenueMax","Hasılat",null,null],
     ["budgetMin","budgetMax","Bütçe",null,null], ["locationMin","locationMax","Çekim yeri sayısı",null,null]
   ];
   for (const [lo, hi, label, defaultLo, defaultHi] of ranges) {
@@ -475,7 +477,7 @@ function clearAllFilters() {
   for (const id of ["imdbMin","tmdbMin","tmdbVotesMin","imdbVotesMin"]) { const el = document.getElementById(id); if (el) el.value = "0"; }
   for (const id of ["imdbMax","tmdbMax"]) { const el = document.getElementById(id); if (el) el.value = "10"; }
   const ivEl = document.getElementById("imdbVotesMin"); if (ivEl) ivEl.value = "";
-  for (const id of ["yearMin","yearMax","runtimeMin","runtimeMax","locationMin","locationMax","charMainMin","charMainMax","charSuppMin","charSuppMax","charExtraMin","charExtraMax","metascoreMin","metascoreMax","revenueMin","revenueMax","budgetMin","budgetMax"]) { const el = document.getElementById(id); if (el) el.value = ""; }
+  for (const id of ["yearMin","yearMax","runtimeMin","runtimeMax","locationMin","locationMax","charMainMin","charMainMax","charSuppMin","charSuppMax","charExtraMin","charExtraMax","metascoreMin","metascoreMax","tomatometerMin","tomatometerMax","popcornmeterMin","popcornmeterMax","user_scoreMin","user_scoreMax","actorCountMin","actorCountMax","revenueMin","revenueMax","budgetMin","budgetMax"]) { const el = document.getElementById(id); if (el) el.value = ""; }
   for (const id of ["dayRatio","outdoorRatio","dialogueDensity"]) { const el = document.getElementById(id); if (el) { el.value = "50"; el.disabled = true; } }
   for (const id of ["enableLight","enablePlace","enableDialogue"]) { const el = document.getElementById(id); if (el) el.checked = false; }
   const includeUnknownEl = document.getElementById("includeUnknown"); if (includeUnknownEl) includeUnknownEl.checked = false;
@@ -541,3 +543,16 @@ async function boot() {
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
 else boot();
+
+
+// Source logo fallback: when a remote/local logo fails, keep the source name readable.
+document.addEventListener("error", (event) => {
+  const img = event.target;
+  if (!(img instanceof HTMLImageElement) || !img.closest(".source-logo-list")) return;
+  const fallback = document.createElement("span");
+  fallback.className = "source-logo-fallback";
+  fallback.textContent = img.alt || img.title || "Kaynak";
+  fallback.setAttribute("role", "img");
+  fallback.setAttribute("aria-label", fallback.textContent);
+  img.replaceWith(fallback);
+}, true);

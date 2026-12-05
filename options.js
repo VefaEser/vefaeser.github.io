@@ -113,6 +113,14 @@
         // Bu ayar, runtime max değerini belirler. Değeri değiştirirken ilgili frontend/backend kodunun aynı anahtarı nasıl kullandığını ve kabul ettiği biçimi kontrol edin.
         runtimeMax: { min: 0, max: null, step: 1, value: null, placeholder: "—" },
         // Bu ayar, metascore min değerini belirler. Değeri değiştirirken ilgili frontend/backend kodunun aynı anahtarı nasıl kullandığını ve kabul ettiği biçimi kontrol edin.
+        tomatometerMin: { min: 0, max: 100, step: 1, value: null, placeholder: "0" },
+        tomatometerMax: { min: 0, max: 100, step: 1, value: null, placeholder: "100" },
+        popcornmeterMin: { min: 0, max: 100, step: 1, value: null, placeholder: "0" },
+        popcornmeterMax: { min: 0, max: 100, step: 1, value: null, placeholder: "100" },
+        user_scoreMin: { min: 0, max: 100, step: 1, value: null, placeholder: "0" },
+        user_scoreMax: { min: 0, max: 100, step: 1, value: null, placeholder: "100" },
+        actorCountMin: { min: 0, max: 10000, step: 1, value: null, placeholder: "0" },
+        actorCountMax: { min: 0, max: 10000, step: 1, value: null, placeholder: "—" },
         metascoreMin: { min: 0, max: 100, step: 1, value: null, placeholder: "0" },
         // Bu ayar, metascore max değerini belirler. Değeri değiştirirken ilgili frontend/backend kodunun aynı anahtarı nasıl kullandığını ve kabul ettiği biçimi kontrol edin.
         metascoreMax: { min: 0, max: 100, step: 1, value: null, placeholder: "100" },
