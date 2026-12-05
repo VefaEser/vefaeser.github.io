@@ -155,6 +155,9 @@ section h2 {
 .score-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
 .score-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .score-field label { font-size: 0.78rem; color: var(--text-muted); }
+.score-field .streaming-custom-label{display:block;color:var(--text-main);font-size:.82rem;font-weight:600;line-height:1.3}
+.streaming-custom-label .streaming-custom-title{display:block}
+.streaming-custom-label .streaming-custom-hint{display:block;margin-top:2px;font-size:.68rem;font-weight:400;color:var(--text-muted)}
 .score-field input { width: 100%; min-width: 0; padding: 8px 10px; font-size: 0.9rem; border: 1px solid var(--card-border); border-radius: 6px; background: var(--card-bg); color: var(--text-main); }
 .ms { position: relative; margin-bottom: 44px; padding-top: 26px; min-height: 102px; }
 .ms-label { position: absolute; top: 0; left: 0; right: 0; font-size: 0.85rem; font-weight: 600; margin: 0; line-height: 20px; }
@@ -708,7 +711,7 @@ body.theme-ottoman {
   --genre-color:#006B54; --country-color:#006B54; --rating-color:#7B3F00;
   --success-color:#7B3F00; --error-color:#D9381E;
   --badge-text-color:#E6A817; --badge-bg-color:rgba(251,191,36,0.15);
-  --year-color:#4A5D4E;
+  --year-color:#5A705D;
 }
 body.theme-seljuk {
   --text-main:#F3F4F6; --text-muted:#9CA3AF; --link-color:#60A5FA;
@@ -754,7 +757,7 @@ body.theme-greek {
 }
 
 /* MDBList kaynak puanları ve kaynak logo bölümleri */
-.source-logo-section{margin:28px auto;text-align:center;max-width:1000px}.source-logo-section h3{font-size:.9rem;margin:0 0 12px;color:var(--text-muted)}.source-logo-list{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px}.source-logo-list img{width:.95cm;height:.95cm;max-width:none;object-fit:contain;display:block}
+.source-logo-section{margin:28px auto;text-align:center;max-width:1000px;padding:16px 12px;background:color-mix(in srgb,var(--card-bg) 90%,white 10%);border:1px solid var(--card-border);border-radius:12px}.source-logo-section h3{font-size:.9rem;margin:0 0 12px;color:var(--text-muted)}.source-logo-list{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px}.source-logo-list img{width:.95cm;height:.95cm;max-width:none;object-fit:contain;display:block}
 
 .mdblist-rating-badge{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;margin:2px 4px 2px 0;border:1px solid var(--border-color,rgba(148,163,184,.28));border-radius:999px;font-size:.78em;line-height:1.35;color:var(--text-secondary,currentColor);background:rgba(148,163,184,.07)}
 

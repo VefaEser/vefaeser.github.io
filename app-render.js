@@ -159,7 +159,7 @@ function renderFilmCard(m, filters = {}) {
     const imdbHtml = imdbIdForLink ? `<a href="https://www.imdb.com/title/${esc(imdbIdForLink)}/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">IMDb ${esc(imdb)}${imdbVotesFmt ? ` <em style="font-style:italic;font-weight:400;opacity:0.75;">(${esc(imdbVotesFmt)} ${uiLang === "ar" ? "صوت" : uiLang === "en" ? "votes" : "oy"})</em>` : ""}</a>` : `IMDb ${esc(imdb)}${imdbVotesFmt ? ` <em style="font-style:italic;font-weight:400;opacity:0.75;">(${esc(imdbVotesFmt)} ${uiLang === "ar" ? "صوت" : uiLang === "en" ? "votes" : "oy"})</em>` : ""}`;
     topRows.push(`<span class="imdb-rating">${imdbHtml}</span>`);
   }
-  const mdblistRatingLabels = { rotten_tomatoes_tomatometer: "Tomatometer", rotten_tomatoes_popcornmeter: "Popcornmeter", metacritic_metascore: "Metascore", metacritic_user_score: "User Score", trakt: "Trakt", rogerebert: "RogerEbert" };
+  const mdblistRatingLabels = { rotten_tomatoes_tomatometer: "Tomatometer", rotten_tomatoes_popcornmeter: "Popcornmeter", metacritic_metascore: "Metascore", metacritic_user_score: "User Score", trakt: "Trakt", letterboxd: "Letterboxd", rogerebert: "RogerEbert" };
   const mdblistRatingBadges = Object.entries(mdblistRatingLabels).flatMap(([key, label]) => {
     const rating = m.mdblist?.ratings?.[key];
     if (rating?.value == null) return [];
@@ -234,7 +234,7 @@ function renderFilmCard(m, filters = {}) {
     ["En-Boy Oranı", enumLabel("aspect_ratio", m.aspect_ratio)],
     ["Gece/Gündüz", m.day_ratio != null ? `${100 - m.day_ratio}% gece / ${m.day_ratio}% gündüz` : null],
     ["İç/Dış Mekân", m.indoor_ratio != null ? `${m.indoor_ratio}% iç / ${100 - m.indoor_ratio}% dış` : null],
-    ["Diyalog Yoğunluğu", (() => { const ai = m.dialogue_density != null ? `YZ analizi: ${m.dialogue_density}%` : null; const sub = m.dialogue_density_subtitle != null ? `Altyazı analizi: ${m.dialogue_density_subtitle}%` : null; return [ai, sub].filter(Boolean).join(" · ") || null; })()],
+    ["Diyalog Yoğunluğu", (() => { const tr = key => window.disfilmTranslate ? window.disfilmTranslate(key) : key; const ai = m.dialogue_density != null ? `${tr("YZ analizi")}: ${m.dialogue_density}%` : null; const sub = m.dialogue_density_subtitle != null ? `${tr("Altyazı analizi")}: ${m.dialogue_density_subtitle}%` : null; return [ai, sub].filter(Boolean).join(" · ") || null; })()],
     ["Mekân Sayısı", m.location_count != null ? `${m.location_count}${m.location_count_source === "ai" || m.location_count_source === "ai-mode" ? " (YZ)" : m.location_count_source ? " (tahmini)" : ""}` : null],
     ["Aile Rehberi", formatFamilyContent(m.family_content, m.adult), true],
     ["Özgün Eser", m.original_work ?? null],
@@ -371,18 +371,17 @@ function ensureLightbox() {
   return { element: lb, image: img, open, close };
 }
 
-function renderPeopleGalleryMarkup(movie) {
+function getPeopleGalleryItems(movie) {
   const groups = [["Yönetmen", movie?.director || []], ["Senarist", movie?.writers || []], ["Oyuncu", (Array.isArray(movie?.cast) && movie.cast.length) ? movie.cast : (movie?.actors || [])], ["Yapımcı", movie?.producers || []]];
   const seen = new Set();
   return groups.flatMap(([role, people]) => (Array.isArray(people) ? people : []).map(person => {
-    if (!person || typeof person !== "object" || !person.profile_path) return "";
+    if (!person || typeof person !== "object" || !person.profile_path) return null;
     const name = String(person.name || person.original_name || person.full_name || "").trim();
     const src = profileUrl(person.profile_path);
-    if (!name || !src || seen.has(src)) return "";
+    if (!name || !src || seen.has(src)) return null;
     seen.add(src);
-    const shortRole = role === "Yönetmen" ? "Yön." : role === "Senarist" ? "Sen." : role === "Yapımcı" ? "Yap." : "Oyuncu";
-    return `<div class="gallery-item"><img src="${esc(src)}" data-full-src="${esc(src)}" data-person-name="${esc(name)}" data-person-role="${esc(role)}" alt="${esc(name)} (${esc(role)})" title="${esc(name)} (${esc(role)})" loading="lazy"><span class="gallery-source" title="${esc(role)}">${shortRole}</span></div>`;
-  })).filter(Boolean).join("");
+    return { src, alt: `${name} (${role})`, personName: name, role };
+  })).filter(Boolean);
 }
 
 async function doRefresh(card, btn, forceAll) {
@@ -436,7 +435,7 @@ function bindFilmCardEvents(container) {
       return;
     }
     const sourceBtn = e.target.closest("[data-source-info]"); if (sourceBtn) { e.preventDefault(); const card = sourceBtn.closest(".film-card"); const movie = ARTICLE_MOVIE.get(card); if (movie) showSourceInfo(movie); return; }
-    const person = e.target.closest("a.person-link"); if (person) { e.preventDefault(); const src = person.dataset.personSrc; if (src) lightboxApi.open([{ src, alt: person.dataset.personName || "", personName: person.dataset.personName || "", role: person.dataset.personRole || "" }]); return; }
+    const person = e.target.closest("a.person-link"); if (person) { e.preventDefault(); const src = person.dataset.personSrc; if (src) { const movie = ARTICLE_MOVIE.get(person.closest(".film-card")) || {}; const peopleItems = getPeopleGalleryItems(movie); const currentIndex = peopleItems.findIndex(item => item.src === src); lightboxApi.open(peopleItems.length ? peopleItems : [{ src, alt: person.dataset.personName || "", personName: person.dataset.personName || "", role: person.dataset.personRole || "" }], Math.max(0, currentIndex)); } return; }
     const poster = e.target.closest("img.film-poster"); if (poster && poster.dataset.fullSrc) { lightboxApi.open([{ src: poster.dataset.fullSrc, alt: poster.alt || "" }]); return; }
     const galleryImg = e.target.closest(".film-gallery img"); if (galleryImg) { const galleryGroup = galleryImg.closest(".people-gallery") || galleryImg.closest(".film-image-gallery") || galleryImg.closest(".film-gallery"); const galleryImages = [...galleryGroup.querySelectorAll("img")]; const galleryItems = galleryImages.map(image => ({ src: image.dataset.fullSrc || image.src, alt: image.alt || "", personName: image.dataset.personName || "", role: image.dataset.personRole || "", caption: image.dataset.caption || "" })); const currentIndex = galleryImages.indexOf(galleryImg); lightboxApi.open(galleryItems, currentIndex); return; }
     const btn = e.target.closest("button"); if (!btn) return;
@@ -489,8 +488,9 @@ function bindFilmCardEvents(container) {
       const card = btn.closest(".film-card"); const gallery = card.querySelector(".film-gallery"); if (!gallery) return;
       if (gallery.classList.contains("open")) { gallery.classList.remove("open"); btn.textContent = "Görseller"; return; }
       btn.disabled = true; btn.textContent = "Yükleniyor...";
-      const peopleMarkup = renderPeopleGalleryMarkup(ARTICLE_MOVIE.get(card) || {});
-      gallery.innerHTML = peopleMarkup ? `<div class="people-gallery">${peopleMarkup}</div>` : "";
+      // Normal Görseller alanı yalnızca filmin sahne/görsel kaynaklarını içerir.
+      // Kişi portreleri isim bağlantılarından açılan ayrı birleşik lightbox grubundadır.
+      gallery.innerHTML = "";
       try { const params = new URLSearchParams({ id: btn.dataset.imagesId, title: btn.dataset.imagesTitle || "", original_title: btn.dataset.imagesOriginal || "", imdb_id: btn.dataset.imagesImdb || "" }); const res = await fetch(`${API_BASE}/images?${params.toString()}`, { credentials: "include" }); if (!res.ok) throw new Error(`Görseller: ${res.status}`); const data = await res.json(); const images = Array.isArray(data.images) ? data.images.slice(0, window.FILM_OPTIONS.ui.resultGalleryMaxImages) : []; if (images.length) gallery.insertAdjacentHTML("afterbegin", `<div class="film-image-gallery">${images.map(img => { const thumb = `${API_BASE}${img.thumbnailPath || `/image/thumbnail?src=${encodeURIComponent(img.url)}`}`; const sourceKey = String(img.source || "").toLowerCase(); const sourceLabels = { crawlora: ["Cl", "Crawlora"], tmdb: ["Tm", "TMDB"], commons: ["Cm", "Wikimedia Commons"], wikidata: ["Wd", "Wikidata"] }; const sourceInfo = sourceLabels[sourceKey] || ["?", "Bilinmeyen kaynak"]; const sourceLabel = sourceInfo[0]; return `<div class="gallery-item"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="${esc(img.title || "")}" title="${esc(img.title || sourceInfo[1])}" loading="lazy" data-source="${esc(img.source || "")}" data-thumb-url="${esc(thumb)}"><span class="gallery-source" title="${esc(sourceInfo[1])}">${sourceLabel}</span></div>`; }).join("")}</div>`);
       const thumbnailResults = await Promise.all([...gallery.querySelectorAll("img[data-thumb-url]")].map(async image => {
         try {
@@ -533,7 +533,7 @@ function bindFilmCardEvents(container) {
           .then(async r => { const result = await r.json(); if (!r.ok) throw new Error(result.error || `Analiz HTTP ${r.status}`); })
           .catch(err => { console.warn("[visual-analysis]", err); gallery.dataset.analysisStarted = "0"; });
       } }
-      catch (err) { console.error("[gallery-load]", err); if (!peopleMarkup) gallery.innerHTML = ""; gallery.classList.add("open"); btn.textContent = "Görselleri gizle"; }
+      catch (err) { console.error("[gallery-load]", err); gallery.innerHTML = ""; gallery.classList.add("open"); btn.textContent = "Görselleri gizle"; }
       finally { btn.disabled = false; if (btn.textContent === "Yükleniyor...") btn.textContent = "Görseller"; }
       return;
     }
